@@ -7,16 +7,10 @@ const Figures = (function () {
 	// ── The map ──────────────────────────────────
 	// The same Lambert conic most maps of Canada use, in km from 95° W and 49° N. Each view is its left, bottom, right and top
 	const VIEWS = { all: [-2470, -880, 3570, 3950], west: [-2470, -110, 420, 2300], east: [300, -880, 3570, 1600], north: [-1950, 1250, 1950, 3950] };
-	const turn = Math.PI / 180, MIDDLE = -95, LOW = 49 * turn, HIGH = 77 * turn, EARTH = 6371, up = north => Math.tan(Math.PI / 4 + north / 2);
-	const cone = Math.log(Math.cos(LOW) / Math.cos(HIGH)) / Math.log(up(HIGH) / up(LOW)), size = EARTH * Math.cos(LOW) * up(LOW) ** cone / cone, base = size / up(LOW) ** cone;
-	const flat = ([east, north]) => { const out = size / up(north * turn) ** cone, angle = cone * (east - MIDDLE) * turn; return [out * Math.sin(angle), base - out * Math.cos(angle)]; };
+	const flat = Ground.conic({ middle: -95, low: 49, high: 77 }), { outline } = Ground;
 	const flatten = list => list.map(({ rings, ...rest }) => ({ ...rest, rings: rings.map(ring => ring.map(flat)) }));
 	const GROUND = flatten(PARTS), COAST = flatten(LAND);
-	function frame(view, wide) {
-		const [left, bottom, right, top] = VIEWS[view], scale = wide / (right - left);
-		return { high: Math.ceil((top - bottom) * scale), scale, spot: ([x, y]) => [(x - left) * scale, (top - y) * scale] };  // scale: pixels to a km
-	}
-	const outline = (rings, spot) => rings.map(ring => `M${ring.map(point => spot(point).map(at).join(' ')).join('L')}Z`).join('');
+	const frame = (view, wide) => Ground.fit(VIEWS[view], wide);
 	const drawn = (list, spot) => list.map(({ rings }) => outline(rings, spot)).join('');
 	const LIFT = { 'pacific-shelf': { all: [18, 10] }, nain: { all: [8, -8], east: [10, -10] }, appalachian: { all: [4, 6] }, 'arctic-shelf': { all: [0, -4] } };  // names moved a little, in pixels, to keep them apart
 	const lines = (name, room) => name.split(' ').reduce((made, word) => { const last = made.at(-1); if (last && `${last} ${word}`.length <= room) made[made.length - 1] = `${last} ${word}`; else made.push(word); return made; }, []);
@@ -24,24 +18,24 @@ const Figures = (function () {
 	function map({ view, wide, hasParts }) {
 		const { high, spot, scale } = frame(view, wide), small = wide < 560, letter = small ? 6 : 7.4, tall = small ? 12 : 16;
 		const isIn = ([x, y]) => x > 4 && x < wide - 4 && y > 8 && y < high - 4;
-		const shapes = ids.map(id => `<g class="province" data-province="${id}" tabindex="0" role="button" aria-label="${safe(PROVINCES[id].name)}"><path d="${drawn(GROUND.filter(part => part.id === id), spot)}" fill="${PROVINCES[id].colour}" fill-rule="evenodd" class="ground"/></g>`);
+		const shapes = ids.map(id => `<g class="region" data-region="${id}" tabindex="0" role="button" aria-label="${safe(PROVINCES[id].name)}"><path d="${drawn(GROUND.filter(part => part.id === id), spot)}" fill="${PROVINCES[id].colour}" fill-rule="evenodd" class="ground"/></g>`);
 		const names = hasParts ? [] : ids.flatMap(id => {
 			const place = Shapes.ABOUT[id].spots[view];
 			if (!place) return [];
 			const [west, north, room] = place, words = lines(PROVINCES[id].short, 11), half = Math.max(...words.map(word => word.length)) * letter / 2;
 			if (room * scale < Math.min(half * 0.62, small ? 13 : 17)) return [];
 			const [x, y] = spot(flat([west, north])), [dx, dy] = LIFT[id]?.[view] ?? [0, 0], middle = Math.min(wide - half - 2, Math.max(half + 2, x + dx));
-			return words.map((word, i) => `<text x="${at(middle)}" y="${at(y + dy + 4 + (i - (words.length - 1) / 2) * tall)}" class="province-name${small ? ' is-small' : ''}">${safe(word)}</text>`);
+			return words.map((word, i) => `<text x="${at(middle)}" y="${at(y + dy + 4 + (i - (words.length - 1) / 2) * tall)}" class="map-name${small ? ' is-small' : ''}">${safe(word)}</text>`);
 		});
 		// Names for the parts go where there's room, and are left off where there isn't. The dots always show
 		const taken = [], parts = !hasParts ? [] : ids.flatMap(id => PROVINCES[id].parts.map(([name, , place]) => [name, spot(flat(place))])).filter(([, place]) => isIn(place)).map(([name, [x, y]], i, all) => {
 			const width = name.length * 5.9 + 4, options = [[x + 6, 0], [x - 6 - width, 1]].flatMap(([left, isEnd]) => [0, -9, 9].map(shift => ({ left, isEnd, top: y - 7 + shift, shift })));
 			const clear = options.find(({ left, top }) => left > 0 && left + width < wide && !taken.some(other => left < other.left + other.width && left + width > other.left && top < other.top + 13 && top + 13 > other.top) && !all.some(([, [px, py]], j) => j !== i && px > left - 3 && px < left + width + 3 && py > top - 2 && py < top + 15));
 			if (clear) taken.push({ ...clear, width });
-			return `<circle cx="${at(x)}" cy="${at(y)}" r="3" class="part"><title>${safe(name)}</title></circle>${clear ? `<text x="${at(clear.isEnd ? x - 6 : x + 6)}" y="${at(y + 4 + clear.shift)}" class="part-name${clear.isEnd ? ' at-end' : ''}">${safe(name)}</text>` : ''}`;
+			return `<circle cx="${at(x)}" cy="${at(y)}" r="3" class="mark"><title>${safe(name)}</title></circle>${clear ? `<text x="${at(clear.isEnd ? x - 6 : x + 6)}" y="${at(y + 4 + clear.shift)}" class="mark-name${clear.isEnd ? ' at-end' : ''}">${safe(name)}</text>` : ''}`;
 		});
 		const coast = drawn(COAST, spot), km = view === 'all' ? 1000 : 500, bar = km * scale;
-		return `<svg width="${wide}" height="${high + 26}" viewBox="0 0 ${wide} ${high + 26}" role="group" aria-label="Map of the provinces. Tap one to read about it"><defs><clipPath id="edge"><rect width="${wide}" height="${high}"/></clipPath></defs><g clip-path="url(#edge)">${shapes.join('')}<path d="M0 0H${wide}V${high}H0Z${coast}" fill-rule="evenodd" class="sea"/><path d="${coast}" class="land"/><g class="names">${names.join('')}</g><g class="parts">${parts.join('')}</g></g><path d="M2 ${high + 8}v6h${at(bar)}v-6" class="bar"/><text x="${at(bar + 10)}" y="${high + 17}" class="bar-name">${km.toLocaleString('en-CA')} km</text></svg>`;
+		return `<svg width="${wide}" height="${high + 26}" viewBox="0 0 ${wide} ${high + 26}" role="group" aria-label="Map of the provinces. Tap one to read about it"><defs><clipPath id="edge"><rect width="${wide}" height="${high}"/></clipPath></defs><g clip-path="url(#edge)">${shapes.join('')}<path d="M0 0H${wide}V${high}H0Z${coast}" fill-rule="evenodd" class="sea"/><path d="${coast}" class="land"/><g class="names">${names.join('')}</g><g class="marks">${parts.join('')}</g></g><path d="M2 ${high + 8}v6h${at(bar)}v-6" class="bar"/><text x="${at(bar + 10)}" y="${high + 17}" class="bar-name">${km.toLocaleString('en-CA')} km</text></svg>`;
 	}
 	// Where one province is, in the whole country
 	function little(id, wide = 150) {
@@ -71,7 +65,7 @@ const Figures = (function () {
 		for (const province of Object.values(PROVINCES)) {
 			if (province.piece !== piece) { piece = province.piece; out.push(`<text x="${left}" y="${y + 22}" class="piece-name">${safe(PIECES[piece].name)}</text>`); y += 32; }
 			const ends = [];
-			const bars = [...province.ages].sort((a, b) => b[0] - a[0]).map(([from, to, kind, what]) => {
+			const bars = province.ages.map(([from, to, kind, what]) => {
 				const start = x(from), width = Math.max(5, x(to) - start);
 				let lane = ends.findIndex(end => start >= end + 1);
 				if (lane < 0) lane = ends.length;
@@ -79,7 +73,7 @@ const Figures = (function () {
 				return `<rect x="${at(start)}" y="${y + 21 + lane * 12}" width="${at(width)}" height="10" rx="2" class="age age-${kind}"><title>${safe(what)}</title></rect>`;
 			});
 			const tall = 21 + ends.length * 12 + 7;
-			out.push(`<g class="province row" data-province="${province.id}" tabindex="0" role="button" aria-label="${safe(province.name)}"><rect x="0" y="${y}" width="${wide}" height="${tall}" class="row-back"/><text x="${left}" y="${y + 15}" class="row-name">${safe(province.name)}</text>${bars.join('')}</g>`);
+			out.push(`<g class="region row" data-region="${province.id}" tabindex="0" role="button" aria-label="${safe(province.name)}"><rect x="0" y="${y}" width="${wide}" height="${tall}" class="row-back"/><text x="${left}" y="${y + 15}" class="row-name">${safe(province.name)}</text>${bars.join('')}</g>`);
 			y += tall;
 		}
 		const eons = EONS.map(([name, from, to], i) => `<rect x="${at(x(from))}" y="20" width="${at(x(to) - x(from))}" height="${y - 20}" class="${i === 1 ? 'event' : 'row-back'}"/><text x="${at((x(from) + x(to)) / 2)}" y="14" class="event-name">${name}</text>`);

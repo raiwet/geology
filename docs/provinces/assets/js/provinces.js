@@ -266,6 +266,6 @@ const Provinces = (function () {
 			ages: [[190, 130, 'layers', 'As it stretched'], [130, 0, 'layers', 'Sand and mud from the rivers']],
 			sure: 'Fair. It’s mostly from general knowledge, and much of it has only been seen by seismic and a few wells.', from: ['transform', 'map'] },
 	};
-	for (const [id, province] of Object.entries(PROVINCES)) Object.assign(province, { id, colour: PIECES[province.piece].shades[province.shade] });
+	for (const [id, province] of Object.entries(PROVINCES)) Object.assign(province, { id, ages: [...province.ages].sort((a, b) => b[0] - a[0]), colour: PIECES[province.piece].shades[province.shade] });
 	return { PIECES, USES, KINDS, STEPS, SOURCES, PROVINCES };
 })();

@@ -3,12 +3,13 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Geologic Domains' });
+toolTests({ name: 'Geologic Domains', docs: '../docs/domains' });
 
 // The scripts that don't touch the page, run without one
 const draw = await fs.readFile('.site/docs/projects/assets/js/2026-12-23/learn-parts.js', 'utf8');
-const scripts = await Promise.all(['shapes', 'domains', 'places', 'figures'].map(name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8')));
-const { Shapes, Domains, Places, Figures } = vm.runInNewContext(`${[draw, ...scripts].join('\n')};({ Shapes, Domains, Places, Figures })`, { Intl });
+const ground = await fs.readFile('../docs/assets/js/ground.js', 'utf8');
+const scripts = await Promise.all(['shapes', 'domains', 'places', 'figures'].map(name => fs.readFile(`../docs/domains/assets/js/${name}.js`, 'utf8')));
+const { Shapes, Domains, Places, Figures, Ground } = vm.runInNewContext(`${[draw, ground, ...scripts].join('\n')};({ Shapes, Domains, Places, Figures, Ground })`, { Intl });
 const plain = value => JSON.parse(JSON.stringify(value));
 const { DOMAINS } = Domains, ids = Object.keys(DOMAINS);
 
@@ -40,8 +41,8 @@ test.describe('the map', () => {
 		for (let north = 49.1; north < 59.95; north += 0.35) for (let west = 102.2; west < 109.95; west += 0.35) expect(Places.at([-west, north]), `${north}, ${west}`).toBeTruthy();
 	});
 	test('reads a latitude and longitude however it\u2019s written', () => {
-		for (const words of ['57.5, -105.4', '57.5 105.4', '-105.4, 57.5', '57.5\u00b0 N, 105.4\u00b0 W', '57.5N 105.4W', '57.5, \u2212105.4']) expect(plain(Places.readSpot(words)), words).toEqual([-105.4, 57.5]);
-		for (const words of ['Hanson Lake', '57.5', '', '12, 14', 'hole 57 105', '1.9 2.1']) expect(Places.readSpot(words), words).toBe(null);
+		for (const words of ['57.5, -105.4', '57.5 105.4', '-105.4, 57.5', '57.5\u00b0 N, 105.4\u00b0 W', '57.5N 105.4W', '57.5, \u2212105.4']) expect(plain(Ground.readSpot(words)), words).toEqual([-105.4, 57.5]);
+		for (const words of ['Hanson Lake', '57.5', '', '12, 14', 'hole 57 105', '1.9 2.1']) expect(Ground.readSpot(words), words).toBe(null);
 	});
 	test('the known neighbours are there, and every domain has one', () => {
 		for (const [id, other] of [['wollaston', 'mudjatik'], ['wollaston', 'wathaman'], ['tantato', 'dodge'], ['tantato', 'mudjatik'], ['nolan', 'zemlak'], ['pelican', 'flin-flon'], ['iskwatikan', 'glennie'], ['glennie', 'kisseynew'], ['cypress', 'vulcan']]) expect(Places.beside(id).includes(other) || Places.beside(other).includes(id), `${id} and ${other}`).toBe(true);
@@ -80,19 +81,19 @@ test.describe('the page', () => {
 	test('every domain\u2019s pop-up opens and reads properly', async ({ page }) => {
 		await page.goto('./');
 		await page.check('input[name=extent][value=all]', { force: true });
-		const said = await page.evaluate(() => [...document.querySelectorAll('#map [data-domain]')].map(one => { one.dispatchEvent(new MouseEvent('click', { bubbles: true })); const text = document.getElementById('domain-body').textContent; document.getElementById('domain').close(); return text; }));
+		const said = await page.evaluate(() => [...document.querySelectorAll('#map [data-region]')].map(one => { one.dispatchEvent(new MouseEvent('click', { bubbles: true })); const text = document.getElementById('region-body').textContent; document.getElementById('region').close(); return text; }));
 		expect(said.length).toBe(ids.length);
 		for (const text of said) expect(text).not.toMatch(/undefined|null|NaN/);
 	});
 	test('the map can be used from the keyboard', async ({ page }) => {
 		await page.goto('./');
-		await page.locator('#map [data-domain=wollaston]').focus();
+		await page.locator('#map [data-region=wollaston]').focus();
 		await page.keyboard.press('Enter');
-		await expect(page.locator('#domain-name')).toHaveText('Wollaston');
+		await expect(page.locator('#region-name')).toHaveText('Wollaston');
 	});
 	test('links open a domain, or a spot', async ({ page }) => {
 		await page.goto('./?domain=la-ronge');
-		await expect(page.locator('#domain-name')).toHaveText('La Ronge');
+		await expect(page.locator('#region-name')).toHaveText('La Ronge');
 		await page.goto('./?at=57.76,-105.05');
 		await expect(page.locator('#spot h2')).toHaveText('Wollaston');
 		await page.goto('./?domain=nowhere');
@@ -111,7 +112,7 @@ test.describe('the page', () => {
 	});
 	test('compares two, from a domain too', async ({ page }) => {
 		await page.goto('./?domain=tantato');
-		await page.click('#domain-body button:has-text("Compare it")');
+		await page.click('#region-body button:has-text("Compare it")');
 		await expect(page.locator('#view-compare')).toBeVisible();
 		await page.selectOption('#second', 'mudjatik');
 		await expect(page.locator('#compare-table')).toContainText('Legs Lake');
@@ -119,9 +120,9 @@ test.describe('the page', () => {
 	});
 	test('shows mines and deposits only when asked', async ({ page }) => {
 		await page.goto('./');
-		await expect(page.locator('.find')).toHaveCount(0);
+		await expect(page.locator('.mark')).toHaveCount(0);
 		await page.check('#show-finds');
-		expect(await page.locator('.find').count()).toBeGreaterThan(8);
+		expect(await page.locator('.mark').count()).toBeGreaterThan(8);
 		await expect(page.locator('#finds-list')).toContainText('Seabee');
 	});
 	test('nothing is too wide on a phone', async ({ page }) => {

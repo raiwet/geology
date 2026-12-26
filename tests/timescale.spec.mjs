@@ -3,11 +3,11 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Geologic Timescale' });
+toolTests({ name: 'Geologic Timescale', docs: '../docs/timescale' });
 
 // The scripts that don't touch the page, run without one
 const draw = await fs.readFile('.site/docs/projects/assets/js/2026-12-23/learn-parts.js', 'utf8');
-const scripts = await Promise.all(['units', 'facts', 'scale', 'history', 'spikes', 'figures', 'quiz'].map(name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8')));
+const scripts = await Promise.all(['units', 'facts', 'scale', 'history', 'spikes', 'figures', 'quiz'].map(name => fs.readFile(`../docs/timescale/assets/js/${name}.js`, 'utf8')));
 const { Scale, Facts, History, Spikes, Figures, Quiz } = vm.runInNewContext(`${[draw, ...scripts].join('\n')};({ Scale, Facts, History, Spikes, Figures, Quiz })`, { Intl });
 const plain = value => JSON.parse(JSON.stringify(value));
 const close = (value, wanted, within = 0.001) => expect(Math.abs(value - wanted), `${value} should be ${wanted}`).toBeLessThanOrEqual(within);

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Makes docs/assets/js/units.js from the ICS's own data file. Run it when a new chart comes out.
+"""Makes docs/timescale/assets/js/units.js from the ICS's own data file. Run it when a new chart comes out.
 
     git clone --depth 1 https://github.com/i-c-stratigraphy/chart
     pip install rdflib
-    python3 make-units.py chart/chart.ttl 2026/06 > ../docs/assets/js/units.js
+    python3 make-units.py chart/chart.ttl 2026/06 > ../docs/timescale/assets/js/units.js
 
 Then run the tests, and check what changed against the printed chart (stratigraphy.org/chart).
 """

@@ -1,11 +1,11 @@
 // The checks every place shares: placeTests({ folder, name, shared }). shared is the names that mean two layers on purpose
 import fs from 'node:fs/promises';
-import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
+import { test, expect, toolTests } from '../.site/tests/kit/common.mjs';
 import { load, plain, orderIn } from './load.mjs';
 
 export async function placeTests({ folder, name, shared = [] }) {
 	const { Times, Units, Place, Columns, Wells, Rocks } = await load(folder), order = orderIn(Columns), COLUMNS = [...Place.COMPARED, ...Object.keys(Place.ALONE ?? {})];
-	toolTests({ name: `${name} Stratigraphy`, docs: `../docs/${folder}` });
+	toolTests({ name: `${name} Stratigraphy`, docs: `../docs/stratigraphy/${folder}` });
 
 	test.describe('its layers', () => {
 		test('get older all the way down', () => {

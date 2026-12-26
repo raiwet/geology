@@ -1,5 +1,5 @@
 {
-	"name": "stratigraphy",
+	"name": "geology",
 	"private": true,
 	"description": "Tests for the Saskatchewan Stratigraphy (the tool itself is plain files in ../docs/, served by GitHub Pages)",
 	"scripts": {

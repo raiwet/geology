@@ -3,12 +3,13 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Geologic Provinces' });
+toolTests({ name: 'Geologic Provinces', docs: '../docs/provinces' });
 
 // The scripts that don't touch the page, run without one
 const draw = await fs.readFile('.site/docs/projects/assets/js/2026-12-23/learn-parts.js', 'utf8');
-const scripts = await Promise.all(['shapes', 'provinces', 'places', 'figures'].map(name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8')));
-const { Shapes, Provinces, Places, Figures } = vm.runInNewContext(`${[draw, ...scripts].join('\n')};({ Shapes, Provinces, Places, Figures })`, { Intl });
+const ground = await fs.readFile('../docs/assets/js/ground.js', 'utf8');
+const scripts = await Promise.all(['shapes', 'provinces', 'places', 'figures'].map(name => fs.readFile(`../docs/provinces/assets/js/${name}.js`, 'utf8')));
+const { Shapes, Provinces, Places, Figures, Ground } = vm.runInNewContext(`${[draw, ground, ...scripts].join('\n')};({ Shapes, Provinces, Places, Figures, Ground })`, { Intl });
 const plain = value => JSON.parse(JSON.stringify(value));
 const { PROVINCES } = Provinces, ids = Object.keys(PROVINCES);
 
@@ -51,11 +52,11 @@ test.describe('the map', () => {
 		expect(missing).toEqual([]);
 	});
 	test('reads a latitude and longitude however it\u2019s written', () => {
-		for (const words of ['57.5, -105.4', '57.5 105.4', '-105.4, 57.5', '57.5\u00b0 N, 105.4\u00b0 W', '57.5N 105.4W', '57.5, \u2212105.4']) expect(plain(Places.readSpot(words)), words).toEqual([-105.4, 57.5]);
-		expect(plain(Places.readSpot('82.5, -62.3'))).toEqual([-62.3, 82.5]);  // Alert: the latitude is the bigger one
-		expect(plain(Places.readSpot('46.75, -48.8'))).toEqual([-48.8, 46.75]);  // Hibernia
-		expect(plain(Places.readSpot('-62.3, 82.5'))).toEqual([-62.3, 82.5]);
-		for (const words of ['Abitibi', '57.5', '', '12, 14', 'hole 57 105', '1.9 2.1']) expect(Places.readSpot(words), words).toBe(null);
+		for (const words of ['57.5, -105.4', '57.5 105.4', '-105.4, 57.5', '57.5\u00b0 N, 105.4\u00b0 W', '57.5N 105.4W', '57.5, \u2212105.4']) expect(plain(Ground.readSpot(words)), words).toEqual([-105.4, 57.5]);
+		expect(plain(Ground.readSpot('82.5, -62.3'))).toEqual([-62.3, 82.5]);  // Alert: the latitude is the bigger one
+		expect(plain(Ground.readSpot('46.75, -48.8'))).toEqual([-48.8, 46.75]);  // Hibernia
+		expect(plain(Ground.readSpot('-62.3, 82.5'))).toEqual([-62.3, 82.5]);
+		for (const words of ['Abitibi', '57.5', '', '12, 14', 'hole 57 105', '1.9 2.1']) expect(Ground.readSpot(words), words).toBe(null);
 	});
 	test('the known neighbours are there', () => {
 		for (const [id, other] of [['superior', 'churchill'], ['superior', 'grenville'], ['superior', 'southern'], ['slave', 'bear'], ['slave', 'churchill'], ['nain', 'churchill'], ['grenville', 'st-lawrence-platform'], ['appalachian', 'st-lawrence-platform'], ['appalachian', 'atlantic-shelf'], ['cordilleran', 'interior-platform'], ['cordilleran', 'pacific-shelf'], ['innuitian', 'arctic-platform'], ['innuitian', 'arctic-shelf'], ['interior-platform', 'churchill']]) { expect(Places.beside(id), id).toContain(other); expect(Places.beside(other), other).toContain(id); }
@@ -100,15 +101,15 @@ test.describe('the provinces', () => {
 test.describe('the page', () => {
 	test('every province\u2019s pop-up opens and reads properly', async ({ page }) => {
 		await page.goto('./');
-		const said = await page.evaluate(() => [...document.querySelectorAll('#map [data-province]')].map(one => { one.dispatchEvent(new MouseEvent('click', { bubbles: true })); const text = document.getElementById('province-body').textContent; document.getElementById('province').close(); return text; }));
+		const said = await page.evaluate(() => [...document.querySelectorAll('#map [data-region]')].map(one => { one.dispatchEvent(new MouseEvent('click', { bubbles: true })); const text = document.getElementById('region-body').textContent; document.getElementById('region').close(); return text; }));
 		expect(said.length).toBe(17);
 		for (const text of said) expect(text).not.toMatch(/undefined|NaN|\[object/);
 	});
 	test('the map\u2019s views and its parts draw', async ({ page }) => {
 		await page.goto('./');
-		for (const view of ['west', 'east', 'north', 'all']) { await page.check(`input[name=extent][value=${view}]`, { force: true }); expect(await page.locator('#map .province-name').count(), view).toBeGreaterThan(4); }
+		for (const view of ['west', 'east', 'north', 'all']) { await page.check(`input[name=extent][value=${view}]`, { force: true }); expect(await page.locator('#map .map-name').count(), view).toBeGreaterThan(4); }
 		await page.check('#show-parts');
-		expect(await page.locator('#map circle.part').count()).toBeGreaterThan(50);
+		expect(await page.locator('#map circle.mark').count()).toBeGreaterThan(50);
 	});
 	test('names stay inside the map', async ({ page }) => {
 		for (const width of [360, 1200]) {
@@ -116,14 +117,14 @@ test.describe('the page', () => {
 			await page.goto('./');
 			for (const view of ['all', 'west', 'east', 'north']) {
 				await page.check(`input[name=extent][value=${view}]`, { force: true });
-				const out = await page.evaluate(() => { const box = document.querySelector('#map svg').getBoundingClientRect(); return [...document.querySelectorAll('#map .province-name')].filter(one => { const { left, right } = one.getBoundingClientRect(); return left < box.left - 1 || right > box.right + 1; }).map(one => one.textContent); });
+				const out = await page.evaluate(() => { const box = document.querySelector('#map svg').getBoundingClientRect(); return [...document.querySelectorAll('#map .map-name')].filter(one => { const { left, right } = one.getBoundingClientRect(); return left < box.left - 1 || right > box.right + 1; }).map(one => one.textContent); });
 				expect(out, `${view} at ${width}`).toEqual([]);
 			}
 		}
 	});
 	test('a link opens a province, or says which one a spot is in', async ({ page }) => {
 		await page.goto('./?province=Wopmay Orogen');
-		await expect(page.locator('#province-name')).toHaveText('Bear Province');
+		await expect(page.locator('#region-name')).toHaveText('Bear Province');
 		await page.goto('./?at=55.15,-105.28');
 		await expect(page.locator('#spot h2')).toHaveText('Churchill Province');
 		await expect(page.locator('#spot a')).toHaveAttribute('href', '/geology/domains/?at=55.15,-105.28');
@@ -137,8 +138,8 @@ test.describe('the page', () => {
 		await expect(page.locator('#compare-table thead')).toContainText('Nain Province');
 		await page.check('input[name=view][value=timeline]', { force: true });
 		await expect(page.locator('#steps li svg')).toHaveCount(11);
-		await page.locator('#timeline [data-province=slave]').click();
-		await expect(page.locator('#province-name')).toHaveText('Slave Province');
+		await page.locator('#timeline [data-region=slave]').click();
+		await expect(page.locator('#region-name')).toHaveText('Slave Province');
 	});
 	test('the search filters by what it\u2019s known for', async ({ page }) => {
 		await page.goto('./');

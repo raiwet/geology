@@ -1,5 +1,5 @@
 // Northwest Territories Stratigraphy's tests: what's its own. The checks every place shares are in place.mjs
-import { test, expect } from './.site/tests/kit/common.mjs';
+import { test, expect } from '../.site/tests/kit/common.mjs';
 import { load, orderIn, plain } from './load.mjs';
 import { placeTests } from './place.mjs';
 

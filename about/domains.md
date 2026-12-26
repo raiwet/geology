@@ -1,12 +1,12 @@
 # Geologic Domains
 
-The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. [Geologic Provinces](https://raiwet.ca/geology/provinces/) covers all of Canada, in bigger pieces.
+The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. [Provinces](provinces.md) covers all of Canada, in bigger pieces.
 
-Live at **[raiwet.ca/geology/domains](https://raiwet.ca/geology/domains/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/domains](https://raiwet.ca/geology/domains/)**.
 
 ## Where things are
 
-In `docs/assets/js/`:
+In `docs/domains/assets/js/`. What Domains and Provinces both do is shared, in `docs/assets/`: `ground.js` (what a spot is in, reading a latitude and longitude, the map projection, searching), `regions.js` (the page) and `regions.css`. Fix it there, and it's fixed in both.
 
 | File | What's in it |
 | --- | --- |
@@ -14,7 +14,7 @@ In `docs/assets/js/`:
 | `shapes.js` | Where each one is: outlines, where its name goes, and its area |
 | `places.js` | Which domain a spot is in, what's beside what, and finding one by name |
 | `figures.js` | The map and the timeline |
-| `app.js` | The page |
+| `app.js` | What's only on this page |
 
 Never rename a domain's ID: links use it.
 
@@ -67,16 +67,4 @@ Ask the map service for the shapes again (`outSR=4326`, `maxAllowableOffset=0.02
 
 ## Tests
 
-They run on GitHub after every push. To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It loads the shared look and scripts from the main site, release **2026-12-23**. To move it to a newer one, change that date in `index.html`, `sw.js` and the test file.
+Its own are in `tests/domains.spec.mjs`. How to run them, and the files it shares, are in the [README](../README.md#tests).

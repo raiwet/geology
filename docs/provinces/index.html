@@ -11,7 +11,7 @@
 	/geology/provinces/?at=57.5,-105.4     says which province a spot is in
 
 	What each province is lives in provinces.js, where it is in shapes.js, finding things in places.js, the
-	drawings in figures.js, and the page in app.js.
+	drawings in figures.js, and the page in app.js. What it shares with the other map is in ../assets.
 -->
 <html lang="en">
 	<head>
@@ -42,10 +42,12 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="../assets/css/regions.css">  <!-- what Domains and Provinces share -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
 		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="../assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
 		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view extent"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
 		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
 		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
@@ -118,9 +120,9 @@
 				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
 			</div>
 
-			<dialog id="province" aria-labelledby="province-name">
-				<div class="dialog-head"><h2 id="province-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
-				<div class="dialog-body" id="province-body"></div>
+			<dialog id="region" aria-labelledby="region-name">
+				<div class="dialog-head"><h2 id="region-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="region-body"></div>
 			</dialog>
 
 			<dialog id="guide" aria-labelledby="guide-title">
@@ -184,10 +186,12 @@
 		</main>
 
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="../assets/js/ground.js"></script>  <!-- shapes on the ground, and searching -->
 		<script src="assets/js/shapes.js"></script>  <!-- where each province is -->
 		<script src="assets/js/provinces.js"></script>  <!-- what each province is -->
 		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="../assets/js/regions.js"></script>  <!-- the page, as Domains and Provinces share it -->
 		<script src="assets/js/app.js"></script>
 	</body>
 </html>

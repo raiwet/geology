@@ -1,0 +1,7 @@
+/* The Geology page's own colour. How it looks is in list.css, which it shares with Stratigraphy */
+@layer tool {
+
+:where(html) { --brand: #5a6b2f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #c5d68f; } }
+
+}

@@ -2,7 +2,7 @@
 
 The whole timescale to tap through, a place to look up ages and names, lanes of what was going on and when, and practice for learning it.
 
-Live at **[raiwet.ca/geology/timescale](https://raiwet.ca/geology/timescale/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/timescale](https://raiwet.ca/geology/timescale/)**.
 
 ## Before relying on it
 
@@ -15,16 +15,16 @@ Live at **[raiwet.ca/geology/timescale](https://raiwet.ca/geology/timescale/)**,
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own styles |
-| `docs/assets/js/units.js` | Every unit, with its age and colour. **Made by a script: don't edit it by hand** |
-| `docs/assets/js/scale.js` | The units as a tree, reading what's typed, how likely an age is to be in each, and older charts |
-| `docs/assets/js/facts.js` | Where each name comes from, what each time is known for, names that aren't on the chart, and memory aids |
-| `docs/assets/js/history.js` | What was going on, and when: the lanes in Timelines. To add an event, start here |
-| `docs/assets/js/spikes.js` | The golden spikes, and the outline of the land |
-| `docs/assets/js/figures.js` | The drawings |
-| `docs/assets/js/quiz.js` | The practice questions |
-| `docs/assets/js/app.js` | The page itself |
+| `docs/timescale/index.html` | The page, and the Guide |
+| `docs/timescale/assets/css/style.css` | This tool's own styles |
+| `docs/timescale/assets/js/units.js` | Every unit, with its age and colour. **Made by a script: don't edit it by hand** |
+| `docs/timescale/assets/js/scale.js` | The units as a tree, reading what's typed, how likely an age is to be in each, and older charts |
+| `docs/timescale/assets/js/facts.js` | Where each name comes from, what each time is known for, names that aren't on the chart, and memory aids |
+| `docs/timescale/assets/js/history.js` | What was going on, and when: the lanes in Timelines. To add an event, start here |
+| `docs/timescale/assets/js/spikes.js` | The golden spikes, and the outline of the land |
+| `docs/timescale/assets/js/figures.js` | The drawings |
+| `docs/timescale/assets/js/quiz.js` | The practice questions |
+| `docs/timescale/assets/js/app.js` | The page itself |
 | `tests/make-units.py` | Makes `units.js` from the ICS's data |
 
 ## When a new chart comes out
@@ -60,27 +60,6 @@ How likely an answer is assumes the date's error is a bell curve, and adds the e
 
 ## Tests
 
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
+Its own are in `tests/timescale.spec.mjs`. How to run them, and the files it shares, are in the [README](../README.md#tests).
 
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `install.js`, `store.js`, `files.js` (saving) and `learn-parts.js` (only its `Draw`)
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html`, `docs/sw.js` and the test file, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
-
-What you type is kept until the tab is closed, and never sent.
+What you type is kept until the tab is closed, and never sent. The data script is `tests/make-units.py`.

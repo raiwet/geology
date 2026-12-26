@@ -27,22 +27,4 @@ const places = [
 	{ name: "Saskatchewan", folder: "saskatchewan", group: "canada", text: "From the glacial drift down to the Shield. Look up a formation by any of its names, compare areas, and check a well’s tops." },
 ];
 
-
-// ── Nothing below needs editing ──────────────────────────────
-
-(function () {
-	const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside); return made; };
-	const list = document.getElementById('places');
-	for (const { id, title } of groups) {
-		const inGroup = places.filter(({ group }) => group === id).sort((a, b) => a.name.localeCompare(b.name, 'en'));
-		if (!inGroup.length) continue;
-		list.append(el('h2', { className: 'place-group', textContent: title }), ...inGroup.map(({ name, folder, text }) => el('section', { className: 'project' },
-			el('img', { src: `${folder}/assets/svg/icon.svg`, alt: '', width: 52, height: 52 }),
-			el('div', {}, el('h2', { className: 'place-name' }, el('a', { href: `${folder}/`, textContent: name })), el('p', { textContent: text })))));
-	}
-
-	// The site's footer goes with the site's look
-	if (!document.documentElement.classList.contains('own-look')) document.head.append(
-		el('link', { rel: 'stylesheet', href: '/assets/css/footer.css' }),
-		el('script', { src: '/assets/js/footer.js' }));
-})();
+showList('places', groups, places);  // in ../assets/js/list.js

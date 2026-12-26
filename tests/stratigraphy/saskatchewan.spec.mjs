@@ -1,6 +1,6 @@
 // Saskatchewan Stratigraphy's tests
 import fs from 'node:fs/promises';
-import { test, expect } from './.site/tests/kit/common.mjs';
+import { test, expect } from '../.site/tests/kit/common.mjs';
 import { load, plain, orderIn } from './load.mjs';
 import { placeTests } from './place.mjs';
 

@@ -1,92 +1,14 @@
 /* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The domains' colours are in domains.js */
-@layer tool {  /* after the shared layers, before states (see tool.css) */
+@layer tool {
 
 :where(html) { --brand: #7a4a7d; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #dcb0de; } }
 
-#tabs { grid-template-columns: repeat(4, auto); margin: 0; }
-@media (min-width: 960px) { #tabs { grid-template-columns: repeat(4, 8.5rem); } }
-@media (max-width: 480px) { #tabs span { padding: 0 0.4rem; font-size: 0.95rem; } }
-#view-map, #view-compare, #view-timeline, #view-look { margin-top: 1.4rem; }
-
-/* Drawings are made at the size they're shown, so their words stay readable */
-.drawing { margin: 1rem 0; }
-.drawing svg { display: block; max-width: 100%; height: auto; }
-.domain { cursor: pointer; outline: none; }
-/* The land keeps its colours at night, so what's on it is always dark */
-.ground { stroke: #3b3733; stroke-width: 0.8; stroke-linejoin: round; }
 .over { pointer-events: none; }
-.names, .finds { pointer-events: none; }
-.domain-name { fill: #1c1a17; stroke: rgb(255 255 255 / 0.75); stroke-width: 3; paint-order: stroke; font-size: 14px; font-weight: 600; text-anchor: middle; }
-.domain-name.is-small { font-size: 11px; }
-.find { fill: #1c1a17; stroke: #ffffff; stroke-width: 1.2; }
-.find-name { fill: #1c1a17; stroke: rgb(255 255 255 / 0.85); stroke-width: 3; paint-order: stroke; font-size: 12px; }
-.at-end { text-anchor: end; }
-.bar { fill: none; stroke: var(--text); stroke-width: 1.5; }
-.bar-name { fill: var(--text); font-size: 12.5px; }
-.domain:focus-visible .ground { stroke: #000000; stroke-width: 3; }
-@media (hover: hover) { .domain:hover .ground { stroke: #000000; stroke-width: 2.2; } }
-
-/* What the colours and patterns mean */
-.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.8rem 0; padding: 0; list-style: none; font-size: 0.95rem; }
-.key li { display: flex; align-items: center; gap: 0.5rem; }
-.swatch { flex: none; width: 26px; height: 16px; border: 1px solid rgb(0 0 0 / 0.45); border-radius: 3px; }
 .swatch-athabasca { background: #ffffff radial-gradient(circle at 2px 2px, #6d6a66 1px, transparent 1.4px) 0 0 / 6px 6px; }
 .swatch-buried { background: #ffffff repeating-linear-gradient(45deg, #cfccc8 0 1.4px, transparent 1.4px 5px); }
 .swatch-shield { background: #ffffff; }
-
-/* Every domain, under the map: the small ones are hard to tap on it */
-#pieces h2 { margin: 1.6rem 0 0.2rem; }
-#pieces h2 + p { margin-top: 0; }
-.steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0; }
-.steps button { min-height: 38px; padding: 0.1rem 0.9rem; font-weight: 500; }
-.tool .domain-chip { border: 1px solid rgb(0 0 0 / 0.35); background: var(--land); color: #1c1a17; }
-@media (hover: hover) { .tool .domain-chip:hover { background: var(--land); text-decoration: underline; } }
 #finds-list { margin: 0.8rem 0; padding: 0; list-style: none; }
 #finds-list li { padding: 0.35rem 0; border-top: 1px solid var(--pill-bg); }
-
-/* The timeline */
-.age { stroke: rgb(0 0 0 / 0.45); stroke-width: 0.8; }
-.age-crust, .swatch-crust { fill: #b9b4c6; background: #b9b4c6; }
-.age-layers, .swatch-layers { fill: #8fc3a5; background: #8fc3a5; }
-.age-granite, .swatch-granite { fill: #f0b878; background: #f0b878; }
-.age-heat, .swatch-heat { fill: #e07a6a; background: #e07a6a; }
-.event { fill: color-mix(in srgb, var(--text) 12%, var(--bg)); }
-.event-name { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; }
-.grid { fill: none; stroke: color-mix(in srgb, var(--text) 22%, var(--bg)); stroke-width: 1; }
-.tick { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
-.row-back { fill: transparent; }
-.row-name { fill: var(--text); font-size: 14px; }
-.piece-name { fill: var(--text); font-size: 15px; font-weight: 700; }
-.row:focus-visible .row-back { stroke: var(--text); stroke-width: 3; }
-@media (hover: hover) { .row:hover .row-name { text-decoration: underline; } }
-
-/* One domain */
-#domain { width: min(40rem, calc(100% - 1.5rem)); }
-#domain-name { outline: none; }  /* it only takes the focus so the Done button isn't ringed */
-#domain-body h3 { margin: 1.4rem 0 0.3rem; font-size: 1.05rem; }
-.top-part { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: start; }
-.top-part p { margin-top: 0; }
-.rest { fill: var(--pill-bg); stroke: var(--pill-bg); stroke-width: 0.8; }
-.here { fill: var(--brand); stroke: var(--brand); stroke-width: 1.2; }
-.facts { margin: 0; }
-.facts div { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 0.8rem; padding: 0.45rem 0; }
-.facts div + div { border-top: 1px solid var(--pill-bg); }
-.facts dt { font-weight: 600; }
-.facts dd { margin: 0; }
-.source-list { margin: 0.3rem 0; padding-left: 1.2rem; }
-
-/* Compare, and what a search finds */
-#compare-table table { width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.45; }
-#compare-table :is(th, td) { padding: 0.5rem 0.8rem 0.5rem 0; border-bottom: 1px solid var(--pill-bg); text-align: left; vertical-align: top; overflow-wrap: break-word; }
-#compare-table .row-title { padding: 0.8rem 0 0; border: 0; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; }
-#uses-label { margin-top: 1rem; }
-.found-domain { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.9rem; align-items: center; width: 100%; padding: 0.6rem 0; border: 0; border-top: 1px solid var(--pill-bg); border-radius: 0; background: none; color: var(--text); font-weight: 400; text-align: left; }
-.found-domain .swatch { height: 26px; background: var(--land); }
-.found-domain .muted { display: block; font-size: 0.92rem; }
-@media (hover: hover) { .found-domain:hover { background: none; } .found-domain:hover b { text-decoration: underline; } }
-.answer { margin: 1.2rem 0; padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--pill-bg); }
-.answer p { margin: 0.4rem 0 0; }
-.answer h2 { margin: 0; }
 
 }

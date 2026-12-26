@@ -2,11 +2,11 @@
 
 The 17 big pieces of rock that make up Canada: a map to tap, two side by side, how the country came together, and a way to look one up by name or by latitude and longitude. [Geologic Domains](https://raiwet.ca/geology/domains/) is the close-up of Saskatchewan's.
 
-Live at **[raiwet.ca/geology/provinces](https://raiwet.ca/geology/provinces/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/provinces](https://raiwet.ca/geology/provinces/)**.
 
 ## Where things are
 
-In `docs/assets/js/`:
+In `docs/provinces/assets/js/`. What Domains and Provinces both do is shared, in `docs/assets/`: `ground.js` (what a spot is in, reading a latitude and longitude, the map projection, searching), `regions.js` (the page) and `regions.css`. Fix it there, and it's fixed in both.
 
 | File | What's in it |
 | --- | --- |
@@ -14,7 +14,7 @@ In `docs/assets/js/`:
 | `shapes.js` | Where each one is: outlines, where its name goes, and its area |
 | `places.js` | Which province a spot is in, what's beside what, and finding one by name |
 | `figures.js` | The map, the steps and the timeline |
-| `app.js` | The page |
+| `app.js` | What's only on this page |
 
 Never rename a province's ID: links use it.
 
@@ -50,16 +50,4 @@ Looked up 2026-12-26.
 
 ## Tests
 
-They run on GitHub after every push. To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It loads the shared look and scripts from the main site, release **2026-12-23**. To move it to a newer one, change that date in `index.html`, `sw.js` and the test file.
+Its own are in `tests/provinces.spec.mjs`. How to run them, and the files it shares, are in the [README](../README.md#tests).

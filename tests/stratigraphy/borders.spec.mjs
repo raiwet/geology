@@ -1,5 +1,5 @@
 // What's the same on both sides of a border: every layer is there, and named the way its own place names it
-import { test, expect } from './.site/tests/kit/common.mjs';
+import { test, expect } from '../.site/tests/kit/common.mjs';
 import { load } from './load.mjs';
 
 const { Borders } = await load('saskatchewan');

@@ -13,14 +13,14 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: tests
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: raiwet/stratigraphy
+          repository: raiwet/geology
       - uses: actions/checkout@v4  # the main site: the shared files and the test kit
         with:
           repository: raiwet/raiwet.github.io
