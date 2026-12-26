@@ -15,6 +15,7 @@ html:not(.own-look) .wide-page-body { padding-bottom: 205px; }
 
 .own-look .back-link { display: none; }
 .own-look .wide-page { max-width: 40rem; margin: 0 auto; padding: calc(70px + 3rem - 64px - 1rem) 25px 3rem; }
+.own-look .wide-page a { color: var(--brand); }
 .own-look .logo { display: block; width: 64px; height: 64px; margin: 0 0 1rem; }
 .own-look h1 { margin: 0 0 0.3rem; font-size: 2.6rem; line-height: 1.1; }
 .own-look .lede { margin: 0 0 2.5rem; color: var(--text-muted); font-size: 0.95rem; }
