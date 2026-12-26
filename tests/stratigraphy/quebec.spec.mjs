@@ -37,6 +37,13 @@ test('volcanic ash is called that, and not kimberlite', async ({ page }) => {
 	await expect(page.locator('#column .legend')).not.toContainText('Kimberlite');
 });
 
+test('places read right, with or without a \u201cthe\u201d', async ({ page }) => {
+	for (const [id, words] of [['vaureal', 'In Anticosti'], ['yorkriver', 'In Northeast Gaspé'], ['lavieille', 'In Chaleur Bay'], ['tourelle', 'In the Lower St. Lawrence'], ['dunham', 'In Sutton'], ['horton', 'In the Magdalen Islands'], ['sokoman', 'In the Labrador Trough']]) {
+		await page.goto(`./?unit=${id}`);
+		await expect(page.locator('#unit-body h3', { hasText: words })).toHaveCount(1);
+	}
+});
+
 test('Look up finds an accent typed without one', async ({ page }) => {
 	await page.goto('./');
 	await page.click('#tabs label:has-text("Look up")');

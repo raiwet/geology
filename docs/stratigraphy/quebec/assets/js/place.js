@@ -1,15 +1,15 @@
 // Quebec: its areas, and what sits on what in each. What each layer is lives in units.js. The code that reads this is
 // shared by every place, in ../../assets/js. Saskatchewan's place.js explains each part, and Alberta's explains SIDES
 // and IS_UNMARKED. Nothing here touches the page.
-//   isTown  reads "In Montreal", not "In the Montreal"
+//   isTown  reads "In Montreal" or "In Anticosti", with no "the"
 const Place = (function () {
 	const AREAS = {
 		mo: { name: 'Montreal', isName: true, isTown: true, where: 'The southwest end of the lowlands, from the Ottawa River to Sorel', towns: 'Montreal, Laval, Joliette, Saint-Hyacinthe and Salaberry-de-Valleyfield' },
 		qc: { name: 'Quebec City and Trois-Rivières', isName: true, isTown: true, where: 'The northeast end of the lowlands, on both sides of the river', towns: 'Trois-Rivières, Bécancour, Portneuf and Quebec City' },
-		an: { name: 'Anticosti', isName: true, where: 'The island, and the Mingan Islands off the North Shore', towns: 'Port-Menier and Havre-Saint-Pierre' },
-		gn: { name: 'Northeast Gaspé', isName: true, where: 'Forillon, Percé and inland to Murdochville', towns: 'Gaspé, Percé and Murdochville' },
-		gs: { name: 'Chaleur Bay', isName: true, where: 'The south side of Gaspé, along the bay', towns: 'Port-Daniel, Bonaventure, New Richmond and Carleton-sur-Mer' },
-		lv: { name: 'Lower St. Lawrence', isName: true, isTown: true, where: 'The south shore from Lévis, and around the north shore of Gaspé', towns: 'Lévis, Montmagny, Kamouraska, Rimouski and Sainte-Anne-des-Monts' },
+		an: { name: 'Anticosti', isName: true, isTown: true, where: 'The island, and the Mingan Islands off the North Shore', towns: 'Port-Menier and Havre-Saint-Pierre' },
+		gn: { name: 'Northeast Gaspé', isName: true, isTown: true, where: 'Forillon, Percé and inland to Murdochville', towns: 'Gaspé, Percé and Murdochville' },
+		gs: { name: 'Chaleur Bay', isName: true, isTown: true, where: 'The south side of Gaspé, along the bay', towns: 'Port-Daniel, Bonaventure, New Richmond and Carleton-sur-Mer' },
+		lv: { name: 'Lower St. Lawrence', isName: true, where: 'The south shore from Lévis, and around the north shore of Gaspé', towns: 'Lévis, Montmagny, Kamouraska, Rimouski and Sainte-Anne-des-Monts' },
 		su: { name: 'Sutton', isName: true, isTown: true, where: 'The front of the mountains, from the Vermont border northeast', towns: 'Sutton, Dunham, Granby and Richmond' },
 		es: { name: 'Sherbrooke and the Beauce', isName: true, isTown: true, where: 'The far side of the mountains, to the Maine border', towns: 'Sherbrooke, Magog, Thetford Mines and Saint-Georges' },
 		im: { name: 'Magdalen Islands', isName: true, where: 'In the middle of the Gulf of St. Lawrence', towns: 'Cap-aux-Meules, Havre-Aubert and Grosse-Île' },
