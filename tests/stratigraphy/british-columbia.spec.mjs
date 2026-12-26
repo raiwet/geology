@@ -46,7 +46,7 @@ test('Compare shows a set at a time', async ({ page }) => {
 	}
 });
 
-test('the rest of BC is a list, not a column', async ({ page }) => {
+test('the terranes are a list, not a column', async ({ page }) => {
 	await page.goto('./?area=terranes');
 	await expect(page.locator('#shield-part')).toContainText('Stikinia');
 	await expect(page.locator('#column-part')).toBeHidden();
@@ -66,7 +66,7 @@ test('period headings come once each, in order, though some layers run through t
 	const headings = part => page.locator(`${part} .period-name`).evaluateAll(all => all.sort((a, b) => a.getAttribute('y') - b.getAttribute('y')).map(one => one.textContent));
 	const isInOrder = list => expect(list).toEqual(ALL.filter(name => list.includes(name)));
 	await page.goto('./');
-	for (const area of Place.COMPARED) { await page.check(`input[name=area][value=${area}]`, { force: true }); isInOrder(await headings('#column')); }
+	for (const area of [...Place.COMPARED, ...Object.keys(Place.ALONE)]) { await page.check(`input[name=area][value=${area}]`, { force: true }); isInOrder(await headings('#column')); }
 	await page.click('#tabs label:has-text("Compare")');
 	for (const side of Object.keys(Place.SIDES)) { await page.check(`input[name=side][value=${side}]`, { force: true }); isInOrder(await headings('#compare')); }
 	await page.check('input[name=side][value=south]', { force: true });
@@ -76,4 +76,27 @@ test('period headings come once each, in order, though some layers run through t
 test('areas named for places keep their capitals', async ({ page }) => {
 	await page.goto('./?unit=besariver');
 	await expect(page.locator('dialog[open]')).toContainText('Peace River foothills, Pine River foothills and Northern Rockies');
+});
+
+test.describe('the areas with a column of their own', () => {
+	test('get older all the way down', () => {
+		for (const area of Object.keys(Place.ALONE)) for (const isDeep of [false, true]) {
+			const list = order(area, isDeep).filter(id => Units.UNITS[id].from);
+			list.forEach((id, i) => { if (i) expect(Columns.startOf(id), `${id}, under ${list[i - 1]}, ${area}`).toBeGreaterThanOrEqual(Columns.startOf(list[i - 1])); });
+		}
+	});
+	// From the reports and the textbook named in about/british-columbia.md, not from place.js
+	test('are in the order the reports give', () => {
+		expect(order('ev').slice(5, 14)).toEqual(['mabutte', 'beavermines', 'gladstone', 'cadomin', 'elk', 'mistmountain', 'morrissey', 'fernie', 'whitehorse']);
+		expect(order('ev', true)).toEqual(expect.arrayContaining(['carnarvon', 'marston', 'loomis', 'salter', 'baril', 'wileman', 'sullivanhorizon']));
+		expect(order('ge').filter(id => Units.UNITS[id].in === 'nanaimo')).toEqual(['gabriola', 'spray', 'geoffrey', 'northumberland', 'decourcy', 'cedardistrict', 'protection', 'pender', 'extension', 'haslam', 'comox']);
+		expect(order('sk').slice(3, 9)).toEqual(['rochedeboule', 'rockyridge', 'bulkleycanyon', 'muskaboocreek', 'ritchiealger', 'smithersformation']);
+	});
+	test('are part of the right group where a name is shared', () => {
+		expect(['pi', 'ev'].map(area => Columns.family('cadomin', area).at(-1))).toEqual(['bullhead', 'blairmore']);
+		expect(['sp', 'ev'].map(area => Columns.groupOf('cardium', area))).toEqual(['smoky', 'albertagroup']);
+	});
+	test('answer to their other names', () => {
+		for (const [text, id] of [['Lambert', 'northumberland'], ['Denman', 'decourcy'], ['Hornby', 'gabriola'], ['Sullivan', 'sullivanhorizon'], ['Eskay', 'iskutriver'], ['Pyjama beds', 'quock'], ['Purcell Lava', 'nicolcreek'], ['Klappan', 'groundhoggunanoot'], ['Prichard', 'aldridge'], ['Myra', 'mclaughlinridge']]) expect(Columns.find(text), text).toBe(id);
+	});
 });

@@ -1,4 +1,4 @@
-// British Columbia: its areas, and what sits on what in each. It's the northeast only, so far. What each layer is lives in
+// British Columbia: its areas, and what sits on what in each. What each layer is lives in
 // units.js. The code that reads this is shared by every place, in ../../assets/js. Saskatchewan's place.js explains each
 // part, and Alberta's explains SIDES, PART_OF and IS_UNMARKED. Nothing here touches the page.
 //   isList  an area that's a list of rocks, not a column. Everywhere else it's the Shield
@@ -11,11 +11,15 @@ const Place = (function () {
 		pe: { name: 'Peace River foothills', isName: true, where: 'The southern foothills and Rockies along the Peace River', towns: 'Hudson\u2019s Hope, Williston Lake and north to the Halfway River' },
 		pi: { name: 'Pine River foothills', isName: true, where: 'The southern foothills and Rockies from the Pine River to Alberta', towns: 'Chetwynd, Tumbler Ridge and Pine Pass' },
 		nm: { name: 'Northern Rockies', isName: true, where: 'The mountains and foothills along the Alaska Highway', towns: 'Pink Mountain, Summit Lake, Toad River and Muncho Lake' },
-		terranes: { name: 'The rest of BC', isName: true, isList: true, where: 'Everything west of the Rockies', towns: 'most of the province' },
+		ev: { name: 'Elk Valley and Flathead', isName: true, where: 'The southeast corner, from the coalfields down through the Rockies', towns: 'Fernie, Sparwood, Elkford, and on west to Kimberley for the oldest rock' },
+		ge: { name: 'Georgia Basin', isName: true, where: 'The Strait of Georgia and the land on each side, down into Vancouver Island', towns: 'Nanaimo, Courtenay, the Gulf Islands, Vancouver and the Fraser Valley' },
+		bo: { name: 'Bowser Basin', isName: true, where: 'The northwest, with the Sustut Basin along its northeast side', towns: 'the Spatsizi, the Klappan, the Nass and the Golden Triangle\u2019s east side' },
+		sk: { name: 'Skeena', isName: true, where: 'The south end of the Bowser Basin', towns: 'Smithers, Telkwa, Hazelton and Terrace' },
+		terranes: { name: 'Terranes', isName: true, isList: true, where: 'Everything west of the Rockies', towns: 'most of the province' },
 	};
 	const COMPARED = ['sp', 'fn', 'hr', 'pe', 'pi', 'nm', 'li'];
 	const SIDES = { plains: ['sp', 'fn', 'hr'], south: ['pi', 'pe', 'sp'], north: ['nm', 'li', 'hr', 'fn'], mountains: ['pi', 'pe', 'nm', 'li'] };
-	const PART_OF = { sp: { golata: 'stoddart' }, pi: { gates: 'commotion' } };
+	const PART_OF = { sp: { golata: 'stoddart' }, pi: { gates: 'commotion' }, ev: { cadomin: 'blairmore', cardium: 'albertagroup' } };
 
 	// The province's correlation chart (OGM2011-01), row by row, in the order of COMPARED. It has two columns for the south
 	// and two for the north. Three of them are split partway down, so they're two areas each here. It isn't drawn to time:
@@ -135,7 +139,15 @@ const Place = (function () {
 		[0, 0, 0, 1, 1, 1, 1],
 		['precambrian', 'precambrian', 'precambrian', 'misinchinka', 'misinchinka', 'muskwaassemblage', 'muskwaassemblage'],
 	];
-	const HARD_ROCK = 'Only the northeast is in a tidy stack. The rest of BC is pieces of islands, ocean floor and old continent, carried in and joined to the edge of North America over the last 200 million years or so, then cut by granite. Geologists call the pieces terranes.';
+	// These don't line up with the northeast, or each other, so each has a column of its own and they aren't in Compare. The
+	// Elk Valley's order is from two provincial reports (PGOF2000-02 and -03). about/british-columbia.md has the rest
+	const ALONE = {
+		ev: [['drift'], [1], ['kishenehn'], [1], ['wapiabi'], ['cardium'], ['blackstone'], [1], ['mabutte|crowsnest'], ['beavermines'], ['gladstone'], ['cadomin'], [1], ['pocaterra'], ['elk'], ['mistmountain'], ['moosemountain'], ['wearyridge'], ['passagebeds'], ['rockcreek'], ['pokerchip'], [1], ['whitehorse'], ['llama'], ['vega'], ['phroso'], [1], ['rangercanyon'], ['rosscreek'], ['telford'], ['johnstoncanyon'], [1], ['kananaskis'], ['misty'], [1], ['etherington'], ['carnarvon'], ['marston'], ['loomis'], ['salter'], ['baril'], ['wileman'], ['livingstone'], ['banff'], ['exshaw'], ['costigan'], ['morro'], ['sassenach|alexo'], ['nisku'], ['mounthawk|peechee'], ['perdrix|peechee'], ['borsato'], ['hollebeke'], [1], ['yahatinda'], [1], ['windsormountain'], ['elko'], ['gordon'], ['flathead'], [1], ['roosville'], ['phillips'], ['gateway'], ['sheppard'], ['nicolcreek'], ['vancreek'], ['kitchener'], ['creston'], ['upperaldridge'], ['middlealdridge'], ['sullivanhorizon'], ['loweraldridge|fortsteele']],
+		ge: [['salish'], ['capilano'], ['vashon'], ['quadra'], ['cowichanhead'], ['dashwood'], ['muirpoint'], [1], ['huntingdon'], [1], ['gabriola'], ['spray'], ['geoffrey'], ['northumberland'], ['decourcy'], ['cedardistrict'], ['mcmillan'], ['reserve'], ['cassidy'], ['newcastle'], ['cranberry'], ['millstream'], ['northfield'], ['haslam'], ['dunsmuir'], ['cumberland'], ['benson'], [1], ['bonanzavolcanics'], ['parsonbay'], ['quatsino'], ['karmutsen'], [1], ['stmarylake'], ['mountmark'], ['fourthlake'], ['mclaughlinridge'], ['nitinat'], ['ducklake']],
+		bo: [['drift'], ['younglavas'], [1], ['spatsizimember'], ['laslui'], ['tatlatui'], ['niven'], [1], ['devilsclaw'], ['groundhoggunanoot'], ['skelhorne|eaglenest'], ['muskaboocreek'], ['todagin'], ['ritchiealger'], ['quock|iskutriver'], ['melisson'], ['wolfden'], ['joan'], [1], ['lowerhazelton|coldfish'], [1], ['stuhini'], [1], ['stikineassemblage']],
+		sk: [['drift'], [1], ['ootsalake'], [1], ['kasalka'], [1], ['rochedeboule'], ['rockyridge'], ['bulkleycanyon'], ['muskaboocreek'], ['ritchiealger'], ['smithersformation'], [1], ['redtuff'], ['nilkitkwa'], [1], ['telkwa'], [1], ['takla'], [1], ['stikineassemblage']],
+	};
+	const HARD_ROCK = 'East of the Rockies, BC\u2019s rock is in a tidy stack. The rest is pieces of islands, ocean floor and old continent, carried in and joined to the edge of North America over the last 200 million years or so, then cut by granite. Geologists call the pieces terranes.';
 	const EXAMPLE = { area: 'sp', kelly: '695', tops: 'Dunvegan 95\nShaftesbury 260\nPaddy 610\nCadotte 640\nSpirit River 700\nBluesky 960\nGething 980\nCadomin 1,080\nNikanassin 1,115\nNordegg 1,235\nBaldonnel 1,260\nCharlie Lake 1,300\nHalfway 1,560\nDoig 1,590\nMontney 1,700\nBelloy 1,985\nTD 2,040' };
-	return { name: 'British Columbia', folder: 'british-columbia', first: 'sp', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, HARD_ROCK, EXAMPLE };
+	return { name: 'British Columbia', folder: 'british-columbia', first: 'sp', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();
