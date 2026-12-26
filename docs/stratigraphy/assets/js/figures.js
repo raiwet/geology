@@ -10,7 +10,7 @@ const Figures = (function () {
 	const pill = (x, y, use) => { const wide = USES[use].length * 6.1 + 14; return [wide, `<rect x="${(x - wide).toFixed(1)}" y="${y - 9}" width="${wide.toFixed(1)}" height="18" rx="9" class="use use-${use}"/><text x="${(x - wide / 2).toFixed(1)}" y="${y + 4}" class="use-name">${USES[use]}</text>`]; };
 
 	// What the colours and symbols mean: only the rocks in this drawing, then its signs. It's part of the drawing, so it's saved with it
-	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', gneiss: 'Granite, gneiss' };
+	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', coal: 'Coal', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', schist: 'Schist, slate', gneiss: 'Granite, gneiss' };
 	const SIGNS = {
 		gap: ['Gap (unconformity)', (x, y) => wave(x, x + 26, y + 8)],
 		group: ['What it\u2019s part of', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],
@@ -32,7 +32,9 @@ const Figures = (function () {
 		let y = 0, period = null;
 		list.forEach((one, i) => {
 			if (one.gap !== undefined) { out.push(wave(left, names - 12, y + 13), text(names, y + 17, one.gap ? `Gap: about ${one.gap} million years` : 'Gap', 'gap-name at-start')); y += 27; return; }
-			const unit = UNITS[one.id], now = Columns.periodOf(one.id), isMarker = unit.rank === 'marker', high = isMarker ? 30 : ROW;
+			// A layer that runs through more than one period never takes the headings back up
+			const ages = Object.keys(PERIODS), own = Columns.periodOf(one.id), now = UNITS[one.id].band && ages.indexOf(own) < ages.indexOf(period) ? period : own;
+			const unit = UNITS[one.id], isMarker = unit.rank === 'marker', high = isMarker ? 30 : ROW;
 			const isNew = now !== period;
 			if (isNew) { out.push(band(now, 0, y, wide, 24)); y += 24; period = now; }
 			// Tags go beside the name, or under it where there isn't room for both. Any that still don't fit are only in the pop-up
@@ -54,10 +56,14 @@ const Figures = (function () {
 
 	// The areas side by side, with the same layers level with each other. For only some of them, rows that then say nothing new go
 	function compare({ wide, areas: COMPARED = Columns.COMPARED }) {
-		const { isGap, split } = Columns, from = COMPARED.map(area => Columns.COMPARED.indexOf(area)), whole = Columns.ROWS.map(row => from.map(i => row[i])).filter(row => row.some(Boolean)), ROWS = COMPARED.length === Columns.COMPARED.length ? whole : whole.filter((row, i) => !i || isGap(row) || row.join() !== whole[i - 1].join()), each = Math.max(136, Math.floor((wide - 2) / COMPARED.length)), full = each * COMPARED.length + 2, HIGH = 28, out = [], tops = [];
+		const { isGap, split } = Columns, from = COMPARED.map(area => Columns.COMPARED.indexOf(area)), whole = Columns.ROWS.map(row => from.map(i => row[i])).filter(row => row.some(Boolean)), ROWS = COMPARED.length === Columns.COMPARED.length ? whole : whole.filter((row, i) => !i || isGap(row) || row.join() !== whole[i - 1].join()), each = Math.max(136, Math.floor((wide - 2) / COMPARED.length)), full = each * COMPARED.length + 2, HIGH = 28, out = [], tops = [], order = Object.keys(PERIODS);
 		let y = 30, period = null;
 		for (const row of ROWS) {
-			if (!isGap(row)) { const now = Columns.periodOf(split(row.find(Boolean))[0]); if (now !== period) { const isDeeper = !period || (Columns.startOf(split(row.find(Boolean))[0]) ?? Infinity) > PERIODS[period][1]; if (isDeeper) { tops.push({ y, band: now }); y += 20; period = now; } } }
+			if (!isGap(row)) {
+				// The row's period, from a layer that's all in one if there is one
+				const ids = row.filter(Boolean).map(cell => split(cell)[0]), now = Columns.periodOf(ids.find(id => !UNITS[id].band) ?? ids[0]);
+				if (!period || order.indexOf(now) > order.indexOf(period)) { tops.push({ y, band: now }); y += 20; period = now; }
+			}
 			tops.push({ y, row });
 			y += isGap(row) ? 14 : HIGH;
 		}
@@ -66,7 +72,7 @@ const Figures = (function () {
 			const x = 1 + i * each;
 			out.push(text(x + each / 2, 19, Columns.AREAS[area].name, 'unit-name'));
 			let open = null;
-			const close = () => { if (!open) return; const { id, from, to, half } = open, x1 = x + (half === 2 ? each * 0.46 : 0), w = half ? half === 2 ? each * 0.54 : each * 0.46 : each, unit = UNITS[id], name = (half && unit.tight) || unit.short || unit.name; out.push(block(id, rect(x1, from, w, to - from, `rock-${UNITS[id].rock} compare-edge`) + text(x1 + w / 2, (from + to) / 2 + 4, name, `on-rock${fits(name, w - 4, 6.5) ? '' : ' is-tight'}`), `${UNITS[id].name}, ${Columns.AREAS[area].name}`)); open = null; };
+			const close = () => { if (!open) return; const { id, from, to, half } = open, x1 = x + (half === 2 ? each * 0.46 : 0), w = half ? half === 2 ? each * 0.54 : each * 0.46 : each, unit = UNITS[id], name = (half && unit.tight) || unit.short || unit.name; out.push(block(id, rect(x1, from, w, to - from, `rock-${UNITS[id].rock} compare-edge`) + text(x1 + w / 2, (from + to) / 2 + 4, name, `on-rock${fits(name, w - 4, 6.5) ? '' : ' is-tight'}${UNITS[id].rock === 'coal' ? ' is-pale' : ''}`), `${UNITS[id].name}, ${Columns.AREAS[area].name}`)); open = null; };
 			const sides = {};
 			for (const { y: at, row, band: isBand } of tops) {
 				if (isBand) { if (open) open.across = true; continue; }

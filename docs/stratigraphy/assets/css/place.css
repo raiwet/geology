@@ -34,6 +34,7 @@
 .row-back { fill: transparent; }
 .compare-edge { stroke: var(--rock-ink); stroke-width: 0.8; }
 .on-rock { fill: #1c1a17; font-size: 12.5px; text-anchor: middle; }
+.on-rock.is-pale { fill: #ffffff; }
 .on-rock.is-tight { font-size: 10px; }
 
 /* What the province's chart marks. Dark words on a pale colour, day and night */
@@ -56,6 +57,7 @@
 .use-gravel { fill: #eccda6; }
 .use-fossils { fill: #cfe5c4; }
 .use-uranium { fill: #e6ec9a; }
+.use-heat { fill: #f6c7a0; }
 .use-helium { fill: #bfe0f2; }
 
 .block { cursor: pointer; outline: none; }

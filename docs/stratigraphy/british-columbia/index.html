@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+	British Columbia Stratigraphy: raiwet.ca/stratigraphy/british-columbia/
+	What's under northeast British Columbia, area by area: a column to tap through, the areas side by
+	side, a place to look up any layer by its name, old name or short name, and a check for a well's tops.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/stratigraphy/british-columbia/?unit=bakken  opens one layer, by any of its names
+	/stratigraphy/british-columbia/?area=hr      opens one area: sp, fn, hr, li, pe, pi, nm or terranes
+
+	What each layer is lives in units.js, and what sits on what in place.js. Everything else is shared by
+	every place, in ../assets.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>British Columbia Stratigraphy</title>
+		<meta name="description" content="Northeast BC's layers from the glacial drift down to the basement, on the plains and in the mountains, with a place to check a well's tops.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/stratigraphy/british-columbia/">
+		<meta property="og:title" content="British Columbia Stratigraphy">
+		<meta property="og:description" content="Northeast BC's layers from the glacial drift down to the basement, on the plains and in the mountains, with a place to check a well's tops.">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/british-columbia/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="British Columbia Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#6b3d78">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- this place's own colour -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view area detail side"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>British Columbia Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="column" checked><span>Column</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+					<label><input type="radio" name="view" value="well"><span>Well tops</span></label>
+				</div>
+			</div>
+
+			<div id="view-column">
+				<div role="radiogroup" aria-label="Area" id="areas">
+					<span class="label">The plains</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="sp" checked><span>Fort St. John</span></label>
+						<label><input type="radio" name="area" value="fn"><span>Fort Nelson</span></label>
+						<label><input type="radio" name="area" value="hr"><span>Horn River Basin</span></label>
+						<label><input type="radio" name="area" value="li"><span>Liard Basin</span></label>
+					</div>
+					<span class="label">The foothills and mountains</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="pe"><span>Peace River</span></label>
+						<label><input type="radio" name="area" value="pi"><span>Pine River</span></label>
+						<label><input type="radio" name="area" value="nm"><span>Northern Rockies</span></label>
+						<label><input type="radio" name="area" value="terranes"><span>The rest of BC</span></label>
+					</div>
+				</div>
+				<p class="muted" id="area-note"></p>
+				<div id="column-part">
+					<div class="choices" role="radiogroup" aria-label="Detail" id="detail">
+						<label><input type="radio" name="detail" value="formations" checked><span>Formations</span></label>
+						<label><input type="radio" name="detail" value="members"><span>Members and markers too</span></label>
+					</div>
+					<div class="drawing" id="column"></div>
+					<p class="muted">Not to scale. Tap a layer for more. The colour is the main kind of rock, and most layers have others in them. A gap is where rock was worn away, or never laid down. Tags are what a layer’s known for somewhere in the province, and not always in this area.</p>
+					<div class="row">
+						<button type="button" data-save="column" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="column" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+				<div id="shield-part" hidden></div>
+			</div>
+
+			<div id="view-compare" hidden>
+				<p>The same layers, level with each other, as the province’s chart lines them up. Seven areas won’t fit in one drawing, so pick a set.</p>
+				<div class="choices" role="radiogroup" aria-label="Areas to compare" id="sides">
+					<label><input type="radio" name="side" value="plains" checked><span>The plains</span></label>
+					<label><input type="radio" name="side" value="south"><span>The south</span></label>
+					<label><input type="radio" name="side" value="north"><span>The north</span></label>
+					<label><input type="radio" name="side" value="mountains"><span>The mountains</span></label>
+				</div>
+				<div class="wide-table" id="compare" tabindex="0" role="region" aria-label="The areas side by side"></div>
+				<p class="muted">Not to scale. A half block is a layer that runs in beside another, like a reef in shale, or a sand that runs out.</p>
+				<div class="row">
+						<button type="button" data-save="compare" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="compare" data-kind="svg">Save as SVG</button>
+					</div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, an old name, or a short one</label>
+				<input type="text" id="find" placeholder="Klua, Presqu’ile, Nahanni, Boundary Lake…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<span class="label" id="uses-label">Known for</span>
+				<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<div id="view-well" hidden>
+				<p>Paste a well’s tops to put them in order, work out thicknesses, and see what’s out of place or left out.</p>
+				<div class="fields">
+					<div><label for="well-area">Where it is</label><select id="well-area"></select></div>
+					<div><label for="kelly">KB elevation, m (if you want subsea)</label><input type="text" id="kelly" inputmode="decimal" placeholder="695" autocomplete="off" enterkeyhint="done"></div>
+				</div>
+				<label for="tops">Tops in metres, one to a line</label>
+				<textarea id="tops" rows="8" placeholder="Halfway 1,560&#10;Doig 1,590&#10;TD 1,720" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+				<div class="row"><button type="button" id="well-example">Try a made-up well</button><button type="button" id="well-clear">Clear</button></div>
+				<div id="well-problems" aria-live="polite"></div>
+				<div id="well-result" hidden>
+					<div class="drawing" id="well"></div>
+					<div class="wide-table" id="well-table"></div>
+					<p class="muted">Thickness is down to the next top listed that isn’t part of the same layer. In a slanted or horizontal hole, use true vertical depths.</p>
+					<div class="row">
+						<button type="button" class="main" id="well-copy">Copy the table</button>
+						<button type="button" id="well-csv">Save the table</button>
+						<button type="button" data-save="well" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="well" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Column</b> is what you’d drill through in one area, from the top down. Pick the area, then tap a layer for what it is, how old and how thick it is, what’s above and below it, and its other names.</p>
+						<p><b>Compare</b> puts up to four areas side by side. It’s the quickest way to see where the limestones turn into the Besa River’s shale, or what the Dunvegan sits on in the north.</p>
+						<p><b>Look up</b> finds a layer by any name, like Klua, Presqu’ile or Boundary Lake. The pills show every layer known for gas, oil, coal, water and so on.</p>
+						<p><b>Well tops</b> checks a list of tops against the column.</p>
+						<p>A layer that carries on into another province has a link to it there, under the name used on that side.</p>
+					</section>
+					<section class="part">
+						<h3>The areas</h3>
+						<p>This covers the northeast, the only part of BC where most of the rock is in a tidy stack. It’s also where the province has an official chart. The rest is a list, under <b>The rest of BC</b>.</p>
+						<p>The chart has two columns for the south and two for the north. Three of them split partway down, so they’re two areas each here:</p>
+						<ul>
+							<li>The northern plains are <b>Fort Nelson</b> (limestone banks) and the <b>Horn River Basin</b> (black shale).</li>
+							<li>The northern mountains are the <b>Northern Rockies</b> and the <b>Liard Basin</b>.</li>
+							<li>The southern foothills are the <b>Peace River</b> and the <b>Pine River</b>, which is how the chart names them.</li>
+						</ul>
+						<p>The Montney is under the Fort St. John plains and the south part of the Fort Nelson plains. In the mountains, rock of the same age is called the Toad and the Grayling.</p>
+						<p>A layer in an area’s column isn’t under all of it. In the mountains no one spot has them all: faults have cut the pile into slices and stacked them, so an old layer can sit on a young one. The columns show the order they were laid down in.</p>
+					</section>
+					<section class="part">
+						<h3>Groups, formations, members and beds</h3>
+						<p>A <b>formation</b> is a body of rock you can recognize and map. Formations that go together make a <b>group</b>. A <b>member</b> is a part of a formation, and a <b>bed</b> is smaller again. A <b>marker</b> is a level that’s easy to pick on logs, like the Fish Scales.</p>
+						<p>The names change a lot from south to north, and between the plains and the mountains. The sand that’s the Goodrich near Hudson’s Hope is the Sikanni near Fort Nelson.</p>
+					</section>
+					<section class="part">
+						<h3>Gaps</h3>
+						<p>There’s far more time missing than there is rock to show for it. In the north, the Cretaceous can sit right on rock from the Carboniferous, with over 200 million years gone. Under the Devonian, there’s little left on the plains before the basement.</p>
+						<p>The years given for a gap are rough. They’re worked out from the ages of the layers above and below, which are mostly known only to the stage.</p>
+					</section>
+					<section class="part">
+						<h3>Checking tops</h3>
+						<p>Put one top on each line: a name, then a depth. <code>Halfway 1,560</code> and <code>Baldonnel, 1,260.5</code> both work, and so do short names. A comma in a depth is for thousands. Add <code>TD 2,040</code> for the bottom of the hole.</p>
+						<p>It says when a younger layer is below an older one, when a name isn’t in that area’s column, and which layers usually come between two of your tops. It can’t tell you if a pick is right. A layer that’s missing may just not be there.</p>
+						<p>In the foothills, a fault can repeat a layer, so a top that’s “out of place” or “listed twice” may be right.</p>
+						<p>Subsea is the KB elevation minus the depth, so below sea level is negative.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul>
+							<li><code>raiwet.ca/stratigraphy/british-columbia/?unit=besariver</code></li>
+							<li><code>raiwet.ca/stratigraphy/british-columbia/?area=hr</code></li>
+						</ul>
+						<p>The areas are <code>sp</code> (Fort St. John), <code>fn</code> (Fort Nelson), <code>hr</code> (Horn River Basin), <code>li</code> (Liard Basin), <code>pe</code> (Peace River foothills), <code>pi</code> (Pine River foothills), <code>nm</code> (Northern Rockies) and <code>terranes</code> (the rest of BC).</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The order of the layers is from the province’s <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/PetroleumGeosciencePublications/OGM2011-01.pdf" target="_blank" rel="noopener">stratigraphic correlation chart</a> (OGM2011-01, 2011). It gives only periods and parts of them, so the finer ages here are the usual ones, mostly matched to Alberta’s. Ages in years are from the <a href="/geologic-timescale/">2026 timescale</a>.</p>
+						<p>The chart isn’t drawn to time, and it keeps some old names. Where there’s a newer one, the note says so. Layers marked “not on the province’s chart” were added: the parts of the Horn River, Doig and Commotion, and the Fish Scales.</p>
+						<p>Most thicknesses are from two of the province’s 2012 reports, one on <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/PublicationCatalogue/PetroleumGeosciencePublications/OGGR2012-04.pdf" target="_blank" rel="noopener">the northeast’s bedrock</a> and one on <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/publicationcatalogue/PetroleumGeosciencePublications/OGGR2012-02.pdf" target="_blank" rel="noopener">the Toad River area</a>. How much gas there is comes from joint federal and provincial studies, as listed by the BC Energy Regulator.</p>
+						<p>The chart doesn’t mark oil, gas or coal. Those tags, many of the descriptions, and the list for the rest of BC are from general knowledge. Matches across the border are the usual ones, but few layers change exactly at it.</p>
+						<p>This is for reference and learning. For filing, or picking a core point, use the regulator’s own picks and a nearby well.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>The <a href="/guides/geology/">Geology</a>, <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> and <a href="/guides/petroleum-geology/">Petroleum Geology</a> Guides explain why the layers are the way they are. The <a href="/guides/well-site/">Well-Site Guide</a> covers picking tops. <a href="/stratigraphy/">Other places</a> are laid out the same way.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../assets/js/times.js"></script>
+		<script src="assets/js/units.js"></script>  <!-- this place's layers -->
+		<script src="assets/js/place.js"></script>  <!-- its areas, and what sits on what -->
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/columns.js"></script>
+		<script src="../assets/js/wells.js"></script>
+		<script src="../assets/js/figures.js"></script>
+		<script src="../assets/js/page.js"></script>  <!-- the page: the same for every place -->
+	</body>
+</html>

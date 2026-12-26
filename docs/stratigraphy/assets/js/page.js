@@ -30,7 +30,7 @@
 
 	// ── Column ───────────────────────────────────
 	function drawColumn() {
-		const area = picked('area'), isShield = area === 'shield', { where, towns } = AREAS[area];
+		const area = picked('area'), isShield = area === 'shield' || AREAS[area].isList, { where, towns } = AREAS[area];
 		$('area-note').textContent = `${where}: ${towns}.`;
 		$('column-part').hidden = isShield;
 		$('shield-part').hidden = !isShield;

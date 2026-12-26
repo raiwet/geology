@@ -17,7 +17,8 @@ const Columns = (function () {
 	const formationOf = (id, area) => (UNITS[id].rank === 'formation' || UNITS[id].rank === 'group') && !PART_OF[area]?.[id] ? id : family(id, area).find((one, i) => UNITS[one].rank === 'formation' && (i || UNITS[id].rank !== 'formation')) ?? id;
 	const groupOf = (id, area) => family(id, area).filter(one => UNITS[one].rank === 'group').at(-1) ?? null;
 	const startOf = id => UNITS[id].from ? TIMES[UNITS[id].from][1] : null, endOf = id => UNITS[id].to ? TIMES[UNITS[id].to][2] : null;
-	const periodOf = id => UNITS[id].from ? TIMES[UNITS[id].from][3] : 'precambrian';
+	// The heading it goes under. band is for a layer that runs down through more than one period: it's the one its top is in
+	const periodOf = id => UNITS[id].band ? UNITS[id].band : UNITS[id].from ? TIMES[UNITS[id].from][3] : 'precambrian';
 
 	// [{ id, beside: [ids it's next to] } or { gap: years in millions, at least, or null }]
 	function build(area, isDeep) {
