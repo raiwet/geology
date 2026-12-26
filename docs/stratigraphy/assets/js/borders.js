@@ -3,7 +3,7 @@
 //   A layer can be in more than one line. The names are written out because a page loads only its own place's layers.
 //   tests/borders.spec.mjs checks that every layer's there, and named the same
 const Borders = (function () {
-	const PLACES = { 'british-columbia': 'British Columbia', alberta: 'Alberta', saskatchewan: 'Saskatchewan', manitoba: 'Manitoba', ontario: 'Ontario' };
+	const PLACES = { 'british-columbia': 'British Columbia', alberta: 'Alberta', saskatchewan: 'Saskatchewan', manitoba: 'Manitoba', ontario: 'Ontario', quebec: 'Quebec' };
 	const BORDERS = [
 		{ between: ['alberta', 'saskatchewan'], same: [
 			['drift', 'Glacial drift', 'drift', 'Glacial drift'],
@@ -342,6 +342,37 @@ const Borders = (function () {
 			['surprisecreek', 'Surprise Creek', 'surprisecreek', 'Surprise Creek'],
 			['portagechute', 'Portage Chute', 'portagechute', 'Portage Chute'],
 			['precambrian', 'Precambrian basement', 'precambrian', 'Precambrian basement'],
+		] },
+		// Ottawa's layers and Montreal's, and the old rock north of them. The lines between the thin limestones are rough
+		{ between: ['ontario', 'quebec'], same: [
+			['champlainsea', 'Champlain Sea clay', 'champlainsea', 'Champlain Sea clay'],
+			['drift', 'Glacial drift', 'drift', 'Glacial drift'],
+			['queenston', 'Queenston', 'queenston', 'Queenston'],
+			['carlsbad', 'Carlsbad', 'lorraine', 'Lorraine Group'],
+			['carlsbad', 'Carlsbad', 'nicolet', 'Nicolet'],
+			['billings', 'Billings', 'utica', 'Utica'],
+			['collingwood', 'Collingwood', 'utica', 'Utica'],
+			['ottawagroup', 'Ottawa Group', 'trenton', 'Trenton Group'],
+			['ottawagroup', 'Ottawa Group', 'blackriver', 'Black River Group'],
+			['trenton', 'Trenton Group', 'trenton', 'Trenton Group'],
+			['blackriver', 'Black River Group', 'blackriver', 'Black River Group'],
+			['lindsay', 'Lindsay', 'tetreauville', 'Tétreauville'],
+			['verulam', 'Verulam', 'montreal', 'Montréal'],
+			['bobcaygeon', 'Bobcaygeon', 'deschambault', 'Deschambault'],
+			['bobcaygeon', 'Bobcaygeon', 'mileend', 'Mile End'],
+			['bobcaygeon', 'Bobcaygeon', 'leray', 'Leray'],
+			['gullriver', 'Gull River', 'lowville', 'Lowville'],
+			['shadowlake', 'Shadow Lake', 'pamelia', 'Pamelia'],
+			['rockcliffe', 'Rockcliffe', 'laval', 'Laval'],
+			['beekmantown', 'Beekmantown Group', 'beekmantown', 'Beekmantown Group'],
+			['oxford', 'Oxford', 'beauharnois', 'Beauharnois'],
+			['march', 'March', 'theresa', 'Theresa'],
+			['potsdamgroup', 'Potsdam Group', 'potsdamgroup', 'Potsdam Group'],
+			['nepean', 'Nepean', 'cairnside', 'Cairnside'],
+			['coveyhill', 'Covey Hill', 'coveyhill', 'Covey Hill'],
+			['precambrian', 'Precambrian basement', 'precambrian', 'Precambrian basement'],
+			['cobaltgroup', 'Cobalt Group', 'cobaltgroup', 'Cobalt Group'],
+			['archean', 'Archean basement', 'archean', 'Archean basement'],
 		] },
 	];
 	// What a layer's called next door: [{ place, folder, units: [[id, name]] }]

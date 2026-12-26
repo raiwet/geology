@@ -1,6 +1,6 @@
 # Stratigraphy
 
-What's under the ground, layer by layer, one place at a time. So far: British Columbia, Alberta, Saskatchewan, Manitoba and Ontario.
+What's under the ground, layer by layer, one place at a time. So far: British Columbia, Alberta, Saskatchewan, Manitoba, Ontario and Quebec.
 
 Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by GitHub Pages from `docs/`.
 

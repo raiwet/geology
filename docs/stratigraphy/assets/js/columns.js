@@ -55,8 +55,10 @@ const Columns = (function () {
 	const areasOf = id => Object.keys(AREAS).filter(area => area !== 'shield' && placeOf(id, area));
 
 	// ── Names ──
-	const plain = text => text.toLowerCase().replace(/[’'.]/g, '').replace(/[-–/,()]/g, ' ').replace(/\b(formation|formations|fm|group|gp|grp|member|mbr|beds?|top|of|the|sand|sandstone|shale|marker)\b/g, ' ').replace(/\s+/g, ' ').trim();
-	const tidy = text => text.toLowerCase().replace(/[’'.]/g, '').replace(/[-–/,()]/g, ' ').replace(/\s+/g, ' ').trim();
+	// Accents don't count: Vaureal finds Vauréal
+	const bare = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+	const plain = text => bare(text).replace(/[’'.]/g, '').replace(/[-–/,()]/g, ' ').replace(/\b(formation|formations|fm|group|gp|grp|member|mbr|beds?|top|of|the|sand|sandstone|shale|marker)\b/g, ' ').replace(/\s+/g, ' ').trim();
+	const tidy = text => bare(text).replace(/[’'.]/g, '').replace(/[-–/,()]/g, ' ').replace(/\s+/g, ' ').trim();
 	const namesOf = unit => [unit.name, ...(unit.also ?? [])];
 	const BY_NAME = new Map(), BY_PLAIN = new Map();
 	for (const unit of Object.values(UNITS)) for (const name of namesOf(unit)) for (const [map, key] of [[BY_NAME, tidy(name)], [BY_PLAIN, plain(name)]]) if (key) map.set(key, [...new Set([...(map.get(key) ?? []), unit.id])]);

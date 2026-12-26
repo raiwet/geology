@@ -10,7 +10,7 @@ const Figures = (function () {
 	const pill = (x, y, use) => { const wide = USES[use].length * 6.1 + 14; return [wide, `<rect x="${(x - wide).toFixed(1)}" y="${y - 9}" width="${wide.toFixed(1)}" height="18" rx="9" class="use use-${use}"/><text x="${(x - wide / 2).toFixed(1)}" y="${y + 4}" class="use-name">${USES[use]}</text>`]; };
 
 	// What the colours and symbols mean: only the rocks in this drawing, then its signs. It's part of the drawing, so it's saved with it
-	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', coal: 'Coal', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', schist: 'Schist, slate', gneiss: 'Granite, gneiss' };
+	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', coal: 'Coal', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', schist: 'Schist, slate', gneiss: 'Granite, gneiss', ...Place.ROCK_NAMES };  // a place can have its own word for one
 	const SIGNS = {
 		gap: ['Gap (unconformity)', (x, y) => wave(x, x + 26, y + 8)],
 		group: ['What it\u2019s part of', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],

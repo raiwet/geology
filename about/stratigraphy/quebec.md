@@ -1,0 +1,44 @@
+# Quebec Stratigraphy
+
+Live at [raiwet.ca/stratigraphy/quebec](https://raiwet.ca/stratigraphy/quebec/).
+
+## Files
+
+In `docs/quebec/`: `index.html` is the page and the Guide, `assets/js/units.js` is what each layer is (**to fix a fact, start here**), `assets/js/place.js` is the areas and what sits on what, and `assets/css/style.css` is its colour. The rest is shared.
+
+## Links
+
+- `?unit=utica`: opens a layer, by any of its names, with or without accents
+- `?area=an`: opens an area (`mo`, `qc`, `an`, `gn`, `gs`, `lv`, `su`, `es`, `im`, `ab`, `ch`, `lt`, `shield`)
+
+## Where it comes from
+
+Looked up 2026-12-26. The reports were read as summaries, and several are long and scanned, so only the first part of them was read.
+
+- **St. Lawrence Lowlands:** [MM 85-02](https://gq.mines.gouv.qc.ca/documents/examine/MM8502/MM8502.pdf) (Globensky) for order and thickness. "Sainte-Rosalie Group" is the newer name for the lime-free mudstone over the Utica.
+- **Anticosti:** [DPV-817](https://gq.mines.gouv.qc.ca/documents/examine/DPV817/DPV817.pdf) for thickness, and a newer reference entry for the ages and for the Merrimack and Menier. Where they differ (the Gun River), the note gives the range.
+- **Northeast Gaspé:** [DPV-824](https://gq.mines.gouv.qc.ca/documents/examine/DPV824/DPV824.pdf). **Chaleur Bay:** [ES-030](https://gq.mines.gouv.qc.ca/documents/examine/ES030/ES030.pdf). The Escuminac's 117 m is from [a 1992 paper](https://journals.lib.unb.ca/index.php/ag/article/view/1867).
+- **Sutton and Sherbrooke:** [MM 85-04](https://gq.mines.gouv.qc.ca/documents/examine/MM8504/MM8504.pdf). The Magog's thicknesses, and the Saint-Victor being younger, are from [Perrot and others, 2017](https://ajsonline.org/api/v1/articles/65730-detrital-zircon-u-pb-geochronology-of-the-magog-group-southern-quebec-stratigraphic-and-tectonic-implications-for-the-quebec-appalachians.pdf).
+- **Magdalen Islands:** [DPV-796](https://gq.mines.gouv.qc.ca/documents/examine/DPV796/DPV796.pdf), and [Giles, 2008](https://journals.lib.unb.ca/index.php/ag/article/download/5932/11704/14832), which drops the Cap au Diable.
+- **Abitibi:** [RG 96-13](https://gq.mines.gouv.qc.ca/documents/EXAMINE/RG9613/RG9613.pdf), which covers the ground north of Rouyn-Noranda. The Pontiac, Cadillac and Val-d'Or, and the Malartic's age, are general knowledge.
+- **Chibougamau:** the lexicon's pages on the [Roy](https://gq.mines.gouv.qc.ca/lexique-stratigraphique/province-du-superieur/groupe-de-roy_en/) and [Opémisca](https://gq.mines.gouv.qc.ca/lexique-stratigraphique/province-du-superieur/groupe-opemisca_en) groups and the Chibougamau, and thesis abstracts for ages.
+- **Labrador Trough:** the lexicon's pages on the [Kaniapiskau](https://gq.mines.gouv.qc.ca/lexique-stratigraphique/province-de-churchill/supergroupe-de-kaniapiskau_en/), Seward, Pistolet, Swampy Bay and Ferriman.
+- **Ages:** stages are mostly general knowledge. The years are the ICS's, version 2026/06.
+- **Everything else** (the Lower St. Lawrence, the Shield, what each layer's known for, fossils, mines, quarries): general knowledge. It wasn't checked one by one.
+
+## How it's put together
+
+- **There's no one chart** of the whole province, so Compare lines the areas up by age.
+- **The mountains' columns** are the order things were made in. They aren't what a drill would go through, and the Guide says so.
+- **Half blocks** are layers about the same age in different strips, like the Doublet beside the Ferriman, or the Glenbrooke beside the Saint-Francis.
+
+### Check
+
+- **Stages,** most of all in Gaspé's Silurian, the Lower St. Lawrence and Sutton.
+- **The Saint-Victor's age,** and the gap under it.
+- **The Magdalen Islands' red sandstone:** Permian, or a little older. And whether the Pictou and Riversdale go under them.
+- **The Abitibi's groups.** The province has redrawn many since 1997: the Kinojévis is split up, and the Hébécourt is now in the Blake River.
+- **The Mistassini's age,** and what's above what between the Fleming and the Dolly.
+- **Ages between the Trough's cycles:** only the Ferriman and Doublet, and the start and end, have good ones.
+- **Matches with Ontario** between the Trenton and Black River's thin limestones.
+- **Mines and quarries:** which are running.
