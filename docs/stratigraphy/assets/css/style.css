@@ -1,3 +1,29 @@
-/* The list of places. It looks like a group on the Projects page: that part is the site's main.css */
+/* The list of places. From raiwet.ca, it looks like a group on the Projects page: that part is the site's main.css.
+   Opened directly, it has its own look, like the places on it (see own-look.js) */
+@layer tool {
+
+:where(html) { --brand: #8a4b2a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e8b08c; } }
 
 .wide-page .place-group { margin: 2.6rem 0 1.2rem; font-size: 1.5rem; }
+.wide-page .logo { display: none; }
+/* Room for the site's footer, as in main.css: tool.css takes it out, because tools have no footer */
+html:not(.own-look) .wide-page-body { padding-bottom: 205px; }
+@media only screen and (max-width: 725px) { html:not(.own-look) .wide-page-body { padding-bottom: 165px; } }
+
+/* ── Its own look: laid out like the places ───── */
+
+.own-look .back-link { display: none; }
+.own-look .wide-page { max-width: 40rem; margin: 0 auto; padding: calc(70px + 3rem - 64px - 1rem) 25px 3rem; }
+.own-look .logo { display: block; width: 64px; height: 64px; margin: 0 0 1rem; }
+.own-look h1 { margin: 0 0 0.3rem; font-size: 2.6rem; line-height: 1.1; }
+.own-look .lede { margin: 0 0 2.5rem; color: var(--text-muted); font-size: 0.95rem; }
+.own-look .project { position: relative; display: flex; align-items: flex-start; gap: 1.1rem; margin: 0 0 2.2rem; }
+.own-look .project img { flex: none; }
+.own-look .project p { margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.6; }
+.own-look .place-name { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.own-look .place-name a { color: inherit; text-decoration: none; }
+.own-look .place-name a::after { content: ''; position: absolute; inset: 0; }  /* the whole row opens the place */
+.own-look .project:hover .place-name a { color: var(--brand); }
+
+}

@@ -3,38 +3,38 @@
 	Stratigraphy: raiwet.ca/stratigraphy/
 	The list of places. Each is its own page, in its own folder beside this one, and works offline and
 	installs by itself. To add or change one on this list, edit assets/js/places.js.
+
+	It has two looks, like every tool: raiwet.ca's when it's opened from there, and its own when it's opened directly.
 -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-		<title>Stratigraphy • Michael Raiwet</title>
+		<title>Stratigraphy</title>
 		<meta name="description" content="What’s under the ground, layer by layer, one place at a time.">
 
-		<!-- Colours, nav and footer are shared with raiwet.ca -->
-		<link rel="stylesheet" href="/assets/css/schemes.css">
-		<script src="/assets/js/scheme.js"></script>
-		<link rel="stylesheet" href="/assets/css/main.css">
-		<link rel="stylesheet" href="/assets/css/nav.css">
-		<link rel="stylesheet" href="/assets/css/footer.css">
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<meta name="theme-color" content="#8a4b2a">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="assets/css/style.css">
-		<script src="/assets/js/nav.js" defer></script>
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
 		<script src="assets/js/places.js" defer></script>  <!-- the places: edit them there -->
-		<script src="/assets/js/footer.js" defer></script>
-		<link rel="icon" type="image/x-icon" href="/assets/ico/favicon.ico">
-		<link rel="apple-touch-icon" sizes="180x180" href="/assets/png/apple-touch-icon.png">
 
 		<!-- Link previews -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/stratigraphy/">
-		<meta property="og:title" content="Stratigraphy • Michael Raiwet">
+		<meta property="og:title" content="Stratigraphy">
 		<meta property="og:description" content="What’s under the ground, layer by layer, one place at a time.">
-		<meta property="og:image" content="https://raiwet.ca/assets/png/mr-logo-og.png">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="Michael Raiwet logo">
+		<meta property="og:image:alt" content="Stratigraphy icon">
 		<meta name="twitter:card" content="summary_large_image">
 	</head>
 	<body class="wide-page-body">
@@ -42,6 +42,7 @@
 
 		<main class="wide-page">
 			<a class="back-link" href="/projects/?p=work"><svg class="fa fa-chevron-left" viewBox="0 0 320 512" aria-hidden="true"><path d="M9 233Q0 243 0 256Q0 269 9 279L201 471Q211 480 224 480Q237 480 247 471Q256 461 256 448Q256 435 247 425L77 256L247 87Q256 77 256 64Q256 51 247 41Q237 32 224 32Q211 32 201 41L9 233Z"/></svg>Work</a>
+			<img class="logo" src="assets/svg/icon.svg" alt="">
 			<h1>Stratigraphy</h1>
 			<p class="lede">What’s under the ground, layer by layer, one place at a time.</p>
 			<div id="places"><noscript>This page needs JavaScript to show the places.</noscript></div>

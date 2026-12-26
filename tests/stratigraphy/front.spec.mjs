@@ -36,3 +36,36 @@ test('on a phone, the list fits the screen', async ({ page }) => {
 	await page.goto('./');
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('opened directly it has its own look, and keeps it from page to page', async ({ page }) => {
+	const own = async () => { await expect(page.locator('.logo')).toBeVisible(); await expect(page.locator('#site-nav')).toBeEmpty(); };
+	await page.goto('./');
+	await own();
+	await expect(page).toHaveTitle('Stratigraphy');
+	await expect(page.locator('.back-link')).toBeHidden();
+	await expect(page.locator('#site-footer')).toBeEmpty();
+	await page.getByRole('link', { name: 'Saskatchewan', exact: true }).click();
+	await expect(page.locator('h1')).toHaveText('Saskatchewan Stratigraphy');
+	await own();
+	await page.reload();
+	await own();
+	await page.evaluate(() => document.querySelector('a[href="/stratigraphy/"]').click());  // Other places, in the Guide
+	await expect(page.locator('h1')).toHaveText('Stratigraphy');
+	await own();
+});
+
+test('opened from raiwet.ca it has the site’s look, and keeps it from page to page', async ({ page, baseURL }) => {
+	const site = async () => { await expect(page.locator('#site-nav a').first()).toBeVisible(); await expect(page.locator('.logo')).toBeHidden(); };
+	await page.goto('./', { referer: new URL('/projects/?p=work', baseURL).href });
+	await site();
+	await expect(page).toHaveTitle('Stratigraphy • Michael Raiwet');
+	await expect(page.locator('.back-link')).toBeVisible();
+	await expect(page.locator('#site-footer')).toContainText('Saskatchewan');
+	await page.getByRole('link', { name: 'Alberta', exact: true }).click();
+	await expect(page.locator('h1')).toHaveText('Alberta Stratigraphy');
+	await site();
+});
+
+test('every page keeps its look', () => {
+	for (const name of ['.', ...FOLDERS]) expect(fs.readFileSync(`../docs/${name}/index.html`, 'utf8'), name).toMatch(/look\.js"><\/script>.*\n\s*<script src="(\.\.\/)?assets\/js\/own-look\.js">/);
+});

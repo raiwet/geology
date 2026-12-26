@@ -11,6 +11,7 @@ Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by
 | `docs/index.html` | The list of places. They're in `docs/assets/js/places.js` |
 | `docs/<place>/` | One place: its own page, which works offline and installs by itself. Its layers are in `assets/js/units.js`, and what sits on what in `assets/js/place.js` |
 | `docs/assets/js/` | What every place shares: `page.js` (the page), `columns.js` (stacking layers and finding names), `wells.js` (checking tops), `figures.js` (the drawings), `times.js` (ages), and `borders.js` (the same layers on both sides of a border) |
+| `docs/assets/js/own-look.js` | Keeps a page's look from page to page. Opened from raiwet.ca, every page has the site's nav and colours; opened directly, the list and the places have their own look, with no nav |
 | `docs/assets/css/place.css` | How every place looks. A place's own `style.css` holds only its colour |
 | `about/<place>.md` | Its notes: where the facts come from, and what to check |
 | `tests/<place>.spec.mjs` | Its tests. The checks every place shares are in `tests/place.mjs` |

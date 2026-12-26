@@ -40,4 +40,9 @@ const places = [
 			el('img', { src: `${folder}/assets/svg/icon.svg`, alt: '', width: 52, height: 52 }),
 			el('div', {}, el('h2', { className: 'place-name' }, el('a', { href: `${folder}/`, textContent: name })), el('p', { textContent: text })))));
 	}
+
+	// The site's footer goes with the site's look
+	if (!document.documentElement.classList.contains('own-look')) document.head.append(
+		el('link', { rel: 'stylesheet', href: '/assets/css/footer.css' }),
+		el('script', { src: '/assets/js/footer.js' }));
 })();
