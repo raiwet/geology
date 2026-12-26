@@ -1,0 +1,5 @@
+node_modules/
+.site/
+.guides/
+test-results/
+playwright-report/
