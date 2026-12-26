@@ -1,46 +1,25 @@
-# Saskatchewan Stratigraphy
+# Stratigraphy
 
-Saskatchewan's layers from the glacial drift down to the Shield: a column for each area, the four southern areas side by side, a place to look up any name, and a check for a well's tops.
+What's under the ground, layer by layer, one place at a time. Saskatchewan is the first.
 
 Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by GitHub Pages from `docs/`.
 
-## Files
+## Where things are
 
-| File | What it is |
+| Folder | What's in it |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own styles |
-| `docs/assets/js/units.js` | What each layer is: rock, age, thickness, notes, other names. **To fix a fact, start here** |
-| `docs/assets/js/columns.js` | What sits on what in each area (`ROWS`, laid out like the province's chart), and finding a name |
-| `docs/assets/js/wells.js` | Reading and checking a well's tops |
-| `docs/assets/js/figures.js` | The drawings |
-| `docs/assets/js/app.js` | The page itself |
+| `docs/index.html`, `docs/assets/` | The list of places. They're in `docs/assets/js/places.js` |
+| `docs/<place>/` | One place: its own page, which works offline and installs by itself |
+| `about/<place>.md` | Its notes: what each file is, where the facts come from, and what to check |
+| `tests/<place>.spec.mjs` | Its tests |
 
-## Links
+## Adding a place
 
-- `?unit=bakken`: opens a layer, by any of its names
-- `?area=se`: opens an area (`sw`, `se`, `wc`, `ec`, `ath`, `shield`)
+1. Copy `docs/saskatchewan/` to a new folder, and set `id`, `start_url` and `scope` in its manifest, the addresses in its `index.html`, and `STORAGE_KEY` in its `app.js`.
+2. Add a line for it to `docs/assets/js/places.js`. A new part of the world needs a line in `groups` too.
+3. Write its notes and its tests. `tests/front.spec.mjs` fails if either is missing.
 
-## Where it comes from
-
-Looked up 2026-12-25.
-
-- **Order of the southern layers, and the oil, gas, mine and helium marks:** the province's [Stratigraphic Correlation Chart](https://publications.saskatchewan.ca/#/products/81737), revised 2022-02-17, read by eye.
-- **Ages:** the stages are the chart's, turned into today's international ones. The years are the ICS's, version 2026/06. Kinderhookian, Osagian and Meramecian don't match the Tournaisian and Visean exactly, so the Mississippian ages are loose.
-- **Athabasca:** order and names from Bosman and Ramaekers (2015). Dates of 1,644 ± 13 (Wolverine Point) and 1,541 ± 13 million years (Douglas) are from Rainbird and others (2007) and Creaser and Stasiuk (2007).
-- **Thickness:** mostly Saskatchewan Geological Survey Miscellaneous Report 2003-7. Others: the Lexicon of Canadian Geologic Units (Frenchman, Lea Park, Gravelbourg, Shaunavon, Red River, Newcastle, Souris Valley), a University of Saskatchewan thesis (Wymark), NI 43-101 reports (Prairie Evaporite), and published drift studies (Battleford, Floral, Sutherland, Empress). Several of these were read as search summaries or by way of Wikipedia, not in the original.
-- **The Shield:** the same 2003 report, and the notes to the 2021 geological map.
-- **Descriptions, other names, and the parts of the drift, Bakken, Duperow, salt and Winnipeg:** general knowledge. They weren't checked one by one.
-
-### Check
-
-- The Cypress Hills's thickness: two sources disagree (80 m, and over 170 m).
-- The chart colours the Red Jacket as carbonate. It's drawn here as sand.
-- The chart puts the Winnipeg in the Late Ordovician. The Geologic Timescale tool starts it earlier.
-
-## When the province revises its chart
-
-Change `ROWS` in `columns.js` and the marks (`chart`) in `units.js`, then the first test, reading it from the new chart. Change the date in the Guide and here.
+**With the second place, share the code first.** `columns.js`, `wells.js`, `figures.js` and most of `app.js` would be nearly the same, so move what's the same into `docs/assets/js/` and leave each place only its own layers. It's not done yet, because it takes a second place to see what really differs.
 
 ## Tests
 
@@ -67,7 +46,7 @@ dated release. This one uses **2026-12-23**:
 
 It also uses the guides' rock symbols and colours, `/guides/assets/js/rocks.js` and `/guides/assets/css/rocks.css`.
 
-To move it to a newer release, change `2026-12-23` in `docs/index.html`, `docs/sw.js` and the test file, and check
+To move it to a newer release, change `2026-12-23` in the place’s `index.html`, its `sw.js` and the test file, and check
 the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
 
 What you type is kept until the tab is closed, and never sent.

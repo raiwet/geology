@@ -8,7 +8,7 @@
 	const isIn = (list, id) => Object.hasOwn(list, id);
 
 	// ── What's typed, kept for this browser tab so a refresh doesn't lose it ──
-	const STORAGE_KEY = 'stratigraphy', START = { find: '', use: '', tops: '', kelly: '', wellArea: 'se' };
+	const STORAGE_KEY = 'stratigraphy-saskatchewan', START = { find: '', use: '', tops: '', kelly: '', wellArea: 'se' };
 	let data = { ...START };
 	try { data = { ...START, ...JSON.parse(sessionStorage.getItem(STORAGE_KEY)) }; } catch (e) {}
 	const keep = () => { try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} };

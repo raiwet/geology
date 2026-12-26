@@ -3,10 +3,10 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Saskatchewan Stratigraphy' });
+toolTests({ name: 'Saskatchewan Stratigraphy', docs: '../docs/saskatchewan' });
 
 // The scripts that don't touch the page, run without one
-const files = ['.site/docs/projects/assets/js/2026-12-23/learn-parts.js', '.guides/docs/assets/js/rocks.js', ...['units', 'columns', 'wells', 'figures'].map(name => `../docs/assets/js/${name}.js`)];
+const files = ['.site/docs/projects/assets/js/2026-12-23/learn-parts.js', '.guides/docs/assets/js/rocks.js', ...['units', 'columns', 'wells', 'figures'].map(name => `../docs/saskatchewan/assets/js/${name}.js`)];
 const { Units, Columns, Wells, Rocks } = vm.runInNewContext(`${(await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n')};({ Units, Columns, Wells, Rocks })`, { Intl });
 const plain = value => JSON.parse(JSON.stringify(value));
 const order = (area, isDeep = false) => plain(Columns.build(area, isDeep)).filter(({ id, beside }) => id && !beside).map(({ id }) => id);
@@ -168,7 +168,7 @@ test.describe('the page', () => {
 	test('on a phone, nothing makes the page too wide', async ({ page }) => {
 		await page.setViewportSize({ width: 360, height: 740 });
 		await page.goto('./');
-		await page.evaluate(example => sessionStorage.setItem('stratigraphy', JSON.stringify({ tops: example, kelly: '600' })), Wells.EXAMPLE);
+		await page.evaluate(example => sessionStorage.setItem('stratigraphy-saskatchewan', JSON.stringify({ tops: example, kelly: '600' })), Wells.EXAMPLE);
 		await page.reload();
 		for (const view of ['Column', 'Compare', 'Look up', 'Well tops']) { await page.click(`#tabs label:has-text("${view}")`); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), view).toBeLessThanOrEqual(0); }
 	});
