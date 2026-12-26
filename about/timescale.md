@@ -4,6 +4,13 @@ The whole timescale to tap through, a place to look up ages and names, lanes of 
 
 Live at **[raiwet.ca/geologic-timescale](https://raiwet.ca/geologic-timescale/)**, served by GitHub Pages from `docs/`.
 
+## Before relying on it
+
+- **A lot of what's beside the ages is general knowledge,** as set out below: the events, life, ore, name origins and Saskatchewan's rocks. The ages themselves are the ICS's.
+- **No geologist's review of Saskatchewan's rocks is recorded yet.** Change this once there's been one.
+- **The chart changes about once a year.** Say which version you used when quoting an age: this is 2026/06.
+- **The odds that a date falls in a unit** assume the only errors are the ones typed in and the chart's own. A bad sample or a wrong decay constant isn't in there.
+
 ## Files
 
 | File | What it is |
