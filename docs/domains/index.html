@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+	Geologic Domains: raiwet.ca/geologic-domains/
+	The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a
+	place to look one up by name or by latitude and longitude. Geologic Provinces covers all of Canada.
+
+	Everything happens on your device: the Content-Security-Policy below stops the page from making data requests.
+
+	/geologic-domains/?domain=la-ronge  opens one domain, by any of its names
+	/geologic-domains/?at=57.5,-105.4   says which domain a spot is in
+
+	What each domain is lives in domains.js, where it is in shapes.js, finding things in places.js, the
+	drawings in figures.js, and the page in app.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Geologic Domains</title>
+		<meta name="description" content="A map of the blocks of old rock that make up Saskatchewan. Tap one for its rocks, ages, edges, deposits and how it formed.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/geologic-domains/">
+		<meta property="og:title" content="Geologic Domains">
+		<meta property="og:description" content="A map of the blocks of old rock that make up Saskatchewan. Tap one for its rocks, ages, edges, deposits and how it formed.">
+		<meta property="og:image" content="https://raiwet.ca/geologic-domains/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Geologic Domains icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#7a4a7d">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view extent"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Geologic Domains</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="map" checked><span>Map</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="timeline"><span>Timeline</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+				</div>
+			</div>
+
+			<div id="view-map">
+				<p>The blocks of old rock that make up Saskatchewan. Tap one to read about it. Not sure what a domain is, next to a craton or a formation? See the <a href="/guides/geologic-units/">Geologic Units Guide</a>. For the rest of Canada, see <a href="/geologic-provinces/">Geologic Provinces</a>.</p>
+				<div class="choices" role="radiogroup" aria-label="How much to show">
+					<label><input type="radio" name="extent" value="shield" checked><span>The Shield</span></label>
+					<label><input type="radio" name="extent" value="all"><span>The whole province</span></label>
+				</div>
+				<div class="drawing" id="map"></div>
+				<ul class="key" id="map-key"></ul>
+				<label class="check"><input type="checkbox" id="show-finds"> <span>Show some mines and deposits</span></label>
+				<ul id="finds-list" hidden></ul>
+				<div id="pieces"></div>
+				<p class="muted">Contains information licensed under the Government of Saskatchewan Standard Unrestricted Use Data Licence (Version 2.0). The outlines are simplified.</p>
+			</div>
+
+			<div id="view-compare" hidden>
+				<div class="fields">
+					<div><label for="first">First domain</label><select id="first"></select></div>
+					<div><label for="second">Second domain</label><select id="second"></select></div>
+				</div>
+				<div id="compare-table"></div>
+			</div>
+
+			<div id="view-timeline" hidden>
+				<p>When each domain’s rocks formed and were changed, in millions of years ago. Tap one to read about it.</p>
+				<ul class="key" id="timeline-key"></ul>
+				<div class="drawing" id="timeline"></div>
+				<p class="muted">The scale changes at 2,150, to give more room to the time when most of it happened. Domains with no ages here are left out.</p>
+				<h2>The shaded times</h2>
+				<div id="events"></div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, a rock, or a latitude and longitude</label>
+				<input type="text" id="find" placeholder="Hanson Lake, granulite, 57.5, -105.4…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<div class="answer" id="spot" aria-live="polite" hidden></div>
+				<div id="by-name">
+					<span class="label" id="uses-label">Known for</span>
+					<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+					<p class="muted" id="found-note" aria-live="polite"></p>
+					<div id="found"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="domain" aria-labelledby="domain-name">
+				<div class="dialog-head"><h2 id="domain-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="domain-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Map</b> shows every domain. Tap one to read about it. The buttons under the map open the small ones, which are hard to tap.</p>
+						<p><b>Compare</b> puts two side by side.</p>
+						<p><b>Boundaries</b> are where a domain ends, and what’s there: a shear zone, a fault or a gradual change. <b>Timeline</b> shows when each one’s rocks formed, and when they were heated and squeezed.</p>
+						<p><b>Look up</b> finds a domain by any name, or by a latitude and longitude, like <code>57.5, -105.4</code>. The pills show the ones known for uranium, gold and so on.</p>
+					</section>
+					<section class="part">
+						<h3>What a domain is</h3>
+						<p>A <b>domain</b> is a piece of crust whose rocks, ages, structure or metamorphism are different from its neighbours’. The edges are often shear zones or faults. Sometimes one passes gradually into the next, and the line is a choice.</p>
+						<p>A <b>province</b> or <b>craton</b> is a bigger, older piece, like the Rae. A <b>batholith</b> is one huge body of granite. A <b>window</b> is a hole worn through one sheet of rock, so what’s under it shows.</p>
+						<p>The <a href="/guides/geologic-units/">Geologic Units Guide</a> explains how these words fit together, and how a domain differs from a formation. The sizes differ, and so do the reasons for each line. Names change as people learn more, so an older report may use another name, or draw the line elsewhere.</p>
+					</section>
+					<section class="part">
+						<h3>Hidden domains</h3>
+						<p>The Athabasca Basin’s sandstone and the younger rock of the south cover most of the province. The domains carry on underneath. Their edges there are drawn from magnetic and gravity maps and a few drill holes, so they’re less certain. The map marks them with dots and lines.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul><li><code>raiwet.ca/geologic-domains/?domain=la-ronge</code></li><li><code>raiwet.ca/geologic-domains/?at=57.5,-105.4</code></li></ul>
+					</section>
+					<section class="part">
+						<h3>Confidence</h3>
+						<p>The shapes are the province’s own, simplified to about 2 km on the Shield and 3 km in the south, so a spot near an edge could be on either side. Very small windows are only roughly the right shape.</p>
+						<p>What’s said about each domain was put together by Claude in December 2026, mostly from the Survey’s 2003 report, with later abstracts and reports and some general knowledge. No geologist has gone over it line by line yet. Each domain’s “Confidence” line says how good the sources are, and where they disagree.</p>
+						<p>It’s for reference and learning. For a report or a filing, use the Survey’s own maps and papers.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The map is from the Saskatchewan Geological Survey’s <a href="https://gis.saskatchewan.ca/arcgis/rest/services/Economy/Geological_Domains/MapServer/0" target="_blank" rel="noopener">Geological Domains</a> layer, last updated in April 2026. Contains information licensed under the <a href="https://gisappl.saskatchewan.ca/Html5Ext/Resources/GOS_Standard_Unrestricted_Use_Data_Licence_v2.0.pdf" target="_blank" rel="noopener">Government of Saskatchewan Standard Unrestricted Use Data Licence (Version 2.0)</a>. The province hasn’t endorsed this page.</p>
+						<p>Each domain lists its own sources. The most used are the Survey’s 2003 report on the province’s geology, and its notes to the 2021 geological map. Which bigger piece each domain belongs to is from those sources, not from the map layer.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p><a href="/geologic-provinces/">Geologic Provinces</a> has the big pieces that make up all of Canada, and how they came together. <a href="/stratigraphy/saskatchewan/">Saskatchewan Stratigraphy</a> has the younger layers on top. The <a href="/guides/structure/">Structure</a>, <a href="/guides/metamorphic/">Metamorphic</a> and <a href="/guides/geology/">Geology</a> Guides explain shear zones, metamorphism and how the continent was put together. The <a href="/guides/mineral-systems/">Mineral Systems</a> and <a href="/guides/deposit/">Deposit</a> Guides cover why each kind of deposit is where it is.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is never saved or sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="assets/js/shapes.js"></script>  <!-- where each domain is -->
+		<script src="assets/js/domains.js"></script>  <!-- what each domain is -->
+		<script src="assets/js/places.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
