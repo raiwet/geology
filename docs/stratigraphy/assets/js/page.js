@@ -64,8 +64,10 @@
 	function nextTo(id, area) {
 		const isDeep = !Columns.build(area, false).some(one => one.id === id), list = Columns.build(area, isDeep), inside = one => one.id && Columns.family(one.id, area).includes(id), first = list.findIndex(inside), last = list.findLastIndex(inside);
 		if (first < 0) return null;
-		const step = (at, by) => { let gap = false; for (let i = at + by; list[i]; i += by) { if (list[i].gap !== undefined) gap = true; else if (!list[i].beside) return { id: list[i].id, gap }; } return null; };
-		return { above: step(first, -1), below: step(last, 1), beside: list[first].beside };
+		const here = Columns.placeOf(id, area), next = (list[first].beside ?? []).flatMap(one => [one, Columns.formationOf(one, area)]).filter(one => one !== id && Columns.placeOf(one, area)), isLevel = (one, by) => next.includes(one) && (by < 0 ? Columns.placeOf(one, area)[0] >= here[0] : Columns.placeOf(one, area)[1] <= here[1]);  // what's only beside it, all the way
+		const lower = next.find(one => list.some(shown => shown.id === one) && !Columns.family(id, area).includes(one) && Columns.placeOf(one, area)[1] > here[1]);  // one that's beside it, and carries on under it
+		const step = (at, by) => { let gap = false; for (let i = at + by; list[i]; i += by) { if (list[i].gap !== undefined) gap = true; else if (!list[i].beside && !isLevel(list[i].id, by)) return { id: list[i].id, gap }; } return null; };
+		return { above: step(first, -1), below: lower ? { id: lower, gap: false } : step(last, 1), beside: list[first].beside };
 	}
 	function openUnit(id, area = null) {
 		const unit = UNITS[id], areas = Columns.areasOf(id), here = area && areas.includes(area) ? area : areas.includes(picked('area')) ? picked('area') : areas[0], body = $('unit-body'), near = nextTo(id, here), kids = [...new Set([...(unit.parts ?? []), ...Columns.children(id, here)])].filter(kid => Columns.placeOf(kid, here)).sort((a, b) => Columns.placeOf(a, here)[0] - Columns.placeOf(b, here)[0]), uses = Columns.allUses(id), up = Columns.family(id, here).slice(1);

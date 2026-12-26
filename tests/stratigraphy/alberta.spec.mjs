@@ -67,3 +67,11 @@ test('a layer leads over the border', async ({ page }) => {
 	await expect(page.locator('#unit-body')).toContainText('Across the border, in Alberta');
 	await expect(page.locator('#unit-body')).toContainText('Across the border, in Manitoba');
 });
+
+test('what\u2019s above and below a reef isn\u2019t what\u2019s beside it', async ({ page }) => {
+	for (const [unit, area, above, below] of [['leduc', 'wc', 'Nisku', 'Waterways'], ['swanhills', 'wc', 'Waterways', 'Fort Vermilion'], ['livingstone', 'mc', 'Mount Head', 'Shunda'], ['loonriver', 'nw', 'Shaftesbury', 'Bluesky']]) {
+		await page.goto(`./?area=${area}&unit=${unit}`);
+		await expect(page.locator('#unit-body .next-to').nth(0), unit).toContainText(`Above: ${above}`);
+		await expect(page.locator('#unit-body .next-to').nth(1), unit).toContainText(`Below: ${below}`);
+	}
+});
