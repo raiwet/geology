@@ -11,6 +11,14 @@ In `docs/prince-edward-island/`: `index.html` is the page and the Guide, `assets
 - `?unit=orbyhead`: opens a layer, by any of its names, with or without accents
 - `?area=we`: opens an area (`ce`, `we`, `ea`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order and ages, from the 2017 chart's one column for the island.
+- **In between:** Thicknesses, from search results for the federal lexicon. Which names go in the west, centre or east.
+- **Least sure:** What's at the surface where, what the wells found, and the George Island sill.
+
 ## Where it comes from
 
 Looked up 2026-12-26.

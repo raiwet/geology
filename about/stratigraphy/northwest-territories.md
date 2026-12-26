@@ -11,6 +11,14 @@ In `docs/northwest-territories/`: `index.html` is the page and the Guide, `asset
 - `?unit=ramparts`: opens a layer, by any of its names, with or without accents
 - `?area=pl`: opens an area (`md`, `pl`, `cm`, `mm`, `gs`, `li`, `bi`, `om`, `vi`, `ea`, `yk`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The Great Slave Plain, the Liard Basin and the Peel Plain, read off published charts.
+- **In between:** The delta's Husky to Arctic Red, Yellowknife, and Banks Island above the Devonian, from summaries and abstracts.
+- **Least sure:** The Mackenzie Mountains, old and young, Central Mackenzie, Victoria Island, the East Arm's order, the rest of the delta, and the Shield.
+
 ## Where it comes from
 
 Looked up 2026-12-26. Apart from the two charts, the reports were read as summaries and abstracts.
@@ -33,3 +41,7 @@ Looked up 2026-12-26. Apart from the two charts, the reports were read as summar
 - **The Triassic at Liard:** BC's chart has none on this side. The Yukon page has some.
 - **The Little Bear and East Fork's ages.**
 - **Mines and fields:** which are running, and their dates.
+- **The Fort Simpson at Liard and in the mountains** also stands in for the Besa River and everything between, as BC's chart lumps them there.
+- **The Tsetso, Peel, Camsell and Delorme:** which name goes where.
+- **The Great Slave Supergroup's dates:** each formation's is spaced out to keep the order, not measured.
+- **The Beaufort Sea** is mostly worked with sequences now, not formations, and their ages don't match these exactly.

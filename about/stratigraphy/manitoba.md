@@ -11,6 +11,14 @@ In `docs/manitoba/`: `index.html` is the page and the Guide, `assets/js/units.js
 - `?unit=boyne`: opens a layer, by any of its names
 - `?area=belt`: opens an area (`sw`, `belt`, `ne`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order of the layers and the oil and gas marks, from the province's own chart.
+- **In between:** Thicknesses, from several reports. Some for Hudson Bay and the Shield were read only as search summaries.
+- **Least sure:** Many descriptions, what was quarried where, and the parts of the Mission Canyon, Bakken, Stony Mountain and Red River.
+
 ## Where it comes from
 
 Looked up 2026-12-25.

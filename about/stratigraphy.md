@@ -15,6 +15,23 @@ Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by
 | `about/<place>.md` | Its notes: where the facts come from, and what to check |
 | `tests/<place>.spec.mjs` | Its tests. The checks every place shares are in `tests/place.mjs` |
 
+## Before relying on it
+
+These go for every place. What's particular to one, with how sure each part is, is in `about/<place>.md`.
+
+- **It's for reference and learning.** For filing, or picking a core point, use the province's or territory's own picks and a nearby well.
+- **No geologist has gone over it line by line yet.** Claude put it together in December 2026 from published charts and reports, and from general knowledge where there wasn't a source to hand.
+- **Charts were read by eye,** and most reports as summaries or abstracts, not cover to cover. Small mistakes in where a layer starts or stops are likely.
+- **Most descriptions are general knowledge.** So are most notes on mines, fields, fossils, dates and what a layer's known for. They weren't checked one by one, and which mines are running changes.
+- **Ages are only as good as the stage given.** The years are the ICS's for that stage, not dates from the layer itself. Ages marked "about" or "roughly" in old rock are looser still.
+- **The length given for a gap is rough,** and nothing's drawn to scale.
+- **A layer in a column isn't under the whole area.** Many run out partway. In the mountains, a column is often the order things were made in, not what a drill would go through.
+- **A match across a border** means about the same layer, not always exactly the same one.
+- **Well tops checks the order only.** It can't tell if a pick is right, and it doesn't know about faults, folds or salt that's moved. The example wells are made up.
+- **The tests don't prove the geology.** They catch layers out of order, missing or repeated. Where there's no published chart, the order they check is the same general knowledge as the page.
+
+Found a mistake? Fix it in the place's `units.js` or `place.js`, and take it off the list in its `about` file.
+
 ## Adding a place
 
 1. Copy `docs/manitoba/` to a new folder. Set `id`, `start_url` and `scope` in its manifest, the addresses and the Guide in its `index.html`, its colour, and its icons.

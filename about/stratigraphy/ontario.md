@@ -11,6 +11,14 @@ In `docs/ontario/`: `index.html` is the page and the Guide, `assets/js/units.js`
 - `?unit=lucas`: opens a layer, by any of its names
 - `?area=ot`: opens an area (`wi`, `er`, `bp`, `ng`, `to`, `ke`, `ot`, `mr`, `hb`, `hu`, `tb`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order in the south, from the 2019 chart.
+- **In between:** Every stage: the chart gives only parts of periods. Ottawa, Hudson Bay and the Moose River Basin, from reports, some read only as search results.
+- **Least sure:** Most of the Huronian and Thunder Bay, the Shield, the ice age layers, fossils and quarries.
+
 ## Where it comes from
 
 Looked up 2026-12-26.

@@ -11,6 +11,14 @@ In `docs/quebec/`: `index.html` is the page and the Guide, `assets/js/units.js` 
 - `?unit=utica`: opens a layer, by any of its names, with or without accents
 - `?area=an`: opens an area (`mo`, `qc`, `an`, `gn`, `gs`, `lv`, `su`, `es`, `im`, `ab`, `ch`, `lt`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The Lowlands' and Anticosti's order and thicknesses, from the province's reports, though only their first parts were read.
+- **In between:** Gaspé, Sutton and Sherbrooke, the Magdalen Islands, the Abitibi, Chibougamau and the Labrador Trough, from older reports and the online lexicon.
+- **Least sure:** Stages nearly everywhere, the Lower St. Lawrence, and the Shield.
+
 ## Where it comes from
 
 Looked up 2026-12-26. The reports were read as summaries, and several are long and scanned, so only the first part of them was read.

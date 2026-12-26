@@ -11,6 +11,14 @@ In `docs/newfoundland-and-labrador/`: `index.html` is the page and the Guide, `a
 - `?unit=hibernia`: opens a layer, by any of its names, with or without accents
 - `?area=cw`: opens an area (`pp`, `cw`, `bs`, `dl`, `ce`, `bo`, `av`, `gb`, `la`, `lw`, `cl`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** Bay St. George and Deer Lake, from the 2017 chart. The Grand Banks from the Jeanne d'Arc down, and the west coast, from reports.
+- **In between:** The Avalon and the Labrador shelf, from summaries. Labrador West, matched to Quebec.
+- **Least sure:** Central Newfoundland most of all, then Gros Morne, Central Labrador and the Shield.
+
 ## Where it comes from
 
 Looked up 2026-12-26. The reports were read as summaries, and only the first part of the longer ones.

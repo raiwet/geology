@@ -11,6 +11,14 @@ In `docs/alberta/`: `index.html` is the page and the Guide, `assets/js/units.js`
 - `?unit=montney`: opens a layer, by any of its names
 - `?area=ne`: opens an area (`sw`, `se`, `wc`, `ec`, `db`, `nw`, `ne`, `mn`, `mc`, `ms`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order of the layers, from the province's own chart.
+- **In between:** Thicknesses and rock types, from summaries of the 1994 atlas and a map legend. Which side a layer belongs to where the chart splits an area, judged by eye.
+- **Least sure:** The mountains' descriptions, old basement ages, discovery dates, fossils, and the matches across the border.
+
 ## Where it comes from
 
 Looked up 2026-12-26.

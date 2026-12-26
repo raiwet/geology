@@ -11,6 +11,14 @@ In `docs/yukon/`: `index.html` is the page and the Guide, `assets/js/units.js` i
 - `?unit=hartriver`: opens a layer, by any of its names, with or without accents
 - `?area=pe`: opens an area (`ep`, `pe`, `ns`, `se`, `li`, `wt`, `wm`, `belts`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** Eagle Plain and the Peel, and the Liard Basin, read off published charts.
+- **In between:** The North Slope's Cretaceous, the Selwyn Basin's order, and the Laberge, from reports and abstracts.
+- **Least sure:** The North Slope's Jurassic and older, the rest of the Whitehorse Trough, the Wernecke Mountains, and the terranes.
+
 ## Where it comes from
 
 Looked up 2026-12-26.
@@ -32,3 +40,7 @@ Looked up 2026-12-26.
 - **The old rock's ages:** the Pinguicula, the Hematite Creek and the Fifteenmile have all been moved in recent years.
 - **The Tantalus's age,** and how far down the Mount Nansen goes.
 - **Mines and gas fields:** their dates.
+- **The North Slope's thicknesses** were measured by the Mackenzie Delta, so they may not fit Yukon's side.
+- **The Road River at Eagle Plain and the Peel** is shown whole, and its age there is a wide guess.
+- **The Aksala's parts** (Mandanna, Hancock, Casca) are officially members. They're shown like formations here.
+- **Folds and faults:** the North Slope and Selwyn Basin columns are the order things were made in, not what a drill would go through.

@@ -11,6 +11,14 @@ In `docs/saskatchewan/`: `index.html` is the page and the Guide, `assets/js/unit
 - `?unit=bakken`: opens a layer, by any of its names
 - `?area=se`: opens an area (`sw`, `se`, `wc`, `ec`, `ath`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order of the southern layers and the marks on them, from the province's own chart. The Athabasca's order and two of its dates, from papers.
+- **In between:** Thicknesses: several were read as search summaries or by way of Wikipedia. The Mississippian's ages, because the old stage names don't match today's exactly.
+- **Least sure:** Descriptions, other names, and the parts of the drift, Bakken, Duperow, salt and Winnipeg.
+
 ## Where it comes from
 
 Looked up 2026-12-25.

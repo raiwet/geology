@@ -11,6 +11,14 @@ In `docs/nova-scotia/`: `index.html` is the page and the Guide, `assets/js/units
 - `?unit=joggins`: opens a layer, by any of its names, with or without accents
 - `?area=pi`: opens an area (`cu`, `pi`, `an`, `wc`, `sy`, `wi`, `va`, `so`, `of`, `belts`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The Carboniferous, from the 2017 chart.
+- **In between:** The Meguma, from a summary. The Scotian Shelf's order, from search results.
+- **Least sure:** The shelf's ages, Arisaig, the Fundy Group and the old belts.
+
 ## Where it comes from
 
 Looked up 2026-12-26.

@@ -11,6 +11,14 @@ In `docs/nunavut/`: `index.html` is the page and the Guide, `assets/js/units.js`
 - `?unit=heiberg`: opens a layer, by any of its names, with or without accents
 - `?area=el`: opens an area (`sv`, `el`, `co`, `so`, `nb`, `sb`, `hb`, `bo`, `ba`, `ki`, `ku`, `bi`, `shield`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** Hudson Bay, which uses the names and ages on Manitoba's chart. It was matched to Southampton and Coats islands from general knowledge.
+- **In between:** The Sverdrup Basin from the Borup Fiord to the Awingak. Baker Lake, Kivalliq, the Borden Basin and Bathurst Inlet, from abstracts.
+- **Least sure:** The High Arctic shelf (Ellesmere, Cornwallis, Bathurst and Somerset), Baffin's limestone, the Sverdrup above the Awingak, the Coppermine and the Shield.
+
 ## Where it comes from
 
 Looked up 2026-12-26. The reports were read as summaries and abstracts.
@@ -33,3 +41,7 @@ Looked up 2026-12-26. The reports were read as summaries and abstracts.
 - **South Baffin:** the Turner Cliffs and Gallery are only around the top of Foxe Basin.
 - **Where the Boas River shale sits** in the Red Head Rapids.
 - **Mines:** which are running, and their dates.
+- **The old rock's order** is firmer than its years. Most of the years are spaced out to keep the order, not measured.
+- **Hudson Bay's Kenogami River** is mostly offshore. How much is on Southampton or Coats wasn't checked.
+- **The Kinga, Padlei and Noomut's ages** are guesses between two dates.
+- **Bathurst and Cornwallis** share one column, and so do Somerset and Prince of Wales, though not every layer's on both.

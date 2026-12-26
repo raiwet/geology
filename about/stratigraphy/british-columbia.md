@@ -11,6 +11,14 @@ In `docs/british-columbia/`: `index.html` is the page and the Guide, `assets/js/
 - `?unit=besariver`: opens a layer, by any of its names
 - `?area=hr`: opens an area (`sp`, `fn`, `hr`, `li`, `pe`, `pi`, `nm`, `ev`, `ge`, `bo`, `sk`, `terranes`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The order in the northeast, from the province's own chart.
+- **In between:** Every stage: the chart gives only parts of periods. The Elk Valley, Georgia Basin, Bowser and Skeena, from summaries of reports.
+- **Least sure:** The Bowser's stages, the Purcell, the terranes, and what each layer's known for.
+
 ## Where it comes from
 
 Looked up 2026-12-26.

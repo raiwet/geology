@@ -11,6 +11,14 @@ In `docs/new-brunswick/`: `index.html` is the page and the Guide, `assets/js/uni
 - `?unit=albert`: opens a layer, by any of its names, with or without accents
 - `?area=ea`: opens an area (`mo`, `ea`, `ce`, `no`, `ba`, `sw`, `sj`, `belts`)
 
+## How sure it is
+
+The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+
+- **Most solid:** The Carboniferous at Moncton, Sackville and Fredericton, from the 2017 chart.
+- **In between:** The Saint John Group and Bathurst, from abstracts.
+- **Least sure:** Restigouche, Passamaquoddy, the Fundy Triassic, Woodstock and the old belts.
+
 ## Where it comes from
 
 Looked up 2026-12-26.
