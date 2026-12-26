@@ -39,17 +39,17 @@ const Places = (function () {
 	}
 
 	const plain = words => String(words).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-	const names = domain => [domain.name, domain.id, ...domain.also].map(plain);
+	const names = domain => [domain.name, domain.id, ...domain.also].map(plain), parts = domain => domain.units.map(plain);
 	const finds = Domains.FINDS.map(find => ({ ...find, ...at(find.at) }));
 	const findsIn = id => finds.filter(find => find.id === id);
 	// By any name first, then by anything said about it
 	function search(words) {
 		const wanted = plain(words), all = Object.values(DOMAINS);
 		if (!wanted) return all;
-		const score = domain => { const own = names(domain); if (own.includes(wanted)) return 0; if (own.some(name => name.startsWith(wanted))) return 1; if (own.some(name => name.includes(wanted))) return 2; if (findsIn(domain.id).some(({ name }) => plain(name).includes(wanted))) return 3; return plain([PIECES[domain.piece].name, domain.note, domain.rocks, domain.edges, domain.formed].join(' ')).includes(wanted) ? 4 : 9; };
+		const score = domain => { const own = names(domain); if (own.includes(wanted)) return 0; if (own.some(name => name.startsWith(wanted))) return 1; if (own.some(name => name.includes(wanted))) return 2; if (parts(domain).some(name => name.includes(wanted)) || findsIn(domain.id).some(({ name }) => plain(name).includes(wanted))) return 3; return plain([PIECES[domain.piece].name, domain.note, domain.rocks, domain.structure, domain.edges, domain.formed, domain.mineral, domain.naming].join(' ')).includes(wanted) ? 4 : 9; };
 		return all.map(domain => [score(domain), domain]).filter(([rank]) => rank < 9).sort((a, b) => a[0] - b[0]).map(([, domain]) => domain);
 	}
-	const find = words => { const wanted = plain(words); return Object.values(DOMAINS).find(domain => names(domain).includes(wanted))?.id ?? null; };
+	const find = words => { const wanted = plain(words); return Object.values(DOMAINS).find(domain => names(domain).includes(wanted))?.id ?? Object.values(DOMAINS).find(domain => parts(domain).includes(wanted))?.id ?? null; };
 	const covers = id => Object.entries(Shapes.ABOUT[id].km2);
 	const isBuried = id => covers(id).every(([cover]) => cover === 'buried');
 	return { PARTS, at, readSpot, beside, search, find, findsIn, finds, covers, isBuried };

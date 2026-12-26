@@ -29,8 +29,9 @@ Never rename a domain's ID: links use it.
 - **No geologist has gone over it line by line yet.** Claude put it together in December 2026.
 - **The outlines are simplified,** to about 2 km on the Shield and 3 km in the south. They were copied by hand from the province's map service, then checked by comparing areas: domains over 2,000 km² are within 5%. The small windows are only roughly the right shape, and the Nistowiak is about 40% too small.
 - **Which domain a spot is in** can be wrong near an edge. It says so within about 5 km of another domain.
-- **Reports were read as abstracts and summaries,** not cover to cover. Each domain's "How sure" line says what was looked up and what's general knowledge.
-- **Train and Dodge are the least certain,** all general knowledge. Clearwater, Nolan and Peter Lake have gaps marked "Not looked up".
+- **Reports were read as summaries and abstracts,** not cover to cover. Most of the descriptions come from the Survey's 2003 report, so anything newer than that is patchy. Each domain's "Confidence" line says how good its sources are.
+- **Sources disagree in places.** The main ones: the age of the Clearwater's granite, the Swan River Complex (Peter Lake), and the Murmac Bay Group (Beaverlodge). The page says so, and doesn't settle them.
+- **Train and Dodge rest on one report.** The buried domains have very little behind them.
 - **The bigger piece each domain belongs to isn't on the province's map.** It's from the reports, and for Wapawekka-Estevan it's a guess. Carrot River, Cypress, Vulcan and Thompson are under "Other".
 - **Cypress as the new name for the Medicine Hat block** is a reading of the map, not something the province was seen to say outright.
 - **Buried domains are known mostly from magnetic and gravity maps,** and their notes are short.
@@ -38,11 +39,13 @@ Never rename a domain's ID: links use it.
 - **What's beside what is worked out from the simplified outlines,** so a neighbour that only just touches could be missing or extra.
 - **The tests don't prove the geology.**
 
-### Check
+### Check, and what's next
 
-- Card (2012), Maxeiner (2020) and the Survey's gold report (Report 262) weren't opened. They'd settle the older names, the southwest Reindeer Zone, and the metamorphic grades.
-- The new boundary paper by Foley and others was still being prepared in 2026. Look for it in 2027.
-- Whether the Lloyd is now all in the Taltson. The province's other layer (`Precambrian_Domains`) still has a Lloyd.
+- **Not read yet:** the Survey's gold report (Report 262), Card (2012) on the Rae and Hearne, and Maxeiner (2020) on the southwest Reindeer Zone. They couldn't be opened from a chat. Michael was asked to attach them if he has copies.
+- **Michael's own corrections,** starting with the La Ronge, the Glennie, and the names he'd use.
+- **Foley and others,** the paper behind the 2026 boundaries at Manitoba. It was still being prepared in 2026. Look for it in 2027.
+- **Three readings of the map to confirm:** that the Lloyd is now all in the Taltson, the Virgin River in the Mudjatik, and the Ena in the Zemlak. The province's other layer (`Precambrian_Domains`) still has a Lloyd.
+- **Manitoba is the next province.** The plan is in Michael's Claude project, in `claude/geologic-domains-plan.md`.
 
 ## Where it comes from
 

@@ -53,7 +53,7 @@ test.describe('the domains', () => {
 	test('each is filled in', () => {
 		for (const domain of Object.values(DOMAINS)) {
 			for (const part of ['name', 'note', 'sure']) expect(domain[part], `${domain.id} ${part}`).toBeTruthy();
-			if (!domain.isShort) for (const part of ['rocks', 'grade', 'edges', 'formed']) expect(domain[part], `${domain.id} ${part}`).toBeTruthy();
+			if (!domain.isShort) for (const part of ['rocks', 'grade', 'structure', 'edges', 'formed', 'mineral']) expect(domain[part], `${domain.id} ${part}`).toBeTruthy();
 			expect(domain.colour, domain.id).toMatch(/^#/);
 			expect(domain.from.length, domain.id).toBeGreaterThan(0);
 			for (const source of domain.from) expect(Domains.SOURCES[source], `${domain.id} ${source}`).toBeTruthy();
@@ -63,11 +63,11 @@ test.describe('the domains', () => {
 	});
 	test('no name means two domains', () => {
 		const seen = {};
-		for (const { id, name, also } of Object.values(DOMAINS)) for (const one of [name, ...also]) (seen[one.toLowerCase()] ??= new Set()).add(id);
+		for (const { id, name, also } of Object.values(DOMAINS)) for (const one of [name, ...also, ...DOMAINS[id].units]) (seen[one.toLowerCase()] ??= new Set()).add(id);
 		expect(Object.entries(seen).filter(([, found]) => found.size > 1).map(([name]) => name)).toEqual([]);
 	});
 	test('finds them by old names, and by what\u2019s in them', () => {
-		for (const [words, id] of [['Lloyd', 'taltson'], ['hanson lake', 'flin-flon'], ['Virgin River', 'mudjatik'], ['wathaman batholith', 'wathaman'], ['Janice', 'wollaston'], ['eclogite', 'tantato'], ['Duck Mountain', 'thompson']]) expect(Places.search(words)[0]?.id, words).toBe(id);
+		for (const [words, id] of [['Lloyd', 'taltson'], ['hanson lake', 'flin-flon'], ['Virgin River', 'mudjatik'], ['wathaman batholith', 'wathaman'], ['Janice', 'wollaston'], ['eclogite', 'tantato'], ['Duck Mountain', 'thompson'], ['Crew Lake', 'rottenstone'], ['Pine Lake greenstone belt', 'glennie']]) expect(Places.search(words)[0]?.id, words).toBe(id);
 		expect(Places.search('zzz').length).toBe(0);
 		expect(Places.find('La Ronge')).toBe('la-ronge');
 	});
@@ -115,7 +115,7 @@ test.describe('the page', () => {
 		await expect(page.locator('#view-compare')).toBeVisible();
 		await page.selectOption('#second', 'mudjatik');
 		await expect(page.locator('#compare-table')).toContainText('Legs Lake');
-		await expect(page.locator('#compare-table')).toContainText('softened and domed');
+		await expect(page.locator('#compare-table')).toContainText('rose in domes');
 	});
 	test('shows mines and deposits only when asked', async ({ page }) => {
 		await page.goto('./');

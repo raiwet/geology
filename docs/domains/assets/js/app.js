@@ -44,30 +44,36 @@
 	const round = km2 => Number(km2.toPrecision(2)).toLocaleString('en-CA');
 	const whereIs = id => Places.covers(id).map(([cover, km2]) => `${COVERS[cover]}: about ${round(km2)} km²`).join('. ');
 	const when = ([from, to, , what]) => `${what}: ${from.toLocaleString('en-CA')} to ${to.toLocaleString('en-CA')}`;
-	const agesOf = domain => domain.ages.length ? el('span', {}, ...domain.ages.flatMap((age, i) => [i ? el('br') : null, when(age)])) : 'Not given here';
-	const findNames = id => Places.findsIn(id).map(({ name }) => name).join(', ');
+	const agesOf = domain => domain.ages.length ? el('span', {}, ...domain.ages.flatMap((age, i) => [i ? el('br') : null, when(age)])) : '';
+	// What's said about each domain, in order: here and in Compare. Anything a short one doesn't have is left out
+	const ROWS = [
+		['Province or craton', ({ piece }) => PIECES[piece].name],
+		['Extent', ({ id }) => whereIs(id)],
+		['Rock types', ({ rocks }) => rocks],
+		['Named units and belts', ({ units }) => units.join(', ')],
+		['Ages, in millions of years', domain => domain.ages.length ? agesOf(domain) : ''],
+		['Metamorphic grade', ({ grade }) => grade],
+		['Structure', ({ structure }) => structure],
+		['Boundaries', ({ edges }) => edges],
+		['Tectonic history', ({ formed }) => formed],
+		['Mineral deposits', ({ mineral }) => mineral],
+		['Also known as', ({ also }) => also.join(', ')],
+		['Changes to the name', ({ naming }) => naming],
+		['Continues into', ({ next }) => words(next).replace(/^the /, 'The ')],
+	];
 	function openDomain(id) {
 		const domain = DOMAINS[id], finds = Places.findsIn(id), next = Places.beside(id), little = el('div', { innerHTML: Figures.little(id) });
 		$('domain-name').textContent = domain.name;
 		$('domain-body').replaceChildren(
 			el('div', { className: 'top-part' }, el('p', { textContent: domain.note }), little),
 			facts([
-				['Part of', PIECES[domain.piece].name],
-				['Where', whereIs(id)],
-				domain.rocks && ['Rocks', domain.rocks],
-				domain.grade && ['Metamorphism', domain.grade],
-				(domain.ages.length || !domain.isShort) && ['Ages, in millions of years', agesOf(domain)],
-				domain.edges && ['Edges', domain.edges],
-				domain.formed && ['How it formed', domain.formed],
-				domain.uses.length && ['Known for', words(domain.uses.map((use, i) => i ? USES[use].toLowerCase() : USES[use]))],
+				...ROWS.map(([name, value]) => { const said = value(domain); return said && [name, said]; }),
 				finds.length && ['On the map', ...finds.flatMap(({ name, deposit }, i) => [i ? ', ' : null, el('a', { href: `/guides/deposit/?deposit=${deposit}`, textContent: name })])],
-				domain.also.length && ['Other names in it', domain.also.join(', ')],
-				domain.next.length && ['Carries on into', words(domain.next).replace(/^the /, 'The ')],
-				['How sure', domain.sure],
+				['Confidence', domain.sure],
 			]),
-			...(next.length ? [el('h3', { textContent: 'Beside it' }), chips(next)] : []),
+			...(next.length ? [el('h3', { textContent: 'Adjacent domains' }), chips(next)] : []),
 			el('div', { className: 'row' }, button('Compare it', () => { $('domain').close(); $('first').value = id; if ($('second').value === id) $('second').value = next[0]; compare(); goTo('compare'); scrollTo(0, 0); })),
-			el('h3', { textContent: 'Where this comes from' }),
+			el('h3', { textContent: 'References' }),
 			el('ul', { className: 'source-list' }, ...domain.from.map(source => el('li', {}, el('a', { href: SOURCES[source][1], target: '_blank', rel: 'noopener', textContent: SOURCES[source][0] })))),
 		);
 		if (!$('domain').open) $('domain').showModal();
@@ -82,7 +88,7 @@
 	$('second').value = 'la-ronge';
 	function compare() {
 		const pair = [$('first').value, $('second').value].map(id => DOMAINS[id]);
-		const rows = [['Part of', ({ piece }) => PIECES[piece].name], ['Where', ({ id }) => whereIs(id)], ['Rocks', ({ rocks }) => rocks], ['Metamorphism', ({ grade }) => grade], ['Ages, in millions of years', agesOf], ['Edges', ({ edges }) => edges], ['How it formed', ({ formed, note }) => formed ?? note], ['Known for', ({ uses }) => uses.length ? words(uses.map((use, i) => i ? USES[use].toLowerCase() : USES[use])) : 'Nothing listed here'], ['On the map', ({ id }) => findNames(id)], ['How sure', ({ sure }) => sure]];
+		const rows = [['Summary', ({ note }) => note], ...ROWS, ['Confidence', ({ sure }) => sure]];
 		$('compare-table').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...pair.map(({ id, name }) => el('th', { scope: 'col' }, button(name, () => openDomain(id), { className: 'link' }))))), el('tbody', {}, ...rows.map(([name, value]) => [name, pair.map(value)]).filter(([, both]) => both.some(Boolean)).flatMap(([name, both]) => [el('tr', {}, el('th', { className: 'row-title', colSpan: 2, scope: 'rowgroup', textContent: name })), el('tr', {}, ...both.map(one => el('td', {}, one || 'Not given here')))]))));
 	}
 
