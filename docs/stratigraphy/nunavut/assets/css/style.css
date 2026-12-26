@@ -1,0 +1,7 @@
+/* Nunavut's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #8b2c69; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #efaad3; } }
+
+}

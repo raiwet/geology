@@ -74,7 +74,7 @@ export async function placeTests({ folder, name, shared = [] }) {
 			await page.goto('./');
 			const [picture] = await Promise.all([page.waitForEvent('download'), page.click('[data-save=column][data-kind=svg]')]);
 			const text = (await fs.readFile(await picture.path())).toString();
-			expect(text).toContain('rgb(152, 201, 232)');  // limestone
+			expect(text).toContain('rgb(242, 220, 148)');  // sandstone, which every first area has
 			expect(text).not.toMatch(/class=|var\(/);
 			for (const [view, part] of [['Column', 'column'], ['Compare', 'compare']]) {
 				await page.click(`#tabs label:has-text("${view}")`);

@@ -21,6 +21,9 @@ const places = [
 	{ name: "Nova Scotia", folder: "nova-scotia", group: "canada", text: "Joggins, Springhill’s and Cape Breton’s coal, the salt and gypsum, the Meguma’s gold, and Sable Island’s gas. Compare areas, follow a layer next door, and check a well’s tops." },
 	{ name: "Prince Edward Island", folder: "prince-edward-island", group: "canada", text: "The red sandstone, and the coal, salt and lava under it that only deep wells have reached. Compare the island’s three parts, follow a layer to the mainland, and check a well’s tops." },
 	{ name: "Newfoundland and Labrador", folder: "newfoundland-and-labrador", group: "canada", text: "Mistaken Point, Signal Hill, the west coast’s limestone, Buchans, Hibernia’s oil, and Labrador’s iron and uranium. Compare areas, follow a layer into Quebec or Nova Scotia, and check a well’s tops." },
+	{ name: "Yukon", folder: "yukon", group: "canada", text: "Eagle Plain, the North Slope, the zinc and silver of the Selwyn Basin, Whitehorse’s old volcanoes, and the southeast’s gas. Compare areas, follow a layer into British Columbia or the Northwest Territories, and check a well’s tops." },
+	{ name: "Northwest Territories", folder: "northwest-territories", group: "canada", text: "The Mackenzie Delta’s gas, Norman Wells’ oil, the Nahanni, Pine Point, Banks Island, Yellowknife’s gold and Great Slave Lake’s East Arm. Compare areas, follow a layer next door, and check a well’s tops." },
+	{ name: "Nunavut", folder: "nunavut", group: "canada", text: "The Sverdrup Basin’s gas, Ellesmere’s fossils, Polaris, Baffin, Southampton Island, Baker Lake’s uranium, and copper by Kugluktuk. Compare areas, follow a layer next door, and check a well’s tops." },
 	{ name: "Saskatchewan", folder: "saskatchewan", group: "canada", text: "From the glacial drift down to the Shield. Look up a formation by any of its names, compare areas, and check a well’s tops." },
 ];
 

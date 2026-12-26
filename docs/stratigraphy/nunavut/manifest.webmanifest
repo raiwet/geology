@@ -1,0 +1,29 @@
+{
+	"id": "/stratigraphy/nunavut/",
+	"name": "Nunavut Stratigraphy",
+	"short_name": "Nunavut",
+	"description": "Nunavut's layers: the Sverdrup Basin, Ellesmere, Cornwallis, Somerset, Baffin and Hudson Bay, and the old rock at Baker Lake, Nanisivik, Kugluktuk and Bathurst Inlet, with a place to check a well's tops.",
+	"start_url": "/stratigraphy/nunavut/",
+	"scope": "/stratigraphy/nunavut/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#8b2c69",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

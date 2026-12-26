@@ -1,0 +1,7 @@
+/* Yukon's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #7a5a0c; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e8c670; } }
+
+}
