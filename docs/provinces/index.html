@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+	Geologic Provinces: raiwet.ca/geologic-provinces/
+	The 17 big pieces of rock that make up Canada: a map to tap, two side by side, how the country came
+	together, and a place to look one up by name or by latitude and longitude. Geologic Domains is the
+	close-up of Saskatchewan's.
+
+	Everything happens on your device: the Content-Security-Policy below stops the page from making data requests.
+
+	/geologic-provinces/?province=superior  opens one province, by any of its names
+	/geologic-provinces/?at=57.5,-105.4     says which province a spot is in
+
+	What each province is lives in provinces.js, where it is in shapes.js, finding things in places.js, the
+	drawings in figures.js, and the page in app.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Geologic Provinces</title>
+		<meta name="description" content="A map of the 17 big pieces of rock that make up Canada. Tap one for its rocks, ages, edges, deposits, main parts and how it formed.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/geologic-provinces/">
+		<meta property="og:title" content="Geologic Provinces">
+		<meta property="og:description" content="A map of the 17 big pieces of rock that make up Canada. Tap one for its rocks, ages, edges, deposits, main parts and how it formed.">
+		<meta property="og:image" content="https://raiwet.ca/geologic-provinces/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Geologic Provinces icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#8a4b2d">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view extent"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Geologic Provinces</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="map" checked><span>Map</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="timeline"><span>Timeline</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+				</div>
+			</div>
+
+			<div id="view-map">
+				<p>The 17 big pieces of rock that make up Canada. Tap one to read about it. A geologic province has nothing to do with the provinces we vote in. It’s a large area whose rocks share a history.</p>
+				<div class="choices" role="radiogroup" aria-label="How much to show">
+					<label><input type="radio" name="extent" value="all" checked><span>All of Canada</span></label>
+					<label><input type="radio" name="extent" value="west"><span>West</span></label>
+					<label><input type="radio" name="extent" value="east"><span>East</span></label>
+					<label><input type="radio" name="extent" value="north"><span>North</span></label>
+				</div>
+				<div class="drawing" id="map"></div>
+				<ul class="key" id="map-key"></ul>
+				<label class="check"><input type="checkbox" id="show-parts"> <span>Show the main parts inside them</span></label>
+				<div id="pieces"></div>
+				<p>For a closer look at Saskatchewan’s Shield, see <a href="/geologic-domains/">Geologic Domains</a>. For how a province differs from a craton, a domain or a formation, see the <a href="/guides/geologic-units/">Geologic Units Guide</a>.</p>
+				<p class="muted">Contains information licensed under the Open Government Licence – Canada. The outlines are simplified, and the borders are from a 1996 map.</p>
+			</div>
+
+			<div id="view-compare" hidden>
+				<div class="fields">
+					<div><label for="first">First province</label><select id="first"></select></div>
+					<div><label for="second">Second province</label><select id="second"></select></div>
+				</div>
+				<div id="compare-table"></div>
+			</div>
+
+			<div id="view-timeline" hidden>
+				<h2>How Canada came together</h2>
+				<p>What was being made or changed at each step is in colour. What had already been part of an earlier step is dark grey. The maps show where things are today, not where they were then.</p>
+				<ol id="steps"></ol>
+				<h2>Each province’s rocks</h2>
+				<p>When they formed and were changed, in millions of years ago. Tap one to read about it.</p>
+				<ul class="key" id="timeline-key"></ul>
+				<div class="drawing" id="timeline"></div>
+				<p class="muted">The scale isn’t even. It changes at 2,800, 1,700 and 600, to give more room to the busiest times.</p>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, a rock, or a latitude and longitude</label>
+				<input type="text" id="find" placeholder="Abitibi, anorthosite, 50.4, -104.6…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<div class="answer" id="spot" aria-live="polite" hidden></div>
+				<div id="by-name">
+					<span class="label" id="uses-label">Known for</span>
+					<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+					<p class="muted" id="found-note" aria-live="polite"></p>
+					<div id="found"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="province" aria-labelledby="province-name">
+				<div class="dialog-head"><h2 id="province-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="province-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Map</b> shows every province. Tap one to read about it, or use the buttons under the map. West, East and North zoom in.</p>
+						<p><b>Compare</b> puts two side by side. <b>Timeline</b> shows how the country came together, in 11 steps, and when each province’s rocks formed.</p>
+						<p><b>Look up</b> finds a province by any name, or by what’s in it, like the Abitibi. It also takes a latitude and longitude, like <code>50.4, -104.6</code>. The pills show the ones known for gold, oil and so on.</p>
+					</section>
+					<section class="part">
+						<h3>What a geologic province is</h3>
+						<p>A <b>geologic province</b> is a large area whose rocks share a history: most of all, when they were last folded and heated. Canada has 17, of four kinds.</p>
+						<ul>
+							<li><b>Shield provinces</b> are very old crust at the surface.</li>
+							<li><b>Platforms</b> are flat layers on top of that crust.</li>
+							<li><b>Orogens</b> are belts made by mountain building.</li>
+							<li><b>Continental shelves</b> are the continent’s edges under the sea.</li>
+						</ul>
+						<p>A <b>craton</b> is different: it’s a piece of old crust that has stayed strong for a very long time, whether you can see it or not. The Superior Province and the Superior Craton are nearly the same thing. The Churchill Province holds more than one craton.</p>
+					</section>
+					<section class="part">
+						<h3>The parts inside them</h3>
+						<p>What the next size down is called depends on where you are:</p>
+						<ul>
+							<li>In the Superior, <b>subprovinces</b>, or <b>terranes</b>.</li>
+							<li>In the Churchill, <b>cratons</b>, <b>zones</b> and <b>orogens</b>, and then <b>domains</b>, like Saskatchewan’s.</li>
+							<li>In the Cordillera, <b>belts</b>, with <b>terranes</b> inside them. A terrane is a piece that came from somewhere else.</li>
+							<li>In the Appalachians, <b>zones</b>.</li>
+							<li>On platforms and shelves, <b>basins</b>, with <b>arches</b> between them. Inside a basin, the layers are <b>groups</b> and <b>formations</b>.</li>
+						</ul>
+						<p>The <a href="/guides/geologic-units/">Geologic Units Guide</a> goes through these words one at a time.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul><li><code>raiwet.ca/geologic-provinces/?province=superior</code></li><li><code>raiwet.ca/geologic-provinces/?at=50.4,-104.6</code></li></ul>
+					</section>
+					<section class="part">
+						<h3>Confidence</h3>
+						<p>The borders are from a national map published in 1996, simplified to about 8 km. A spot within 15 km of an edge could be on either side, and small patches are left out. Newer maps move some lines. The biggest difference is on the coast of Labrador, where the Makkovik is now a province of its own.</p>
+						<p>What’s said about each province was put together by Claude in December 2026, from reports, summaries and some general knowledge. No geologist has gone over it line by line yet. Each province’s “Confidence” line says how good the sources are.</p>
+						<p>The spots for the parts are only roughly in their middle. It’s for reference and learning, not for a report or a filing.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The borders are from the Geological Survey of Canada’s <a href="https://doi.org/10.4095/208175" target="_blank" rel="noopener">Geological Map of Canada</a> (Wheeler and others, 1996, Map 1860A). Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada" target="_blank" rel="noopener">Open Government Licence – Canada</a>. The government hasn’t endorsed this page. The coast and today’s borders are from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>.</p>
+						<p>Each province lists its own sources.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p><a href="/geologic-domains/">Geologic Domains</a> is the close-up of Saskatchewan. <a href="/stratigraphy/">Stratigraphy</a> has the layers of every province and territory. <a href="/geologic-timescale/">Geologic Timescale</a> has the ages. The <a href="/guides/structure/">Structure</a>, <a href="/guides/metamorphic/">Metamorphic</a> and <a href="/guides/geology/">Geology</a> Guides explain folds, metamorphism and plates.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is never saved or sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="assets/js/shapes.js"></script>  <!-- where each province is -->
+		<script src="assets/js/provinces.js"></script>  <!-- what each province is -->
+		<script src="assets/js/places.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
