@@ -1,0 +1,7 @@
+/* Newfoundland and Labrador's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #3f3d9b; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #b9b8f5; } }
+
+}

@@ -17,6 +17,10 @@ const places = [
 	{ name: "Manitoba", folder: "manitoba", group: "canada", text: "The southwest’s oil country, the limestone around Winnipeg and the Interlake, and the Hudson Bay side. Follow a layer over the border, and check a well’s tops." },
 	{ name: "Ontario", folder: "ontario", group: "canada", text: "The southwest’s oil and salt, the Niagara Escarpment, Toronto, Ottawa and Hudson Bay, with the Huronian and Thunder Bay’s old rock. Compare areas, look up a formation by any of its names, and check a well’s tops." },
 	{ name: "Quebec", folder: "quebec", group: "canada", text: "The St. Lawrence Lowlands, Anticosti, Gaspé, the Appalachians and the Magdalen Islands, with the Abitibi, Chibougamau and the Labrador Trough’s old rock. Compare areas, look up a formation by any of its names, and check a well’s tops." },
+	{ name: "New Brunswick", folder: "new-brunswick", group: "canada", text: "Moncton’s potash and gas, Bathurst’s ore, Saint John’s Cambrian, Chaleur Bay and Minto’s coal. Compare areas, follow a layer into Quebec or Nova Scotia, and check a well’s tops." },
+	{ name: "Nova Scotia", folder: "nova-scotia", group: "canada", text: "Joggins, Springhill’s and Cape Breton’s coal, the salt and gypsum, the Meguma’s gold, and Sable Island’s gas. Compare areas, follow a layer next door, and check a well’s tops." },
+	{ name: "Prince Edward Island", folder: "prince-edward-island", group: "canada", text: "The red sandstone, and the coal, salt and lava under it that only deep wells have reached. Compare the island’s three parts, follow a layer to the mainland, and check a well’s tops." },
+	{ name: "Newfoundland and Labrador", folder: "newfoundland-and-labrador", group: "canada", text: "Mistaken Point, Signal Hill, the west coast’s limestone, Buchans, Hibernia’s oil, and Labrador’s iron and uranium. Compare areas, follow a layer into Quebec or Nova Scotia, and check a well’s tops." },
 	{ name: "Saskatchewan", folder: "saskatchewan", group: "canada", text: "From the glacial drift down to the Shield. Look up a formation by any of its names, compare areas, and check a well’s tops." },
 ];
 

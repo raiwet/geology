@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+	Prince Edward Island Stratigraphy: raiwet.ca/stratigraphy/prince-edward-island/
+	What's under Prince Edward Island, area by area: a column to tap through, the areas side by side, a place to
+	look up any layer by its name, old name or short name, and a check for a well's tops.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/stratigraphy/prince-edward-island/?unit=orbyhead   opens one layer, by any of its names
+	/stratigraphy/prince-edward-island/?area=we      opens one area: ce, we or ea
+
+	What each layer is lives in units.js, and what sits on what in place.js. Everything else is shared by
+	every place, in ../assets.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Prince Edward Island Stratigraphy</title>
+		<meta name="description" content="Prince Edward Island's layers, from the glacial drift and red sandstone down through the coal and salt that only deep wells have reached, with a place to check a well's tops.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/stratigraphy/prince-edward-island/">
+		<meta property="og:title" content="Prince Edward Island Stratigraphy">
+		<meta property="og:description" content="Prince Edward Island's layers, from the glacial drift and red sandstone down through the coal and salt that only deep wells have reached, with a place to check a well's tops.">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/prince-edward-island/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Prince Edward Island Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#a83c1c">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- this place's own colour -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view area detail"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Prince Edward Island Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="column" checked><span>Column</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+					<label><input type="radio" name="view" value="well"><span>Well tops</span></label>
+				</div>
+			</div>
+
+			<div id="view-column">
+				<div role="radiogroup" aria-label="Area" id="areas">
+					<span class="label">Part of the island</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="ce" checked><span>Central</span></label>
+						<label><input type="radio" name="area" value="we"><span>West</span></label>
+						<label><input type="radio" name="area" value="ea"><span>East</span></label>
+					</div>
+				</div>
+				<p class="muted" id="area-note"></p>
+				<div id="column-part">
+					<div class="choices" role="radiogroup" aria-label="Detail" id="detail">
+						<label><input type="radio" name="detail" value="formations" checked><span>Formations</span></label>
+						<label><input type="radio" name="detail" value="members"><span>Members and markers too</span></label>
+					</div>
+					<div class="drawing" id="column"></div>
+					<p class="muted">Not to scale. Tap a layer for more. The colour is the main kind of rock, and most layers have others in them. A gap is where rock was worn away, or never laid down. Tags are what a layer’s known for somewhere in the province, and not always in this area.</p>
+					<div class="row">
+						<button type="button" data-save="column" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="column" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+				<div id="shield-part" hidden></div>
+			</div>
+
+			<div id="view-compare" hidden>
+				<p>The three parts of the island, level with each other. Below the red beds they’re much the same, as only a handful of wells have gone that deep.</p>
+				<div class="wide-table" id="compare" tabindex="0" role="region" aria-label="The areas side by side"></div>
+				<p class="muted">Not to scale. A half block is a layer about the same age as the one beside it, in a different spot.</p>
+				<div class="row">
+						<button type="button" data-save="compare" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="compare" data-kind="svg">Save as SVG</button>
+					</div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, an old name, or a short one</label>
+				<input type="text" id="find" placeholder="Orby Head, Malpeque, Green Gables…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<span class="label" id="uses-label">Known for</span>
+				<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<div id="view-well" hidden>
+				<p>Paste a well’s tops to put them in order, work out thicknesses, and see what’s out of place or left out.</p>
+				<div class="fields">
+					<div><label for="well-area">Where it is</label><select id="well-area"></select></div>
+					<div><label for="kelly">KB elevation, m (if you want subsea)</label><input type="text" id="kelly" inputmode="decimal" placeholder="18" autocomplete="off" enterkeyhint="done"></div>
+				</div>
+				<label for="tops">Tops in metres, one to a line</label>
+				<textarea id="tops" rows="8" placeholder="Egmont Bay 520&#10;Bradelle 1,020&#10;TD 1,100" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+				<div class="row"><button type="button" id="well-example">Try a made-up well</button><button type="button" id="well-clear">Clear</button></div>
+				<div id="well-problems" aria-live="polite"></div>
+				<div id="well-result" hidden>
+					<div class="drawing" id="well"></div>
+					<div class="wide-table" id="well-table"></div>
+					<p class="muted">Thickness is down to the next top listed that isn’t part of the same layer. In a slanted or horizontal hole, use true vertical depths.</p>
+					<div class="row">
+						<button type="button" class="main" id="well-copy">Copy the table</button>
+						<button type="button" id="well-csv">Save the table</button>
+						<button type="button" data-save="well" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="well" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Column</b> is what’s under one area, from the top down. Pick the area, then tap a layer for what it is, how old and how thick it is, what’s above and below it, and its other names.</p>
+						<p><b>Compare</b> puts areas side by side. It’s the quickest way to see that the oldest red rock is in the west.</p>
+						<p><b>Look up</b> finds a layer by any name. The pills show every layer known for water, coal, salt, fossils and gas.</p>
+						<p><b>Well tops</b> checks a list of tops against the column.</p>
+						<p>The layers carry on into Nova Scotia and New Brunswick, and Quebec’s Magdalen Islands. Those have links, under the names used there.</p>
+					</section>
+					<section class="part">
+						<h3>One island, one kind of rock</h3>
+						<p>All the rock you can see is red sandstone, mudstone and conglomerate from about 310 to 280 million years ago. It’s tilted very gently to the northeast, so the oldest is in the west and the youngest is near Cavendish.</p>
+						<p>Each layer starts with coarse, pebbly sandstone and gets finer upward. That’s how they were told apart: five big cycles, one on top of another.</p>
+						<ul>
+							<li><b>Central PEI</b> has the most layers.</li>
+							<li><b>West Prince</b> has the oldest. The top two are gone.</li>
+							<li><b>Eastern PEI</b> uses the names from the wells there and offshore for the older red beds.</li>
+						</ul>
+						<p>Everything under the Miminegash is known only from a few deep wells, and from seismic lines.</p>
+					</section>
+					<section class="part">
+						<h3>What’s under it</h3>
+						<p>Below the red beds, the pile goes on for kilometres: coal, a lake, a salty sea, and lava. Under the gulf to the northeast it’s one of the deepest basins in Canada, up to about 12 km. Wells have looked for oil and gas since the 1940s, and found some gas, but none worth selling yet.</p>
+						<p>There’s no Shield column here. Nobody’s drilled deep enough on the island to say for sure what the oldest rock is.</p>
+					</section>
+					<section class="part">
+						<h3>The names</h3>
+						<p>Not everyone uses these names for the red beds. They’re from 1989, and since the layers look so alike, some geologists just say Pictou Group. In the wells, the chart puts the Miminegash, Green Gables and Bradelle in the Morien Group, with Cape Breton’s coal. Other reports leave them in the Pictou.</p>
+						<p>A <b>formation</b> is a body of rock you can recognize and map. Formations that go together make a <b>group</b>. A <b>member</b> is a part of a formation. The years given for a gap are rough.</p>
+					</section>
+					<section class="part">
+						<h3>Checking tops</h3>
+						<p>Put one top on each line: a name, then a depth. <code>Egmont Bay 520</code> works, and so do short names. A comma in a depth is for thousands. Add <code>TD 1,495</code> for the bottom of the hole.</p>
+						<p>It says when a younger layer is below an older one, when a name isn’t in that area’s column, and which layers usually come between two of your tops. It can’t tell you if a pick is right. The red beds look much the same all the way down, so their tops are hard to pick, even for people who know them.</p>
+						<p>Subsea is the KB elevation minus the depth, so below sea level is negative.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul>
+							<li><code>raiwet.ca/stratigraphy/prince-edward-island/?unit=orbyhead</code></li>
+							<li><code>raiwet.ca/stratigraphy/prince-edward-island/?area=we</code></li>
+						</ul>
+						<p>The areas are <code>ce</code> (Central PEI), <code>we</code> (West Prince) and <code>ea</code> (Eastern PEI).</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The order is from <a href="https://novascotia.ca/onshore-atlas/docs/NSDOE%20Open%20File%20Report%202017-02%20Correlation%20chart%20for%20Late%20Devonian%20to%20Permian%20stratified%20rocks%20of%20the%20Maritimes%20Basin%2C%20Atlantic%20Canada(1).pdf" target="_blank" rel="noopener">a 2017 chart of the whole Maritimes Basin</a> (Waldron, Giles and Thomas). It has one column for the island. The red beds’ names are van de Poll’s, from 1989, and their thicknesses are from the federal lexicon’s pages on <a href="https://weblex.canada.ca/html/004000/GSCC00053004520.html" target="_blank" rel="noopener">the Egmont Bay</a> and <a href="https://weblex.canada.ca/html/012000/GSCC00053012217.html" target="_blank" rel="noopener">the red beds</a>.</p>
+						<p>Which layer is at the surface where, the tags and most of the descriptions are from general knowledge.</p>
+						<p>Ages in years are from the <a href="/geologic-timescale/">2026 timescale</a>. This is for reference and learning. For filing, or picking a core point, use the province’s own picks and a nearby well.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>The <a href="/guides/geology/">Geology</a>, <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> and <a href="/guides/petroleum-geology/">Petroleum Geology</a> Guides explain why the layers are the way they are. The <a href="/guides/well-site/">Well-Site Guide</a> covers picking tops. <a href="/stratigraphy/">Other places</a> are laid out the same way.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../assets/js/times.js"></script>
+		<script src="assets/js/units.js"></script>  <!-- this place's layers -->
+		<script src="assets/js/place.js"></script>  <!-- its areas, and what sits on what -->
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/columns.js"></script>
+		<script src="../assets/js/wells.js"></script>
+		<script src="../assets/js/figures.js"></script>
+		<script src="../assets/js/page.js"></script>  <!-- the page: the same for every place -->
+	</body>
+</html>
