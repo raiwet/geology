@@ -19,7 +19,7 @@
 	const roomIn = id => Math.floor($(id).clientWidth);
 	function draw() {
 		if (picked('view') === 'column') drawColumn();
-		if (picked('view') === 'compare') $('compare').innerHTML = Figures.compare({ wide: roomIn('compare') });
+		if (picked('view') === 'compare') $('compare').innerHTML = Figures.compare({ wide: roomIn('compare'), areas: Place.SIDES?.[picked('side')] });
 		if (picked('view') === 'well') checkWell();
 	}
 	function showView() { for (const view of VIEWS) $(`view-${view}`).hidden = view !== picked('view'); say(''); draw(); }
@@ -36,6 +36,7 @@
 		$('shield-part').hidden = !isShield;
 		if (!isShield) $('column').innerHTML = Figures.column({ area, isDeep: picked('detail') === 'members', wide: roomIn('column') });
 	}
+	for (const input of document.querySelectorAll('input[name="side"]')) input.addEventListener('change', draw);  // which areas to compare, where there are too many for one drawing
 	for (const name of ['area', 'detail']) for (const input of document.querySelectorAll(`input[name="${name}"]`)) input.addEventListener('change', drawColumn);
 	const facts = rows => el('dl', { className: 'facts' }, ...rows.filter(Boolean).map(([name, ...value]) => el('div', {}, el('dt', { textContent: name }), el('dd', {}, ...value))));
 	$('shield-part').append(el('p', { textContent: Place.HARD_ROCK }), ...SHIELD.flatMap(({ name, where, what, parts }) => [el('h2', { textContent: name }), el('p', {}, el('b', { textContent: `${where}. ` }), what), ...(parts.length ? [facts(parts)] : [])]));
@@ -61,13 +62,13 @@
 	}
 	// What's right above and below it in an area. A member's neighbours can be other members
 	function nextTo(id, area) {
-		const isDeep = !Columns.build(area, false).some(one => one.id === id), list = Columns.build(area, isDeep), inside = one => one.id && Columns.family(one.id).includes(id), first = list.findIndex(inside), last = list.findLastIndex(inside);
+		const isDeep = !Columns.build(area, false).some(one => one.id === id), list = Columns.build(area, isDeep), inside = one => one.id && Columns.family(one.id, area).includes(id), first = list.findIndex(inside), last = list.findLastIndex(inside);
 		if (first < 0) return null;
 		const step = (at, by) => { let gap = false; for (let i = at + by; list[i]; i += by) { if (list[i].gap !== undefined) gap = true; else if (!list[i].beside) return { id: list[i].id, gap }; } return null; };
 		return { above: step(first, -1), below: step(last, 1), beside: list[first].beside };
 	}
 	function openUnit(id, area = null) {
-		const unit = UNITS[id], areas = Columns.areasOf(id), here = area && areas.includes(area) ? area : areas.includes(picked('area')) ? picked('area') : areas[0], body = $('unit-body'), near = nextTo(id, here), kids = [...new Set([...(unit.parts ?? []), ...Columns.children(id)])].filter(kid => Columns.placeOf(kid, here)).sort((a, b) => Columns.placeOf(a, here)[0] - Columns.placeOf(b, here)[0]), uses = Columns.allUses(id), up = Columns.family(id).slice(1);
+		const unit = UNITS[id], areas = Columns.areasOf(id), here = area && areas.includes(area) ? area : areas.includes(picked('area')) ? picked('area') : areas[0], body = $('unit-body'), near = nextTo(id, here), kids = [...new Set([...(unit.parts ?? []), ...Columns.children(id, here)])].filter(kid => Columns.placeOf(kid, here)).sort((a, b) => Columns.placeOf(a, here)[0] - Columns.placeOf(b, here)[0]), uses = Columns.allUses(id), up = Columns.family(id, here).slice(1);
 		const side = (one, name) => el('p', { className: 'next-to' }, el('b', { textContent: `${name}: ` }), ...(one ? [button(UNITS[one.id].name, () => openUnit(one.id, here), { className: 'link' }), ...(one.gap ? [', across a gap'] : [])] : [name === 'Above' ? 'nothing. It\u2019s at the surface' : 'nothing. It\u2019s the bottom']));
 		$('unit-name').textContent = unit.name;
 		body.replaceChildren(
@@ -167,7 +168,7 @@
 		copy.prepend(back);
 		return { wide: wide + edge * 2, tall: tall + edge * 2, text: new XMLSerializer().serializeToString(copy) };
 	}
-	const MOST = 16e6, NAMES = { column: () => `${Place.folder}-${AREAS[picked('area')].name.toLowerCase().replace(/ /g, '-')}`, compare: () => `${Place.folder}-compared`, well: () => 'well-tops' };  // an iPhone draws nothing on a canvas bigger than this
+	const MOST = 16e6, NAMES = { column: () => `${Place.folder}-${AREAS[picked('area')].name.toLowerCase().replace(/ /g, '-')}`, compare: () => [Place.folder, picked('side'), 'compared'].filter(Boolean).join('-'), well: () => 'well-tops' };  // an iPhone draws nothing on a canvas bigger than this
 	for (const one of document.querySelectorAll('[data-save]')) one.addEventListener('click', async () => {
 		const { save, kind } = one.dataset, { wide, tall, text } = paper($(save).firstElementChild), name = NAMES[save](), blob = new Blob([text], { type: 'image/svg+xml' });
 		if (kind === 'svg') return Files.save(blob, `${name}.svg`);

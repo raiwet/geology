@@ -5,16 +5,17 @@
 //   find         a layer from a name, an old name or a short one
 const Columns = (function () {
 	const { UNITS } = Units, { TIMES } = Times;
-	const { AREAS, COMPARED, ROWS, ALONE = {} } = Place;
+	const { AREAS, COMPARED, ROWS, ALONE = {}, PART_OF = {} } = Place;
 	const cellsOf = area => ALONE[area] ? ALONE[area].map(([cell]) => cell) : ROWS.map(row => row[COMPARED.indexOf(area)]);
 	const isGap = row => typeof row[0] === 'number';
 	const split = cell => cell ? cell.split('|') : [];
 
-	// Up through what it's part of: [itself, formation, group…]
-	const family = id => { const all = []; for (let at = id; at; at = UNITS[at].in) all.push(at); return all; };
+	// Up through what it's part of: [itself, formation, group…]. What some layers are part of depends on the area
+	const upFrom = (id, area) => PART_OF[area]?.[id] ?? UNITS[id].in;
+	const family = (id, area) => { const all = []; for (let at = id; at; at = upFrom(at, area)) all.push(at); return all; };
 	// The formation a member belongs to, or itself
-	const formationOf = id => UNITS[id].rank === 'formation' || UNITS[id].rank === 'group' ? id : family(id).find(one => UNITS[one].rank === 'formation') ?? id;
-	const groupOf = id => family(id).filter(one => UNITS[one].rank === 'group').at(-1) ?? null;
+	const formationOf = (id, area) => (UNITS[id].rank === 'formation' || UNITS[id].rank === 'group') && !PART_OF[area]?.[id] ? id : family(id, area).find((one, i) => UNITS[one].rank === 'formation' && (i || UNITS[id].rank !== 'formation')) ?? id;
+	const groupOf = (id, area) => family(id, area).filter(one => UNITS[one].rank === 'group').at(-1) ?? null;
 	const startOf = id => UNITS[id].from ? TIMES[UNITS[id].from][1] : null, endOf = id => UNITS[id].to ? TIMES[UNITS[id].to][2] : null;
 	const periodOf = id => UNITS[id].from ? TIMES[UNITS[id].from][3] : 'precambrian';
 
@@ -30,8 +31,8 @@ const Columns = (function () {
 			if (!cell) return;
 			const [main, side] = split(cell);
 			if (isDeep) { for (const id of UNITS[main].parts ?? [main]) place(id); }
-			else if (UNITS[main].rank !== 'marker') { const id = formationOf(main); if (seen.has(id)) gapped = false; place(id); }
-			if (side && last[side] === row && (isDeep || !UNITS[side].tongue)) place(side, { beside: [...beside[side]] });
+			else if (UNITS[main].rank !== 'marker') { const id = formationOf(main, area); if (seen.has(id)) gapped = false; place(id); }
+			if (side && last[side] === row && (isDeep || !UNITS[side].tongue && !['member', 'marker'].includes(UNITS[side].rank))) place(side, { beside: [...beside[side]] });
 		});
 		// How much time is missing: from the end of what's below to the start of what's above. Rounded, as ages are only by stage
 		out.forEach((one, i) => { if (one.gap) { const above = startOf(out[i - 1].id), below = endOf(out[i + 1].id), years = above !== null && below !== null ? below - above : 0; one.gap = years >= 15 ? Math.round(years / 10) * 10 : years >= 5 ? Math.round(years / 5) * 5 : null; } });
@@ -44,7 +45,7 @@ const Columns = (function () {
 		if (places[area]) return places[area];
 		const all = {}, note = (id, from, to = from) => { const old = all[id]; all[id] = old ? [Math.min(old[0], from), Math.max(old[1], to)] : [from, to]; };
 		cellsOf(area).forEach((cell, row) => { if (typeof cell === 'string') for (const id of split(cell)) {
-			for (const one of family(id)) note(one, row, UNITS[id].parts ? row + 0.9 : row);
+			for (const one of family(id, area)) note(one, row, UNITS[id].parts ? row + 0.9 : row);
 			(UNITS[id].parts ?? []).forEach((part, i) => { for (const one of family(part)) if (one !== id && !family(id).includes(one)) note(one, row + i / 10); });
 		} });
 		return places[area] = all;
@@ -77,8 +78,9 @@ const Columns = (function () {
 		return near ? [UNITS[near]] : [];
 	}
 
-	const usesOf = (id, area) => (UNITS[id].chart?.[area] ?? '').split(' ').filter(Boolean);
+	// The tags in a drawing: what the province's chart marks, or where a chart marks nothing, what the layer's known for
+	const usesOf = (id, area) => (Place.IS_UNMARKED ? UNITS[id].more ?? '' : UNITS[id].chart?.[area] ?? '').split(' ').filter(Boolean);
 	const allUses = id => [...new Set([...Object.values(UNITS[id].chart ?? {}), UNITS[id].more ?? ''].flatMap(words => words.split(' ')).filter(Boolean))];
-	const children = id => Object.values(UNITS).filter(unit => unit.in === id).map(unit => unit.id);
+	const children = (id, area) => Object.values(UNITS).filter(unit => upFrom(unit.id, area) === id).map(unit => unit.id);
 	return { AREAS, COMPARED, ROWS, isGap, split, build, placeOf, areasOf, family, formationOf, groupOf, startOf, endOf, periodOf, find, guess, search, usesOf, allUses, children };
 })();

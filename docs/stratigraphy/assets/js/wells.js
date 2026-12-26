@@ -21,9 +21,9 @@ const Wells = (function () {
 			if (!id) { unknown.push({ name: read.name, depth: read.depth, guess: Columns.guess(read.name) }); continue; }
 			tops.push({ id, typed: read.name, name: UNITS[id].name, depth: read.depth, subsea: kelly === null ? null : kelly - read.depth, notes: [], extra: [], isWrong: false });
 		}
-		tops.sort((a, b) => a.depth - b.depth || (Columns.placeOf(a.id, area)?.[0] ?? 0) - (Columns.placeOf(b.id, area)?.[0] ?? 0) || Columns.family(a.id).length - Columns.family(b.id).length);
+		tops.sort((a, b) => a.depth - b.depth || (Columns.placeOf(a.id, area)?.[0] ?? 0) - (Columns.placeOf(b.id, area)?.[0] ?? 0) || Columns.family(a.id, area).length - Columns.family(b.id, area).length);
 		const placed = tops.filter(top => { top.place = Columns.placeOf(top.id, area); if (!top.place) top.notes.push(`Not in the ${Columns.AREAS[area].isName ? Columns.AREAS[area].name : Columns.AREAS[area].name.toLowerCase()} column`); return top.place; });
-		const isPart = (inner, outer) => inner.id !== outer.id && Columns.family(inner.id).includes(outer.id);
+		const isPart = (inner, outer) => inner.id !== outer.id && Columns.family(inner.id, area).includes(outer.id);
 
 		// Out of order: a younger layer below an older one. A group and its own first layer can share a top
 		placed.forEach((top, i) => {
@@ -43,7 +43,7 @@ const Wells = (function () {
 		placed.forEach((top, i) => {
 			const next = placed.slice(i + 1).find(other => !isPart(other, top));
 			if (!next || top.isWrong || next.isWrong) return;
-			top.extra = usual.filter(id => { const [from] = Columns.placeOf(id, area); return from > top.place[1] && Columns.placeOf(id, area)[1] < next.place[0] && !Columns.family(id).some(one => listed.has(one)) && !Columns.children(id).some(one => listed.has(one)); });
+			top.extra = usual.filter(id => { const [from] = Columns.placeOf(id, area); return from > top.place[1] && Columns.placeOf(id, area)[1] < next.place[0] && !Columns.family(id, area).some(one => listed.has(one)) && !Columns.children(id, area).some(one => listed.has(one)); });
 			if (top.extra.length) top.notes.push(`Also takes in, if they’re here: ${top.extra.map(id => UNITS[id].name).join(', ')}`);
 		});
 		if (end !== null && tops.some(({ depth }) => depth > end)) unread.push(`TD ${end}, which is above some of the tops`);

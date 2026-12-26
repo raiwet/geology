@@ -5,6 +5,7 @@
 @media (min-width: 960px) { #tabs { grid-template-columns: repeat(4, 8.5rem); } }
 @media (max-width: 480px) { #tabs span { padding: 0 0.4rem; font-size: 0.95rem; } }
 #view-column, #view-compare, #view-look, #view-well { margin-top: 1.4rem; }
+#areas .choices + .label { margin-top: 0.9rem; }
 #area-note { margin: 0.8rem 0 1.2rem; }
 
 /* Drawings are drawn at their real size, so their words stay readable */
@@ -47,6 +48,14 @@
 .use-gasshow { fill: #fbdcd2; }
 .use-silica { fill: #f6eccb; }
 .use-stone { fill: #cfe3f1; }
+.use-bitumen { fill: #b8a88f; }
+.use-source { fill: #cfc6b4; }
+.use-water { fill: #b9dcf3; }
+.use-lithium { fill: #dccbf0; }
+.use-salt { fill: #f5cfe0; }
+.use-gravel { fill: #eccda6; }
+.use-fossils { fill: #cfe5c4; }
+.use-uranium { fill: #e6ec9a; }
 .use-helium { fill: #bfe0f2; }
 
 .block { cursor: pointer; outline: none; }

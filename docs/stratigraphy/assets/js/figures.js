@@ -10,13 +10,13 @@ const Figures = (function () {
 	const pill = (x, y, use) => { const wide = USES[use].length * 6.1 + 14; return [wide, `<rect x="${(x - wide).toFixed(1)}" y="${y - 9}" width="${wide.toFixed(1)}" height="18" rx="9" class="use use-${use}"/><text x="${(x - wide / 2).toFixed(1)}" y="${y + 4}" class="use-name">${USES[use]}</text>`]; };
 
 	// What the colours and symbols mean: only the rocks in this drawing, then its signs. It's part of the drawing, so it's saved with it
-	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', gneiss: 'Granite, gneiss' };
+	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', gneiss: 'Granite, gneiss' };
 	const SIGNS = {
 		gap: ['Gap (unconformity)', (x, y) => wave(x, x + 26, y + 8)],
 		group: ['What it\u2019s part of', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],
 		beside: ['Runs in beside', (x, y) => rect(x + 10, y, 16, 16, 'fill-none rock-edge legend-line')],
 		half: ['Side by side', (x, y) => rect(x, y, 13, 16, 'rock-mud compare-edge') + rect(x + 13, y, 13, 16, 'rock-sand compare-edge')],
-		use: ['On province\u2019s chart', (x, y) => `<rect x="${x}" y="${y}" width="26" height="16" rx="8" class="use use-oil"/><text x="${x + 13}" y="${y + 12}" class="use-name">Oil</text>`],
+		use: [Place.IS_UNMARKED ? 'Known for' : 'On province\u2019s chart', (x, y) => `<rect x="${x}" y="${y}" width="26" height="16" rx="8" class="use use-oil"/><text x="${x + 13}" y="${y + 12}" class="use-name">Oil</text>`],
 		wrong: ['Out of place', (x, y) => text(x + 13, y + 13, 'Abc', 'unit-name is-small is-wrong legend-word')],
 	};
 	function legend({ kinds, signs, wide, isPlain = false }) {
@@ -35,15 +35,15 @@ const Figures = (function () {
 			const unit = UNITS[one.id], now = Columns.periodOf(one.id), isMarker = unit.rank === 'marker', high = isMarker ? 30 : ROW;
 			const isNew = now !== period;
 			if (isNew) { out.push(band(now, 0, y, wide, 24)); y += 24; period = now; }
-			// Tags go beside the name, or under it where there isn't room for both
-			const uses = Columns.usesOf(one.id, area).reverse(), tags = uses.reduce((sum, use) => sum + pill(0, 0, use)[0] + 5, 0), named = fits(unit.name, wide - names - tags - 8, 8) || (!tags && fits(unit.name, wide - names, 8)) ? unit.name : unit.short ?? unit.name, isUnder = tags > 0 && !isMarker && !fits(named, wide - names - tags - 8, 8);
+			// Tags go beside the name, or under it where there isn't room for both. Any that still don't fit are only in the pop-up
+			let taken = 0; const uses = Columns.usesOf(one.id, area).filter(use => (taken += pill(0, 0, use)[0] + 5) < wide - names - 4).reverse(), tags = uses.reduce((sum, use) => sum + pill(0, 0, use)[0] + 5, 0), named = fits(unit.name, wide - names - tags - 8, 8) || (!tags && fits(unit.name, wide - names, 8)) ? unit.name : unit.short ?? unit.name, isUnder = tags > 0 && !isMarker && !fits(named, wide - names - tags - 8, 8);
 			let edge = wide - 6; const pills = [];
 			for (const use of uses) { const [size, drawn] = pill(edge, isUnder ? y + 30 : y + high / 2, use); pills.push(drawn); edge -= size + 5; }
 			const small = one.beside ? unit.tongue ? `A tongue in the ${UNITS[one.beside[0]].name}` : `Beside the ${one.beside.map(id => UNITS[id].name).join(' and ')}` : isMarker ? 'Marker' : unit.made, room = edge - names;
 			let words = small; while (!fits(words, room, 6.2) && words.includes(' ')) words = words.slice(0, words.lastIndexOf(' ')).replace(/[,;]$/, '');
 			const inset = one.beside ? across * 0.4 : 0;
 			out.push(block(one.id, rect(0, y, wide, high, 'row-back') + slab(left + inset, y, across - inset, high, unit.rock) + rect(left + inset, y, across - inset, high, 'fill-none rock-edge') + text(names, y + (isMarker ? 19 : isUnder ? 16 : 18), named, `unit-name at-start${unit.rank === 'member' ? ' is-member' : ''}`) + (isMarker || !fits(words, room, 6.2) ? '' : text(names, y + 34, words === small ? words : `${words}…`, 'unit-made at-start')) + pills.join('')), line(names, y + high, wide, y + high, 'grid'));
-			const group = Columns.groupOf(one.id) ?? Columns.family(one.id).at(-1);
+			const group = Columns.groupOf(one.id, area) ?? Columns.family(one.id, area).at(-1);
 			if (group && group !== one.id) { const last = groups.at(-1); if (last?.id === group && last.to === y) last.to = y + high; else if (last?.id === group && !isNew && list[i - 1]?.gap !== undefined) last.to = y + high; else groups.push({ id: group, from: y, to: y + high }); }
 			y += high;
 		});
@@ -52,12 +52,12 @@ const Figures = (function () {
 		return svg(wide, all, `${Columns.AREAS[area].name}, from the top down: ${list.filter(({ id }) => id).map(({ id }) => UNITS[id].name).join(', ')}`, under(key, out.join('') + sides.join(''))).replace('<svg ', `<svg width="${wide}" height="${all}" `);
 	}
 
-	// The areas side by side, with the same layers level with each other
-	function compare({ wide }) {
-		const { ROWS, COMPARED, isGap, split } = Columns, each = Math.max(136, Math.floor((wide - 2) / COMPARED.length)), full = each * COMPARED.length + 2, HIGH = 28, out = [], tops = [];
+	// The areas side by side, with the same layers level with each other. For only some of them, rows that then say nothing new go
+	function compare({ wide, areas: COMPARED = Columns.COMPARED }) {
+		const { isGap, split } = Columns, from = COMPARED.map(area => Columns.COMPARED.indexOf(area)), whole = Columns.ROWS.map(row => from.map(i => row[i])).filter(row => row.some(Boolean)), ROWS = COMPARED.length === Columns.COMPARED.length ? whole : whole.filter((row, i) => !i || isGap(row) || row.join() !== whole[i - 1].join()), each = Math.max(136, Math.floor((wide - 2) / COMPARED.length)), full = each * COMPARED.length + 2, HIGH = 28, out = [], tops = [];
 		let y = 30, period = null;
 		for (const row of ROWS) {
-			if (!isGap(row)) { const now = Columns.periodOf(split(row.find(Boolean))[0]); if (now !== period) { const isDeeper = !period || Columns.startOf(split(row.find(Boolean))[0]) > PERIODS[period][1]; if (isDeeper) { tops.push({ y, band: now }); y += 20; period = now; } } }
+			if (!isGap(row)) { const now = Columns.periodOf(split(row.find(Boolean))[0]); if (now !== period) { const isDeeper = !period || (Columns.startOf(split(row.find(Boolean))[0]) ?? Infinity) > PERIODS[period][1]; if (isDeeper) { tops.push({ y, band: now }); y += 20; period = now; } } }
 			tops.push({ y, row });
 			y += isGap(row) ? 14 : HIGH;
 		}
@@ -83,7 +83,7 @@ const Figures = (function () {
 		const bands = tops.filter(({ band: isBand }) => isBand).map(({ y: at, band: now }) => band(now, 0, at, full, 20));
 		const lines = COMPARED.slice(1).map((_, i) => i + 1).map(i => line(1 + i * each, 26, 1 + i * each, tall, 'axis'));
 		const key = legend({ kinds: ROWS.filter(row => !isGap(row)).flatMap(row => row.flatMap(split)).map(id => UNITS[id].rock), signs: ['gap', 'half'], wide: Math.min(wide, full), isPlain: true }), all = tall + key.high;
-		return svg(full, all, `${Columns.COMPARED.map(area => Columns.AREAS[area].name).join(', ')}, side by side`, under(key, out.join('') + bands.join('') + lines.join(''))).replace('<svg ', `<svg width="${full}" height="${all}" `);
+		return svg(full, all, `${COMPARED.map(area => Columns.AREAS[area].name).join(', ')}, side by side`, under(key, out.join('') + bands.join('') + lines.join(''))).replace('<svg ', `<svg width="${full}" height="${all}" `);
 	}
 
 	// A well, to scale. Names are moved apart so they can be read, with a line to where they belong

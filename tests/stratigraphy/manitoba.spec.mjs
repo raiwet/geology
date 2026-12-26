@@ -37,7 +37,7 @@ test('a layer leads over the border', async ({ page }) => {
 	await page.click('#unit-body a.across');
 	await expect(page.locator('h1')).toHaveText('Saskatchewan Stratigraphy');
 	await expect(page.locator('#unit-name')).toHaveText('Niobrara');
-	await page.click('#unit-body a.across');
+	await page.click('#unit-body a.across[href*="/manitoba/"]');
 	await expect(page.locator('h1')).toHaveText('Manitoba Stratigraphy');
 	await expect(page.locator('#unit-name')).toHaveText('Boyne');
 });
