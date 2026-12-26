@@ -1,6 +1,6 @@
 # Geologic Domains
 
-The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. The rest of Canada may come later.
+The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. [Geologic Provinces](https://raiwet.ca/geologic-provinces/) covers all of Canada, in bigger pieces.
 
 Live at **[raiwet.ca/geologic-domains](https://raiwet.ca/geologic-domains/)**, served by GitHub Pages from `docs/`.
 
@@ -45,7 +45,7 @@ Never rename a domain's ID: links use it.
 - **Michael's own corrections,** starting with the La Ronge, the Glennie, and the names he'd use.
 - **Foley and others,** the paper behind the 2026 boundaries at Manitoba. It was still being prepared in 2026. Look for it in 2027.
 - **Three readings of the map to confirm:** that the Lloyd is now all in the Taltson, the Virgin River in the Mudjatik, and the Ena in the Zemlak. The province's other layer (`Precambrian_Domains`) still has a Lloyd.
-- **Manitoba is the next province.** The plan is in Michael's Claude project, in `claude/geologic-domains-plan.md`.
+- **All of Canada's domains are off the plan** (2026-12-26). Geologic Provinces covers the country instead. Manitoba could still be added if a newer open map of its domains turns up: see `claude/geologic-domains-plan.md` in Michael's Claude project.
 
 ## Where it comes from
 
