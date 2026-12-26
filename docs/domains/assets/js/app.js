@@ -100,7 +100,7 @@
 		$('by-name').hidden = Boolean(spot);
 		if (spot) {
 			const here = Places.at(spot), place = `${spot[1]}° N, ${-spot[0]}° W`;
-			$('spot').replaceChildren(el('p', { className: 'muted', textContent: place }), ...(here ? [el('h2', { textContent: DOMAINS[here.id].name }), el('p', { textContent: `${COVERS[here.cover]}. Part of the ${PIECES[DOMAINS[here.id].piece].name.replace(/^Other/, 'other')}.` }), here.near.length ? el('p', { textContent: `It’s within about 5 km of the ${words(here.near.map(id => DOMAINS[id].name))}, so check a detailed map.` }) : null, el('div', { className: 'row' }, button('Read about it', () => openDomain(here.id)))].filter(Boolean) : [el('p', { textContent: 'That’s outside Saskatchewan, the only place here so far.' })]));
+			$('spot').replaceChildren(el('p', { className: 'muted', textContent: place }), ...(here ? [el('h2', { textContent: DOMAINS[here.id].name }), el('p', { textContent: `${COVERS[here.cover]}. Part of the ${PIECES[DOMAINS[here.id].piece].name.replace(/^Other/, 'other')}.` }), here.near.length ? el('p', { textContent: `It’s within about 5 km of the ${words(here.near.map(id => DOMAINS[id].name))}, so check a detailed map.` }) : null, el('div', { className: 'row' }, button('Read about it', () => openDomain(here.id), { className: 'main' }))].filter(Boolean) : [el('p', { textContent: 'That’s outside Saskatchewan, the only place here so far.' })]));
 			return;
 		}
 		const found = Places.search(typed).filter(({ uses }) => !lastUse || uses.includes(lastUse));
