@@ -1,6 +1,6 @@
 # Nova Scotia Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/nova-scotia](https://raiwet.ca/stratigraphy/nova-scotia/).
+Live at [raiwet.ca/geology/stratigraphy/nova-scotia](https://raiwet.ca/geology/stratigraphy/nova-scotia/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/nova-scotia/`: `index.html` is the page and the Guide, `assets/js/units
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The Carboniferous, from the 2017 chart.
 - **In between:** The Meguma, from a summary. The Scotian Shelf's order, from search results.

@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/yukon/",
+	"id": "/geology/stratigraphy/yukon/",
 	"name": "Yukon Stratigraphy",
 	"short_name": "Yukon",
 	"description": "Yukon's layers: Eagle Plain, the Peel, the North Slope, the Selwyn Basin, Whitehorse and the southeast's gas, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/yukon/",
-	"scope": "/stratigraphy/yukon/",
+	"start_url": "/geology/stratigraphy/yukon/",
+	"scope": "/geology/stratigraphy/yukon/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#7a5a0c",

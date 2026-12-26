@@ -1,10 +1,10 @@
 {
-	"id": "/geologic-provinces/",
+	"id": "/geology/provinces/",
 	"name": "Geologic Provinces",
 	"short_name": "Geologic Provinces",
 	"description": "A map of the big pieces of rock that make up Canada, and how they came together.",
-	"start_url": "/geologic-provinces/",
-	"scope": "/geologic-provinces/",
+	"start_url": "/geology/provinces/",
+	"scope": "/geology/provinces/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#8a4b2d",

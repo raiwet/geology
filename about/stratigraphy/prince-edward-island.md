@@ -1,6 +1,6 @@
 # Prince Edward Island Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/prince-edward-island](https://raiwet.ca/stratigraphy/prince-edward-island/).
+Live at [raiwet.ca/geology/stratigraphy/prince-edward-island](https://raiwet.ca/geology/stratigraphy/prince-edward-island/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/prince-edward-island/`: `index.html` is the page and the Guide, `assets
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order and ages, from the 2017 chart's one column for the island.
 - **In between:** Thicknesses, from search results for the federal lexicon. Which names go in the west, centre or east.

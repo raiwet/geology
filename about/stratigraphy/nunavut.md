@@ -1,6 +1,6 @@
 # Nunavut Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/nunavut](https://raiwet.ca/stratigraphy/nunavut/).
+Live at [raiwet.ca/geology/stratigraphy/nunavut](https://raiwet.ca/geology/stratigraphy/nunavut/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/nunavut/`: `index.html` is the page and the Guide, `assets/js/units.js`
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** Hudson Bay, which uses the names and ages on Manitoba's chart. It was matched to Southampton and Coats islands from general knowledge.
 - **In between:** The Sverdrup Basin from the Borup Fiord to the Awingak. Baker Lake, Kivalliq, the Borden Basin and Bathurst Inlet, from abstracts.

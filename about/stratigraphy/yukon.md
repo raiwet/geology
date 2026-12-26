@@ -1,6 +1,6 @@
 # Yukon Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/yukon](https://raiwet.ca/stratigraphy/yukon/).
+Live at [raiwet.ca/geology/stratigraphy/yukon](https://raiwet.ca/geology/stratigraphy/yukon/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/yukon/`: `index.html` is the page and the Guide, `assets/js/units.js` i
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** Eagle Plain and the Peel, and the Liard Basin, read off published charts.
 - **In between:** The North Slope's Cretaceous, the Selwyn Basin's order, and the Laberge, from reports and abstracts.

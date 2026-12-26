@@ -1,6 +1,6 @@
 # British Columbia Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/british-columbia](https://raiwet.ca/stratigraphy/british-columbia/). The northeast has the province's own chart. The Elk Valley, Georgia Basin, Bowser Basin and Skeena are from other reports.
+Live at [raiwet.ca/geology/stratigraphy/british-columbia](https://raiwet.ca/geology/stratigraphy/british-columbia/). The northeast has the province's own chart. The Elk Valley, Georgia Basin, Bowser Basin and Skeena are from other reports.
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/british-columbia/`: `index.html` is the page and the Guide, `assets/js/
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order in the northeast, from the province's own chart.
 - **In between:** Every stage: the chart gives only parts of periods. The Elk Valley, Georgia Basin, Bowser and Skeena, from summaries of reports.

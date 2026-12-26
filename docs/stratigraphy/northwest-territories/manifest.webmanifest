@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/northwest-territories/",
+	"id": "/geology/stratigraphy/northwest-territories/",
 	"name": "Northwest Territories Stratigraphy",
 	"short_name": "NWT",
 	"description": "The Northwest Territories' layers: the Mackenzie Delta, Norman Wells, the Nahanni, Pine Point, Liard, Banks Island, Yellowknife and the East Arm, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/northwest-territories/",
-	"scope": "/stratigraphy/northwest-territories/",
+	"start_url": "/geology/stratigraphy/northwest-territories/",
+	"scope": "/geology/stratigraphy/northwest-territories/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#0b6480",

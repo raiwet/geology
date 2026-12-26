@@ -1,8 +1,8 @@
 # Geologic Domains
 
-The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. [Geologic Provinces](https://raiwet.ca/geologic-provinces/) covers all of Canada, in bigger pieces.
+The blocks of old rock that make up Saskatchewan: a map to tap, two side by side, a timeline, and a way to look one up by name or by latitude and longitude. [Geologic Provinces](https://raiwet.ca/geology/provinces/) covers all of Canada, in bigger pieces.
 
-Live at **[raiwet.ca/geologic-domains](https://raiwet.ca/geologic-domains/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/domains](https://raiwet.ca/geology/domains/)**, served by GitHub Pages from `docs/`.
 
 ## Where things are
 

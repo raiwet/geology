@@ -43,7 +43,7 @@
 	const when = ([from, to, , what]) => `${what}: ${years(from)} to ${to ? years(to) : 'today'}`;
 	const agesOf = province => el('span', {}, ...[...province.ages].sort((a, b) => b[0] - a[0]).flatMap((age, i) => [i ? el('br') : null, when(age)]));
 	const PLACES = { alberta: 'Alberta', 'british-columbia': 'British Columbia', manitoba: 'Manitoba', 'new-brunswick': 'New Brunswick', 'newfoundland-and-labrador': 'Newfoundland and Labrador', 'northwest-territories': 'Northwest Territories', 'nova-scotia': 'Nova Scotia', nunavut: 'Nunavut', ontario: 'Ontario', 'prince-edward-island': 'Prince Edward Island', quebec: 'Quebec', saskatchewan: 'Saskatchewan', yukon: 'Yukon' };
-	const linkTo = where => { const [kind, id] = where.split(':'); return kind === 'domain' ? el('a', { href: `/geologic-domains/?domain=${id}`, textContent: 'See its domains in Saskatchewan' }) : el('a', { href: `/stratigraphy/${id}/`, textContent: `See the layers in ${PLACES[id]}` }); };
+	const linkTo = where => { const [kind, id] = where.split(':'); return kind === 'domain' ? el('a', { href: `/geology/domains/?domain=${id}`, textContent: 'See its domains in Saskatchewan' }) : el('a', { href: `/geology/stratigraphy/${id}/`, textContent: `See the layers in ${PLACES[id]}` }); };
 	// What's said about each province, in order: here and in Compare
 	const ROWS = [
 		['Kind', ({ piece }) => PIECES[piece].one.replace(/^./, letter => letter.toUpperCase())],
@@ -69,7 +69,7 @@
 			facts(province.parts.map(([name, what, , where]) => [name, what, ...(where ? [' ', linkTo(where)] : [])])),
 			el('h3', { textContent: 'Adjacent provinces' }), chips(next),
 			el('h3', { textContent: 'Layers by place, in Stratigraphy' }),
-			el('p', {}, ...province.layers.flatMap((place, i) => [i ? ', ' : null, el('a', { href: `/stratigraphy/${place}/`, textContent: PLACES[place] })])),
+			el('p', {}, ...province.layers.flatMap((place, i) => [i ? ', ' : null, el('a', { href: `/geology/stratigraphy/${place}/`, textContent: PLACES[place] })])),
 			el('div', { className: 'row' }, button('Compare it', () => { $('province').close(); $('first').value = id; if ($('second').value === id) $('second').value = next[0]; compare(); goTo('compare'); scrollTo(0, 0); })),
 			el('h3', { textContent: 'References' }),
 			el('ul', { className: 'source-list' }, ...province.from.map(source => el('li', {}, el('a', { href: SOURCES[source][1], target: '_blank', rel: 'noopener', textContent: SOURCES[source][0] })))),
@@ -104,7 +104,7 @@
 		$('by-name').hidden = Boolean(spot);
 		if (spot) {
 			const here = Places.at(spot), place = `${spot[1]}° N, ${-spot[0]}° W`;
-			$('spot').replaceChildren(el('p', { className: 'muted', textContent: here?.land ? `${place}, in ${here.land.replace('Québec', 'Quebec')}` : place }), ...(here ? [el('h2', { textContent: PROVINCES[here.id].name }), el('p', { textContent: `It’s ${PIECES[PROVINCES[here.id].piece].one}.${PROVINCES[here.id].under ? ` Under it: ${PROVINCES[here.id].under.replace(/^The/, 'the')}` : ''}` }), here.near.length ? el('p', { textContent: `It’s within about 15 km of the ${words(here.near.map(id => PROVINCES[id].name))}, so check a detailed map.` }) : null, el('div', { className: 'row' }, button('Read about it', () => openProvince(here.id), { className: 'main' }), here.land === 'Saskatchewan' ? el('a', { className: 'button', href: `/geologic-domains/?at=${spot[1]},${spot[0]}`, textContent: 'See its domain' }) : null)].filter(Boolean) : [el('p', { textContent: 'That’s outside Canada, or out past the continental shelf.' })]));
+			$('spot').replaceChildren(el('p', { className: 'muted', textContent: here?.land ? `${place}, in ${here.land.replace('Québec', 'Quebec')}` : place }), ...(here ? [el('h2', { textContent: PROVINCES[here.id].name }), el('p', { textContent: `It’s ${PIECES[PROVINCES[here.id].piece].one}.${PROVINCES[here.id].under ? ` Under it: ${PROVINCES[here.id].under.replace(/^The/, 'the')}` : ''}` }), here.near.length ? el('p', { textContent: `It’s within about 15 km of the ${words(here.near.map(id => PROVINCES[id].name))}, so check a detailed map.` }) : null, el('div', { className: 'row' }, button('Read about it', () => openProvince(here.id), { className: 'main' }), here.land === 'Saskatchewan' ? el('a', { className: 'button', href: `/geology/domains/?at=${spot[1]},${spot[0]}`, textContent: 'See its domain' }) : null)].filter(Boolean) : [el('p', { textContent: 'That’s outside Canada, or out past the continental shelf.' })]));
 			return;
 		}
 		const found = Places.search(typed).filter(({ uses }) => !lastUse || uses.includes(lastUse));

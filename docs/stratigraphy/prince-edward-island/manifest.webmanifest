@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/prince-edward-island/",
+	"id": "/geology/stratigraphy/prince-edward-island/",
 	"name": "Prince Edward Island Stratigraphy",
 	"short_name": "PEI",
 	"description": "Prince Edward Island's layers, from the glacial drift and red sandstone down through the coal and salt that only deep wells have reached, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/prince-edward-island/",
-	"scope": "/stratigraphy/prince-edward-island/",
+	"start_url": "/geology/stratigraphy/prince-edward-island/",
+	"scope": "/geology/stratigraphy/prince-edward-island/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#a83c1c",

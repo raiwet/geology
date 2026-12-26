@@ -2,7 +2,7 @@
 
 The whole timescale to tap through, a place to look up ages and names, lanes of what was going on and when, and practice for learning it.
 
-Live at **[raiwet.ca/geologic-timescale](https://raiwet.ca/geologic-timescale/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/timescale](https://raiwet.ca/geology/timescale/)**, served by GitHub Pages from `docs/`.
 
 ## Before relying on it
 

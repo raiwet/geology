@@ -1,6 +1,6 @@
 # Manitoba Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/manitoba](https://raiwet.ca/stratigraphy/manitoba/).
+Live at [raiwet.ca/geology/stratigraphy/manitoba](https://raiwet.ca/geology/stratigraphy/manitoba/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/manitoba/`: `index.html` is the page and the Guide, `assets/js/units.js
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order of the layers and the oil and gas marks, from the province's own chart.
 - **In between:** Thicknesses, from several reports. Some for Hudson Bay and the Shield were read only as search summaries.

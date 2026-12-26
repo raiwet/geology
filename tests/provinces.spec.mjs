@@ -126,7 +126,7 @@ test.describe('the page', () => {
 		await expect(page.locator('#province-name')).toHaveText('Bear Province');
 		await page.goto('./?at=55.15,-105.28');
 		await expect(page.locator('#spot h2')).toHaveText('Churchill Province');
-		await expect(page.locator('#spot a')).toHaveAttribute('href', '/geologic-domains/?at=55.15,-105.28');
+		await expect(page.locator('#spot a')).toHaveAttribute('href', '/geology/domains/?at=55.15,-105.28');
 		await page.goto('./?at=50.45,-104.6');
 		await expect(page.locator('#spot')).toContainText('in Saskatchewan');
 		await expect(page.locator('#spot h2')).toHaveText('Interior Platform');

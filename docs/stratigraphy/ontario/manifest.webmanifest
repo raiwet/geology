@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/ontario/",
+	"id": "/geology/stratigraphy/ontario/",
 	"name": "Ontario Stratigraphy",
 	"short_name": "Ontario",
 	"description": "Ontario's layers from the glacial drift down to the Shield, from Windsor to Ottawa and Hudson Bay, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/ontario/",
-	"scope": "/stratigraphy/ontario/",
+	"start_url": "/geology/stratigraphy/ontario/",
+	"scope": "/geology/stratigraphy/ontario/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#12686b",

@@ -1,6 +1,6 @@
 # Ontario Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/ontario](https://raiwet.ca/stratigraphy/ontario/).
+Live at [raiwet.ca/geology/stratigraphy/ontario](https://raiwet.ca/geology/stratigraphy/ontario/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/ontario/`: `index.html` is the page and the Guide, `assets/js/units.js`
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order in the south, from the 2019 chart.
 - **In between:** Every stage: the chart gives only parts of periods. Ottawa, Hudson Bay and the Moose River Basin, from reports, some read only as search results.

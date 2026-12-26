@@ -57,7 +57,7 @@
 	const words = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
 	function ageOf(unit) {
 		if (unit.age) return [unit.age];
-		const from = TIMES[unit.from], to = TIMES[unit.to], name = unit.from === unit.to ? from[0] : `${from[0]} to ${to[0]}`, link = (id, text) => el('a', { href: `/geologic-timescale/?unit=${id}`, textContent: text });
+		const from = TIMES[unit.from], to = TIMES[unit.to], name = unit.from === unit.to ? from[0] : `${from[0]} to ${to[0]}`, link = (id, text) => el('a', { href: `/geology/timescale/?unit=${id}`, textContent: text });
 		return [...(unit.from === unit.to ? [link(unit.from, from[0])] : [link(unit.from, from[0]), ' to ', link(unit.to, to[0])]), `. Somewhere between ${from[1]} and ${to[2]} million years ago`];
 	}
 	// What's right above and below it in an area. A member's neighbours can be other members
@@ -88,7 +88,7 @@
 			...(up.length ? [el('h3', { textContent: 'Part of' }), chips(up, here)] : []),
 			...(kids.length ? [el('h3', { textContent: 'Made up of, from the top down' }), chips(kids, here)] : []),
 			...(near ? [el('h3', { textContent: `In ${AREAS[here].isTown ? '' : 'the '}${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
-			...Borders.across(Place.folder, id).map(({ place, folder, units }) => el('div', {}, el('h3', { textContent: `Across the border, in ${place}` }), el('div', { className: 'steps' }, ...units.map(([other, name]) => el('a', { className: 'across', href: `/stratigraphy/${folder}/?unit=${other}`, textContent: name }))))),
+			...Borders.across(Place.folder, id).map(({ place, folder, units }) => el('div', {}, el('h3', { textContent: `Across the border, in ${place}` }), el('div', { className: 'steps' }, ...units.map(([other, name]) => el('a', { className: 'across', href: `/geology/stratigraphy/${folder}/?unit=${other}`, textContent: name }))))),
 			...(areas.length > 1 ? [el('h3', { textContent: 'In another area' }), el('div', { className: 'steps' }, ...areas.filter(one => one !== here).map(one => button(AREAS[one].name, () => openUnit(id, one))))] : []),
 		);
 		if (!$('unit').open) $('unit').showModal();

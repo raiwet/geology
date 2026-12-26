@@ -1,10 +1,10 @@
 {
-	"id": "/geologic-domains/",
+	"id": "/geology/domains/",
 	"name": "Geologic Domains",
 	"short_name": "Geologic Domains",
 	"description": "A map of the blocks of old rock that make up Saskatchewan, and what each one is.",
-	"start_url": "/geologic-domains/",
-	"scope": "/geologic-domains/",
+	"start_url": "/geology/domains/",
+	"scope": "/geology/domains/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#7a4a7d",

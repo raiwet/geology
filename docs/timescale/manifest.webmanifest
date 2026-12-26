@@ -1,10 +1,10 @@
 {
-	"id": "/geologic-timescale/",
+	"id": "/geology/timescale/",
 	"name": "Geologic Timescale",
 	"short_name": "Geologic Timescale",
 	"description": "The geologic timescale, to explore, look things up in and learn.",
-	"start_url": "/geologic-timescale/",
-	"scope": "/geologic-timescale/",
+	"start_url": "/geology/timescale/",
+	"scope": "/geology/timescale/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#1f6f64",

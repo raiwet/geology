@@ -1,8 +1,8 @@
 # Geologic Provinces
 
-The 17 big pieces of rock that make up Canada: a map to tap, two side by side, how the country came together, and a way to look one up by name or by latitude and longitude. [Geologic Domains](https://raiwet.ca/geologic-domains/) is the close-up of Saskatchewan's.
+The 17 big pieces of rock that make up Canada: a map to tap, two side by side, how the country came together, and a way to look one up by name or by latitude and longitude. [Geologic Domains](https://raiwet.ca/geology/domains/) is the close-up of Saskatchewan's.
 
-Live at **[raiwet.ca/geologic-provinces](https://raiwet.ca/geologic-provinces/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/geology/provinces](https://raiwet.ca/geology/provinces/)**, served by GitHub Pages from `docs/`.
 
 ## Where things are
 

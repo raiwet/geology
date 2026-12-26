@@ -1,6 +1,6 @@
 # Alberta Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/alberta](https://raiwet.ca/stratigraphy/alberta/).
+Live at [raiwet.ca/geology/stratigraphy/alberta](https://raiwet.ca/geology/stratigraphy/alberta/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/alberta/`: `index.html` is the page and the Guide, `assets/js/units.js`
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order of the layers, from the province's own chart.
 - **In between:** Thicknesses and rock types, from summaries of the 1994 atlas and a map legend. Which side a layer belongs to where the chart splits an area, judged by eye.

@@ -1,6 +1,6 @@
 # Quebec Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/quebec](https://raiwet.ca/stratigraphy/quebec/).
+Live at [raiwet.ca/geology/stratigraphy/quebec](https://raiwet.ca/geology/stratigraphy/quebec/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/quebec/`: `index.html` is the page and the Guide, `assets/js/units.js` 
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The Lowlands' and Anticosti's order and thicknesses, from the province's reports, though only their first parts were read.
 - **In between:** Gaspé, Sutton and Sherbrooke, the Magdalen Islands, the Abitibi, Chibougamau and the Labrador Trough, from older reports and the online lexicon.

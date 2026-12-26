@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/british-columbia/",
+	"id": "/geology/stratigraphy/british-columbia/",
 	"name": "British Columbia Stratigraphy",
 	"short_name": "BC",
 	"description": "Northeast BC's layers from the glacial drift down to the basement, on the plains and in the mountains, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/british-columbia/",
-	"scope": "/stratigraphy/british-columbia/",
+	"start_url": "/geology/stratigraphy/british-columbia/",
+	"scope": "/geology/stratigraphy/british-columbia/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#6b3d78",

@@ -151,7 +151,7 @@ const Figures = (function () {
 	function paper(drawing) {
 		const [, wide, tall] = drawing.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number), margin = 16, w = wide + margin * 2, h = tall + margin * 2 + 18;
 		const inner = drawing.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(/ (?:tabindex|role|aria-label|class|data-[a-z]+)="[^"]*"/g, '').replace(/var\(--([a-z-]+)\)/g, (_, name) => PAPER[name] ?? '#1c1914');
-		return { wide: w, tall: h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(w)} ${n(h)}" width="${n(w)}" height="${n(h)}" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><g transform="translate(${margin} ${margin})">${inner}</g><text x="${margin}" y="${n(h - 12)}" font-size="10" fill="#5c564c">Ages and colours: ICS International Chronostratigraphic Chart ${ChartData.VERSION}, CC BY 4.0. raiwet.ca/geologic-timescale</text></svg>` };
+		return { wide: w, tall: h, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(w)} ${n(h)}" width="${n(w)}" height="${n(h)}" font-family="Helvetica, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><g transform="translate(${margin} ${margin})">${inner}</g><text x="${margin}" y="${n(h - 12)}" font-size="10" fill="#5c564c">Ages and colours: ICS International Chronostratigraphic Chart ${ChartData.VERSION}, CC BY 4.0. raiwet.ca/geology/timescale</text></svg>` };
 	}
 
 	return { lengthFor, chart, timeline, dates, map, paper, inkOn, across };

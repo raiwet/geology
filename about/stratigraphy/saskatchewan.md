@@ -1,6 +1,6 @@
 # Saskatchewan Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/saskatchewan](https://raiwet.ca/stratigraphy/saskatchewan/).
+Live at [raiwet.ca/geology/stratigraphy/saskatchewan](https://raiwet.ca/geology/stratigraphy/saskatchewan/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/saskatchewan/`: `index.html` is the page and the Guide, `assets/js/unit
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The order of the southern layers and the marks on them, from the province's own chart. The Athabasca's order and two of its dates, from papers.
 - **In between:** Thicknesses: several were read as search summaries or by way of Wikipedia. The Mississippian's ages, because the old stage names don't match today's exactly.

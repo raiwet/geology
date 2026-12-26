@@ -1,9 +1,9 @@
-// The Stratigraphy page (raiwet.ca/stratigraphy/): every place, in groups.
+// The Stratigraphy page (raiwet.ca/geology/stratigraphy/): every place, in groups.
 //
 // groups: one line per group, in the order shown. One with no places is hidden until it has one.
 // places: one line per place, in any order: they show A to Z.
 //   name    the place. Its own page is called “<name> Stratigraphy”.
-//   folder  its folder in docs/, which is also its address: raiwet.ca/stratigraphy/<folder>/
+//   folder  its folder in docs/, which is also its address: raiwet.ca/geology/stratigraphy/<folder>/
 //   group   the id of the group it's in
 //   Its picture is its own assets/svg/icon.svg.
 

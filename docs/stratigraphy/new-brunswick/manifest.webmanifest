@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/new-brunswick/",
+	"id": "/geology/stratigraphy/new-brunswick/",
 	"name": "New Brunswick Stratigraphy",
 	"short_name": "N. Brunswick",
 	"description": "New Brunswick's layers, from the glacial drift down to its oldest rock: Moncton's potash and gas, Bathurst's ore, Saint John and Chaleur Bay, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/new-brunswick/",
-	"scope": "/stratigraphy/new-brunswick/",
+	"start_url": "/geology/stratigraphy/new-brunswick/",
+	"scope": "/geology/stratigraphy/new-brunswick/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#5b6418",

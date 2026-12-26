@@ -1,10 +1,10 @@
 {
-	"id": "/stratigraphy/alberta/",
+	"id": "/geology/stratigraphy/alberta/",
 	"name": "Alberta Stratigraphy",
 	"short_name": "Alberta",
 	"description": "Alberta's layers from the glacial drift down to the Shield, on the plains and in the mountains, with a place to check a well's tops.",
-	"start_url": "/stratigraphy/alberta/",
-	"scope": "/stratigraphy/alberta/",
+	"start_url": "/geology/stratigraphy/alberta/",
+	"scope": "/geology/stratigraphy/alberta/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#2f6b4f",

@@ -1,6 +1,6 @@
 # Newfoundland and Labrador Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/newfoundland-and-labrador](https://raiwet.ca/stratigraphy/newfoundland-and-labrador/).
+Live at [raiwet.ca/geology/stratigraphy/newfoundland-and-labrador](https://raiwet.ca/geology/stratigraphy/newfoundland-and-labrador/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/newfoundland-and-labrador/`: `index.html` is the page and the Guide, `a
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** Bay St. George and Deer Lake, from the 2017 chart. The Grand Banks from the Jeanne d'Arc down, and the west coast, from reports.
 - **In between:** The Avalon and the Labrador shelf, from summaries. Labrador West, matched to Quebec.

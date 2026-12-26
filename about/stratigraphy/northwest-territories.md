@@ -1,6 +1,6 @@
 # Northwest Territories Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/northwest-territories](https://raiwet.ca/stratigraphy/northwest-territories/).
+Live at [raiwet.ca/geology/stratigraphy/northwest-territories](https://raiwet.ca/geology/stratigraphy/northwest-territories/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/northwest-territories/`: `index.html` is the page and the Guide, `asset
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The Great Slave Plain, the Liard Basin and the Peel Plain, read off published charts.
 - **In between:** The delta's Husky to Arctic Red, Yellowknife, and Banks Island above the Devonian, from summaries and abstracts.

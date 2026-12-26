@@ -1,6 +1,6 @@
 # New Brunswick Stratigraphy
 
-Live at [raiwet.ca/stratigraphy/new-brunswick](https://raiwet.ca/stratigraphy/new-brunswick/).
+Live at [raiwet.ca/geology/stratigraphy/new-brunswick](https://raiwet.ca/geology/stratigraphy/new-brunswick/).
 
 ## Files
 
@@ -13,7 +13,7 @@ In `docs/new-brunswick/`: `index.html` is the page and the Guide, `assets/js/uni
 
 ## How sure it is
 
-The limits that every place shares are in the [README](../README.md#before-relying-on-it).
+The limits that every place shares are in the [README](../stratigraphy.md#before-relying-on-it).
 
 - **Most solid:** The Carboniferous at Moncton, Sackville and Fredericton, from the 2017 chart.
 - **In between:** The Saint John Group and Bathurst, from abstracts.
