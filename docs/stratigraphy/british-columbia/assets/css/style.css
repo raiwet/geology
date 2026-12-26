@@ -1,0 +1,7 @@
+/* British Columbia's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #6b3d78; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #d6b2e2; } }
+
+}

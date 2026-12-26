@@ -1,0 +1,7 @@
+/* Manitoba's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #2c5f8a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #9cc7ea; } }
+
+}

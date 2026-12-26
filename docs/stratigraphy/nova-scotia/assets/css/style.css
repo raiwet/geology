@@ -1,0 +1,7 @@
+/* Nova Scotia's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #4a5568; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #b8c4d6; } }
+
+}

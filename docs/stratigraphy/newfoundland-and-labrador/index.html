@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!--
+	Newfoundland and Labrador Stratigraphy: raiwet.ca/stratigraphy/newfoundland-and-labrador/
+	What's under Newfoundland and Labrador, area by area: a column to tap through, the areas side by side, a place to
+	look up any layer by its name, old name or short name, and a check for a well's tops.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/stratigraphy/newfoundland-and-labrador/?unit=hibernia   opens one layer, by any of its names
+	/stratigraphy/newfoundland-and-labrador/?area=cw      opens one area: pp, cw, bs, dl, ce, bo, av, gb, la, lw, cl or shield
+
+	What each layer is lives in units.js, and what sits on what in place.js. Everything else is shared by
+	every place, in ../assets.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Newfoundland and Labrador Stratigraphy</title>
+		<meta name="description" content="Newfoundland and Labrador's layers: Mistaken Point, the west coast's limestone, Buchans, Hibernia, the Labrador Trough's iron and the sea floor off Labrador, with a place to check a well's tops.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/stratigraphy/newfoundland-and-labrador/">
+		<meta property="og:title" content="Newfoundland and Labrador Stratigraphy">
+		<meta property="og:description" content="Newfoundland and Labrador's layers: Mistaken Point, the west coast's limestone, Buchans, Hibernia, the Labrador Trough's iron and the sea floor off Labrador, with a place to check a well's tops.">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/newfoundland-and-labrador/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Newfoundland and Labrador Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#3f3d9b">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- this place's own colour -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="../assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view area detail"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Newfoundland and Labrador Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="column" checked><span>Column</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+					<label><input type="radio" name="view" value="well"><span>Well tops</span></label>
+				</div>
+			</div>
+
+			<div id="view-column">
+				<div role="radiogroup" aria-label="Area" id="areas">
+					<span class="label">The west</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="pp" checked><span>West Coast</span></label>
+						<label><input type="radio" name="area" value="cw"><span>Gros Morne</span></label>
+						<label><input type="radio" name="area" value="bs"><span>Bay St. George</span></label>
+						<label><input type="radio" name="area" value="dl"><span>Deer Lake</span></label>
+					</div>
+					<span class="label">The middle and east</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="ce"><span>Central</span></label>
+						<label><input type="radio" name="area" value="bo"><span>Bonavista to Burin</span></label>
+						<label><input type="radio" name="area" value="av"><span>St. John’s</span></label>
+					</div>
+					<span class="label">Offshore</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="gb"><span>Grand Banks</span></label>
+						<label><input type="radio" name="area" value="la"><span>Labrador Shelf</span></label>
+					</div>
+					<span class="label">Labrador’s old rock</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="lw"><span>Labrador West</span></label>
+						<label><input type="radio" name="area" value="cl"><span>Central Labrador</span></label>
+						<label><input type="radio" name="area" value="shield"><span>The Shield</span></label>
+					</div>
+				</div>
+				<p class="muted" id="area-note"></p>
+				<div id="column-part">
+					<div class="choices" role="radiogroup" aria-label="Detail" id="detail">
+						<label><input type="radio" name="detail" value="formations" checked><span>Formations</span></label>
+						<label><input type="radio" name="detail" value="members"><span>Members and markers too</span></label>
+					</div>
+					<div class="drawing" id="column"></div>
+					<p class="muted">Not to scale. Tap a layer for more. The colour is the main kind of rock, and most layers have others in them. A gap is where rock was worn away, or never laid down. Tags are what a layer’s known for somewhere in the province, and not always in this area.</p>
+					<div class="row">
+						<button type="button" data-save="column" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="column" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+				<div id="shield-part" hidden></div>
+			</div>
+
+			<div id="view-compare" hidden>
+				<p>The same ages, level with each other. Nine areas won’t fit in one drawing, so pick a set. Labrador’s old rock has no fossils to line it up by, so it’s only under Column.</p>
+				<div class="choices" role="radiogroup" aria-label="Areas to compare" id="sides">
+					<label><input type="radio" name="side" value="island" checked><span>Across the island</span></label>
+					<label><input type="radio" name="side" value="west"><span>The west</span></label>
+					<label><input type="radio" name="side" value="east"><span>The Avalon</span></label>
+					<label><input type="radio" name="side" value="sea"><span>Offshore</span></label>
+				</div>
+				<div class="wide-table" id="compare" tabindex="0" role="region" aria-label="The areas side by side"></div>
+				<p class="muted">Not to scale. A half block is a layer about the same age as the one beside it, in a different spot.</p>
+				<div class="row">
+						<button type="button" data-save="compare" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="compare" data-kind="svg">Save as SVG</button>
+					</div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, an old name, or a short one</label>
+				<input type="text" id="find" placeholder="Hibernia, Mistaken Point, Table Head, Sokoman…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<span class="label" id="uses-label">Known for</span>
+				<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<div id="view-well" hidden>
+				<p>Paste a well’s tops to put them in order, work out thicknesses, and see what’s out of place or left out.</p>
+				<div class="fields">
+					<div><label for="well-area">Where it is</label><select id="well-area"></select></div>
+					<div><label for="kelly">KB elevation, m (if you want subsea)</label><input type="text" id="kelly" inputmode="decimal" placeholder="26" autocomplete="off" enterkeyhint="done"></div>
+				</div>
+				<label for="tops">Tops in metres, one to a line</label>
+				<textarea id="tops" rows="8" placeholder="Hibernia 3,410&#10;Jeanne d’Arc 4,120&#10;TD 4,300" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+				<div class="row"><button type="button" id="well-example">Try a made-up well</button><button type="button" id="well-clear">Clear</button></div>
+				<div id="well-problems" aria-live="polite"></div>
+				<div id="well-result" hidden>
+					<div class="drawing" id="well"></div>
+					<div class="wide-table" id="well-table"></div>
+					<p class="muted">Thickness is down to the next top listed that isn’t part of the same layer. In a slanted or horizontal hole, use true vertical depths.</p>
+					<div class="row">
+						<button type="button" class="main" id="well-copy">Copy the table</button>
+						<button type="button" id="well-csv">Save the table</button>
+						<button type="button" data-save="well" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="well" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Column</b> is what’s under one area, from the top down. Pick the area, then tap a layer for what it is, how old and how thick it is, what’s above and below it, and its other names.</p>
+						<p><b>Compare</b> puts areas side by side. Across the island is the one to start with: two old continents, with the ocean that was between them in the middle.</p>
+						<p><b>Look up</b> finds a layer by any name. The pills show every layer known for oil, iron and other metals, fossils and so on.</p>
+						<p><b>Well tops</b> checks a list of tops against the column.</p>
+						<p>Labrador West carries on into Quebec, and the layers offshore are much like Nova Scotia’s. Those have links, under the names used there.</p>
+					</section>
+					<section class="part">
+						<h3>Two continents and an ocean</h3>
+						<p>Newfoundland is one of the best places in the world to see how an ocean closes. The <b>west coast</b> is the old edge of North America. The <b>Avalon</b>, in the east, is a piece of another continent, closer to Africa then. <b>Central Newfoundland</b> is what’s left of the ocean between them, the Iapetus: its islands, its volcanoes and its floor. Compare, set to <b>Across the island</b>, puts them side by side.</p>
+						<p>When it closed, slices of deep-sea rock and even ocean floor were pushed right over the west coast’s limestone. That’s <b>Gros Morne</b>. Later, the Atlantic opened in a different spot, and left the Avalon behind.</p>
+					</section>
+					<section class="part">
+						<h3>The areas</h3>
+						<ul>
+							<li><b>West coast</b> is flat limestone and sandstone.</li>
+							<li><b>Gros Morne</b> is the slices on top of it, with the Tablelands and Green Point.</li>
+							<li><b>Bay St. George</b> and <b>Deer Lake</b> are younger basins, with coal, gypsum and salt.</li>
+							<li><b>Central</b> has the old volcanoes, and most of the island’s mines.</li>
+							<li><b>Bonavista to Burin</b> and <b>St. John’s</b> are the two sides of the Avalon zone.</li>
+							<li><b>Grand Banks</b> is the Jeanne d’Arc Basin, with all the oil fields.</li>
+							<li><b>Labrador shelf</b> has gas that’s never been produced.</li>
+							<li><b>Labrador West</b> is the iron. <b>Central Labrador</b> has the uranium. <b>The Shield</b> is a list of the rest.</li>
+						</ul>
+						<p>A layer in an area’s column isn’t under all of it. Many run out partway.</p>
+					</section>
+					<section class="part">
+						<h3>Be careful with the slices</h3>
+						<p>In Gros Morne and Central, faults have stacked the layers, and some neighbours in a column were never in the same spot. The columns show the order things were made in, and not what a drill would go through. In Gros Morne, the ocean floor is the oldest-looking thing, and it’s on top.</p>
+						<p>The Avalon’s and the west coast’s columns are real stacks.</p>
+					</section>
+					<section class="part">
+						<h3>Marks for the whole world</h3>
+						<p>Two of the world’s official time marks are in this province: the start of the Cambrian, at <b>Fortune Head</b> in the Chapel Island, and the start of the Ordovician, at <b>Green Point</b>.</p>
+						<p>A <b>formation</b> is a body of rock you can recognize and map. Formations that go together make a <b>group</b>. A <b>member</b> is a part of a formation. The years given for a gap are rough.</p>
+					</section>
+					<section class="part">
+						<h3>Checking tops</h3>
+						<p>Put one top on each line: a name, then a depth. <code>Hibernia 3,410</code> works, and so do short names. A comma in a depth is for thousands. Add <code>TD 1,495</code> for the bottom of the hole.</p>
+						<p>It says when a younger layer is below an older one, when a name isn’t in that area’s column, and which layers usually come between two of your tops. It can’t tell you if a pick is right. On the Grand Banks, faults can cut a layer out, and salt has moved, with nothing wrong in your tops.</p>
+						<p>Subsea is the KB elevation minus the depth, so below sea level is negative.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul>
+							<li><code>raiwet.ca/stratigraphy/newfoundland-and-labrador/?unit=hibernia</code></li>
+							<li><code>raiwet.ca/stratigraphy/newfoundland-and-labrador/?area=cw</code></li>
+						</ul>
+						<p>The areas are <code>pp</code> (West Coast), <code>cw</code> (Gros Morne), <code>bs</code> (Bay St. George), <code>dl</code> (Deer Lake), <code>ce</code> (Central Newfoundland), <code>bo</code> (Bonavista to Burin), <code>av</code> (St. John’s and Conception Bay), <code>gb</code> (Grand Banks), <code>la</code> (Labrador Shelf), <code>lw</code> (Labrador West), <code>cl</code> (Central Labrador) and <code>shield</code> (The Shield).</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The west coast, with its thicknesses, is from <a href="https://www.gov.nl.ca/iet/files/Map2020-17_Notes.pdf" target="_blank" rel="noopener">the province’s notes for a 2020 map</a>. Bay St. George and Deer Lake follow <a href="https://novascotia.ca/onshore-atlas/docs/NSDOE%20Open%20File%20Report%202017-02%20Correlation%20chart%20for%20Late%20Devonian%20to%20Permian%20stratified%20rocks%20of%20the%20Maritimes%20Basin%2C%20Atlantic%20Canada(1).pdf" target="_blank" rel="noopener">a 2017 chart of the Maritimes Basin</a>. The Avalon is from <a href="https://www.gov.nl.ca/iet/files/mines-geoscience-publications-openfiles-gac-seg-mac-ft-guides-of-002c-0237-ft-2017.pdf" target="_blank" rel="noopener">a 2017 guide to Bonavista</a> and <a href="https://www.gov.nl.ca/iet/files/mines-geoscience-publications-report06-02.pdf" target="_blank" rel="noopener">a 2006 report on Cape St. Mary’s</a>.</p>
+						<p>The Grand Banks, with its ages and thicknesses, is from <a href="https://download-telecharger.services.geo.ca/pub/nrcan_rncan/publications/STPublications_PublicationsST/130/130934/pa_89_17.pdf" target="_blank" rel="noopener">the Geological Survey of Canada’s Paper 89-17</a>, which set most of the names. The Labrador shelf is from <a href="https://publications.gc.ca/collections/collection_2023/rncan-nrcan/m183-2/M183-2-8810-eng.pdf" target="_blank" rel="noopener">a 2022 federal report</a>.</p>
+						<p>Central Newfoundland, Gros Morne, Labrador’s old rock, the tags and most of the descriptions are from general knowledge.</p>
+						<p>Ages in years are from the <a href="/geologic-timescale/">2026 timescale</a>. This is for reference and learning. For filing, or picking a core point, use the province’s own picks and a nearby well.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>The <a href="/guides/geology/">Geology</a>, <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> and <a href="/guides/petroleum-geology/">Petroleum Geology</a> Guides explain why the layers are the way they are. The <a href="/guides/well-site/">Well-Site Guide</a> covers picking tops. The <a href="/guides/geologic-units/">Geologic Units Guide</a> explains how formations and groups differ from domains, terranes and cratons. <a href="/geologic-provinces/">Geologic Provinces</a> has the big pieces of Canada that these layers lie on. <a href="/stratigraphy/">Other places</a> are laid out the same way.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../assets/js/times.js"></script>
+		<script src="assets/js/units.js"></script>  <!-- this place's layers -->
+		<script src="assets/js/place.js"></script>  <!-- its areas, and what sits on what -->
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/columns.js"></script>
+		<script src="../assets/js/wells.js"></script>
+		<script src="../assets/js/figures.js"></script>
+		<script src="../assets/js/page.js"></script>  <!-- the page: the same for every place -->
+	</body>
+</html>

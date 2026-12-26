@@ -1,0 +1,7 @@
+/* Prince Edward Island's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #a83c1c; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f5ab94; } }
+
+}

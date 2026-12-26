@@ -1,0 +1,29 @@
+{
+	"id": "/stratigraphy/newfoundland-and-labrador/",
+	"name": "Newfoundland and Labrador Stratigraphy",
+	"short_name": "NL",
+	"description": "Newfoundland and Labrador's layers: Mistaken Point, the west coast's limestone, Buchans, Hibernia, the Labrador Trough's iron and the sea floor off Labrador, with a place to check a well's tops.",
+	"start_url": "/stratigraphy/newfoundland-and-labrador/",
+	"scope": "/stratigraphy/newfoundland-and-labrador/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#3f3d9b",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

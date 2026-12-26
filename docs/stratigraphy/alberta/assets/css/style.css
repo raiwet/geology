@@ -1,0 +1,7 @@
+/* Alberta's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #2f6b4f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #a3d6b8; } }
+
+}

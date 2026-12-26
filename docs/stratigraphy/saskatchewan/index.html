@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+	Saskatchewan Stratigraphy: raiwet.ca/stratigraphy/saskatchewan/
+	What's under Saskatchewan, area by area: a column to tap through, the four southern areas side by
+	side, a place to look up any layer by its name, old name or short name, and a check for a well's tops.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/stratigraphy/saskatchewan/?unit=bakken  opens one layer, by any of its names
+	/stratigraphy/saskatchewan/?area=se      opens one area: sw, se, wc, ec, ath or shield
+
+	What each layer is lives in units.js, and what sits on what in place.js. Everything else is shared by
+	every place, in ../assets.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Saskatchewan Stratigraphy</title>
+		<meta name="description" content="Saskatchewan's layers from the glacial drift down to the Shield, by area, with a place to check a well's tops.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/stratigraphy/saskatchewan/">
+		<meta property="og:title" content="Saskatchewan Stratigraphy">
+		<meta property="og:description" content="Saskatchewan's layers from the glacial drift down to the Shield, by area, with a place to check a well's tops.">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/saskatchewan/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Saskatchewan Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#8a4b2a">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- this place's own colour -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="../assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view area detail"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Saskatchewan Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="column" checked><span>Column</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+					<label><input type="radio" name="view" value="well"><span>Well tops</span></label>
+				</div>
+			</div>
+
+			<div id="view-column">
+				<div class="choices" role="radiogroup" aria-label="Area" id="areas">
+					<label><input type="radio" name="area" value="sw"><span>Southwest</span></label>
+					<label><input type="radio" name="area" value="se" checked><span>Southeast</span></label>
+					<label><input type="radio" name="area" value="wc"><span>West-central</span></label>
+					<label><input type="radio" name="area" value="ec"><span>East-central</span></label>
+					<label><input type="radio" name="area" value="ath"><span>Athabasca Basin</span></label>
+					<label><input type="radio" name="area" value="shield"><span>The Shield</span></label>
+				</div>
+				<p class="muted" id="area-note"></p>
+				<div id="column-part">
+					<div class="choices" role="radiogroup" aria-label="Detail" id="detail">
+						<label><input type="radio" name="detail" value="formations" checked><span>Formations</span></label>
+						<label><input type="radio" name="detail" value="members"><span>Members and markers too</span></label>
+					</div>
+					<div class="drawing" id="column"></div>
+					<p class="muted">Not to scale. Tap a layer for more. The colour is the main kind of rock, and most layers have others in them. A gap is where rock was worn away, or never laid down. Tags like Oil and Gas are where the province’s chart marks them.</p>
+					<div class="row">
+						<button type="button" data-save="column" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="column" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+				<div id="shield-part" hidden></div>
+			</div>
+
+			<div id="view-compare" hidden>
+				<p>The same layers, level with each other. The areas meet at 52° N and 106° W, just southeast of Saskatoon.</p>
+				<div class="wide-table" id="compare" tabindex="0" role="region" aria-label="The four areas side by side"></div>
+				<p class="muted">Not to scale. A half block is a layer that runs in beside another, or a sand that runs out into shale.</p>
+				<div class="row">
+						<button type="button" data-save="compare" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="compare" data-kind="svg">Save as SVG</button>
+					</div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, an old name, or a short one</label>
+				<input type="text" id="find" placeholder="Bakken, 2WS, Judith River, salt…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<span class="label" id="uses-label">Known for</span>
+				<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<div id="view-well" hidden>
+				<p>Paste a well’s tops to put them in order, work out thicknesses, and see what’s out of place or left out.</p>
+				<div class="fields">
+					<div><label for="well-area">Where it is</label><select id="well-area"></select></div>
+					<div><label for="kelly">KB elevation, m (if you want subsea)</label><input type="text" id="kelly" inputmode="decimal" placeholder="600" autocomplete="off" enterkeyhint="done"></div>
+				</div>
+				<label for="tops">Tops in metres, one to a line</label>
+				<textarea id="tops" rows="8" placeholder="Bakken 1,510&#10;Torquay 1,530&#10;TD 1,560" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+				<div class="row"><button type="button" id="well-example">Try a made-up well</button><button type="button" id="well-clear">Clear</button></div>
+				<div id="well-problems" aria-live="polite"></div>
+				<div id="well-result" hidden>
+					<div class="drawing" id="well"></div>
+					<div class="wide-table" id="well-table"></div>
+					<p class="muted">Thickness is down to the next top listed that isn’t part of the same layer. In a slanted or horizontal hole, use true vertical depths.</p>
+					<div class="row">
+						<button type="button" class="main" id="well-copy">Copy the table</button>
+						<button type="button" id="well-csv">Save the table</button>
+						<button type="button" data-save="well" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="well" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Column</b> is what you’d drill through in one area, from the top down. Pick the area, then tap a layer for what it is, how old and how thick it is, what’s above and below it, and its other names.</p>
+						<p><b>Compare</b> puts the four southern areas side by side.</p>
+						<p><b>Look up</b> finds a layer by any name, like Judith River, Nisku or 2WS. The pills show every layer known for oil, water, potash and so on.</p>
+						<p><b>Well tops</b> checks a list of tops against the column.</p>
+						<p>A layer that carries on into another province has a link to it there, under the name used on that side.</p>
+					</section>
+					<section class="part">
+						<h3>The areas</h3>
+						<p>The province’s chart splits the south in four, at latitude 52° N and longitude 106° W. Regina is southeast, Saskatoon is west-central, and Kindersley is just inside the southwest.</p>
+						<p>A layer in an area’s column isn’t under all of it. Many run out partway, and the edges of the basin have the fewest.</p>
+						<p>The Athabasca Basin is a separate, much older pile of sandstone in the north. The Shield isn’t in layers you can stack, so it’s a list.</p>
+					</section>
+					<section class="part">
+						<h3>Groups, formations, members and beds</h3>
+						<p>A <b>formation</b> is a body of rock you can recognize and map. Formations that go together make a <b>group</b>. A <b>member</b> is a part of a formation, and a <b>bed</b> is smaller again. In the Madison, Saskatchewan’s “beds”, like the Midale, are used the way members are.</p>
+						<p>A <b>marker</b> is a level that’s easy to pick on logs, like the Second Red Bed.</p>
+						<p>The nine Lloydminster names, from Colony to Dina, are informal.</p>
+					</section>
+					<section class="part">
+						<h3>Gaps</h3>
+						<p>There’s more time missing under Saskatchewan than there is rock to show for it. The biggest gap in the south, apart from the one on top of the Shield, is under the Watrous and Mannville. It’s also what traps much of the southeast’s oil.</p>
+						<p>The years given for a gap are rough. They’re worked out from the ages of the layers above and below, which are mostly known only to the stage.</p>
+					</section>
+					<section class="part">
+						<h3>Checking tops</h3>
+						<p>Put one top on each line: a name, then a depth. <code>1st Red Bed 1,870</code> and <code>Bakken, 1510.5</code> both work, and so do short names. A comma in a depth is for thousands. Add <code>TD 2,060</code> for the bottom of the hole.</p>
+						<p>It says when a younger layer is below an older one, when a name isn’t in that area’s column, and which layers usually come between two of your tops. It can’t tell you if a pick is right. A layer that’s missing may just not be there.</p>
+						<p>Subsea is the KB elevation minus the depth, so below sea level is negative.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul>
+							<li><code>raiwet.ca/stratigraphy/saskatchewan/?unit=bakken</code></li>
+							<li><code>raiwet.ca/stratigraphy/saskatchewan/?area=se</code></li>
+						</ul>
+						<p>The areas are <code>sw</code>, <code>se</code>, <code>wc</code>, <code>ec</code>, <code>ath</code> and <code>shield</code>.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>The order of the southern layers, and the oil, gas and mine marks, are from the province’s <a href="https://publications.saskatchewan.ca/#/products/81737" target="_blank" rel="noopener">Stratigraphic Correlation Chart</a>, revised 2022-02-17. Ages in years are for the stages it puts them in, from the <a href="/geologic-timescale/">2026 timescale</a>, so they’re a little different from the ones printed on it.</p>
+						<p>The Athabasca is from <a href="https://publications.saskatchewan.ca/#/products/80174" target="_blank" rel="noopener">Bosman and Ramaekers (2015)</a>. Most thicknesses, and the Shield, are from the Saskatchewan Geological Survey’s <a href="https://saskmining.ca/wp-content/uploads/2025/05/36407-MiscRep2003-7-1.pdf" target="_blank" rel="noopener">Miscellaneous Report 2003-7</a>.</p>
+						<p>Layers marked “not on the province’s chart” were added: the parts of the drift, the Bakken, the Duperow, the salt and the Winnipeg. Descriptions are from general knowledge.</p>
+						<p>This is for reference and learning. For filing, or picking a core point, use the ministry’s own picks and a nearby well.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>The <a href="/guides/geology/">Geology</a>, <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> and <a href="/guides/petroleum-geology/">Petroleum Geology</a> Guides explain why the layers are the way they are. The <a href="/guides/well-site/">Well-Site Guide</a> covers picking tops. The <a href="/coordinate-converter/">Coordinate Converter</a> turns a well’s LSD into a latitude and longitude. <a href="/geologic-domains/">Geologic Domains</a> maps the old crust underneath. The <a href="/guides/geologic-units/">Geologic Units Guide</a> explains how formations and groups differ from domains, terranes and cratons. <a href="/geologic-provinces/">Geologic Provinces</a> has the big pieces of Canada that these layers lie on. <a href="/stratigraphy/">Other places</a> are laid out the same way.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../assets/js/times.js"></script>
+		<script src="assets/js/units.js"></script>  <!-- this place's layers -->
+		<script src="assets/js/place.js"></script>  <!-- its areas, and what sits on what -->
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/columns.js"></script>
+		<script src="../assets/js/wells.js"></script>
+		<script src="../assets/js/figures.js"></script>
+		<script src="../assets/js/page.js"></script>  <!-- the page: the same for every place -->
+	</body>
+</html>

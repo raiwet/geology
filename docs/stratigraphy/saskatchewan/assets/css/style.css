@@ -1,0 +1,7 @@
+/* Saskatchewan's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #8a4b2a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e8b08c; } }
+
+}

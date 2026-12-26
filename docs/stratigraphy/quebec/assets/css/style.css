@@ -1,0 +1,7 @@
+/* Quebec's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #96364a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f2a7b5; } }
+
+}

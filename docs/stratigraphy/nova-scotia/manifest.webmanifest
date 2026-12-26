@@ -1,0 +1,29 @@
+{
+	"id": "/stratigraphy/nova-scotia/",
+	"name": "Nova Scotia Stratigraphy",
+	"short_name": "Nova Scotia",
+	"description": "Nova Scotia's layers, from the glacial drift down to its oldest rock: Joggins, the coal, the salt and gypsum, the Meguma's gold and Sable Island's gas, with a place to check a well's tops.",
+	"start_url": "/stratigraphy/nova-scotia/",
+	"scope": "/stratigraphy/nova-scotia/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#4a5568",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<!--
+	Ontario Stratigraphy: raiwet.ca/stratigraphy/ontario/
+	What's under Ontario, area by area: a column to tap through, the areas side by side, a place to
+	look up any layer by its name, old name or short name, and a check for a well's tops.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/stratigraphy/ontario/?unit=lucas   opens one layer, by any of its names
+	/stratigraphy/ontario/?area=ot      opens one area: wi, er, bp, ng, to, ke, ot, mr, hb, hu, tb or shield
+
+	What each layer is lives in units.js, and what sits on what in place.js. Everything else is shared by
+	every place, in ../assets.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Ontario Stratigraphy</title>
+		<meta name="description" content="Ontario's layers from the glacial drift down to the Shield, from Windsor to Ottawa and Hudson Bay, with a place to check a well's tops.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/stratigraphy/ontario/">
+		<meta property="og:title" content="Ontario Stratigraphy">
+		<meta property="og:description" content="Ontario's layers from the glacial drift down to the Shield, from Windsor to Ottawa and Hudson Bay, with a place to check a well's tops.">
+		<meta property="og:image" content="https://raiwet.ca/stratigraphy/ontario/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Ontario Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#12686b">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- this place's own colour -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="../assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view area detail"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Ontario Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="column" checked><span>Column</span></label>
+					<label><input type="radio" name="view" value="compare"><span>Compare</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+					<label><input type="radio" name="view" value="well"><span>Well tops</span></label>
+				</div>
+			</div>
+
+			<div id="view-column">
+				<div role="radiogroup" aria-label="Area" id="areas">
+					<span class="label">The south</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="wi" checked><span>Sarnia and Windsor</span></label>
+						<label><input type="radio" name="area" value="er"><span>Huron to Norfolk</span></label>
+						<label><input type="radio" name="area" value="bp"><span>Bruce</span></label>
+						<label><input type="radio" name="area" value="ng"><span>Niagara</span></label>
+						<label><input type="radio" name="area" value="to"><span>Toronto</span></label>
+						<label><input type="radio" name="area" value="ke"><span>Kingston</span></label>
+						<label><input type="radio" name="area" value="ot"><span>Ottawa</span></label>
+					</div>
+					<span class="label">The north</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="mr"><span>Moose River Basin</span></label>
+						<label><input type="radio" name="area" value="hb"><span>Hudson Bay</span></label>
+					</div>
+					<span class="label">The old rock</span>
+					<div class="choices">
+						<label><input type="radio" name="area" value="hu"><span>Huronian</span></label>
+						<label><input type="radio" name="area" value="tb"><span>Thunder Bay</span></label>
+						<label><input type="radio" name="area" value="shield"><span>The Shield</span></label>
+					</div>
+				</div>
+				<p class="muted" id="area-note"></p>
+				<div id="column-part">
+					<div class="choices" role="radiogroup" aria-label="Detail" id="detail">
+						<label><input type="radio" name="detail" value="formations" checked><span>Formations</span></label>
+						<label><input type="radio" name="detail" value="members"><span>Members and markers too</span></label>
+					</div>
+					<div class="drawing" id="column"></div>
+					<p class="muted">Not to scale. Tap a layer for more. The colour is the main kind of rock, and most layers have others in them. A gap is where rock was worn away, or never laid down. Tags are what a layer’s known for somewhere in the province, and not always in this area.</p>
+					<div class="row">
+						<button type="button" data-save="column" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="column" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+				<div id="shield-part" hidden></div>
+			</div>
+
+			<div id="view-compare" hidden>
+				<p>The same layers, level with each other. Nine areas won’t fit in one drawing, so pick a set. The Huronian and Thunder Bay have no fossils to line them up by, so they’re only under Column.</p>
+				<div class="choices" role="radiogroup" aria-label="Areas to compare" id="sides">
+					<label><input type="radio" name="side" value="southwest" checked><span>The southwest</span></label>
+					<label><input type="radio" name="side" value="escarpment"><span>The escarpment</span></label>
+					<label><input type="radio" name="side" value="east"><span>The east</span></label>
+					<label><input type="radio" name="side" value="north"><span>The north</span></label>
+				</div>
+				<div class="wide-table" id="compare" tabindex="0" role="region" aria-label="The areas side by side"></div>
+				<p class="muted">Not to scale. A half block is a layer that runs in beside another, like salt that runs out into shale.</p>
+				<div class="row">
+						<button type="button" data-save="compare" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="compare" data-kind="svg">Save as SVG</button>
+					</div>
+			</div>
+
+			<div id="view-look" hidden>
+				<label for="find">A name, an old name, or a short one</label>
+				<input type="text" id="find" placeholder="Lucas, Lindsay, Amabel, Leda clay…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+				<span class="label" id="uses-label">Known for</span>
+				<div class="choices" id="uses" role="radiogroup" aria-labelledby="uses-label" data-unpick></div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<div id="view-well" hidden>
+				<p>Paste a well’s tops to put them in order, work out thicknesses, and see what’s out of place or left out.</p>
+				<div class="fields">
+					<div><label for="well-area">Where it is</label><select id="well-area"></select></div>
+					<div><label for="kelly">KB elevation, m (if you want subsea)</label><input type="text" id="kelly" inputmode="decimal" placeholder="195" autocomplete="off" enterkeyhint="done"></div>
+				</div>
+				<label for="tops">Tops in metres, one to a line</label>
+				<textarea id="tops" rows="8" placeholder="Dundee 134&#10;Lucas 172&#10;TD 250" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+				<div class="row"><button type="button" id="well-example">Try a made-up well</button><button type="button" id="well-clear">Clear</button></div>
+				<div id="well-problems" aria-live="polite"></div>
+				<div id="well-result" hidden>
+					<div class="drawing" id="well"></div>
+					<div class="wide-table" id="well-table"></div>
+					<p class="muted">Thickness is down to the next top listed that isn’t part of the same layer. In a slanted or horizontal hole, use true vertical depths.</p>
+					<div class="row">
+						<button type="button" class="main" id="well-copy">Copy the table</button>
+						<button type="button" id="well-csv">Save the table</button>
+						<button type="button" data-save="well" data-kind="png">Save as PNG</button>
+						<button type="button" data-save="well" data-kind="svg">Save as SVG</button>
+					</div>
+				</div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Column</b> is what you’d drill through in one area, from the top down. Pick the area, then tap a layer for what it is, how old and how thick it is, what’s above and below it, and its other names.</p>
+						<p><b>Compare</b> puts up to four areas side by side. It’s the quickest way to see the salt run out east of Goderich, or what a layer under Sarnia is called in Ottawa.</p>
+						<p><b>Look up</b> finds a layer by any name, like Lindsay, Amabel or Leda clay. The pills show every layer known for oil, salt, water, building stone and so on.</p>
+						<p><b>Well tops</b> checks a list of tops against the column.</p>
+						<p>Hudson Bay’s layers carry on into Manitoba. They have links to it, under the names used there.</p>
+					</section>
+					<section class="part">
+						<h3>The areas</h3>
+						<p>Two basins meet under the southwest: Michigan’s, with thick limestone and salt, and the Appalachians’, with mud and sand from the mountains. The high ground between them is the <b>Algonquin Arch</b>. The layers tilt gently away from the Shield, so older ones come to the surface as you go northeast.</p>
+						<ul>
+							<li><b>Sarnia and Windsor</b> has the most layers, up to about 1,500 m of them, and most of the oil.</li>
+							<li><b>Huron to Norfolk</b> has the salt at Goderich, and gas along Lake Erie.</li>
+							<li><b>Bruce</b> and <b>Niagara</b> are the two halves of the Niagara Escarpment. North of Hamilton it’s mostly dolomite, and south of it there’s far more sand and shale. The chart has them in one column.</li>
+							<li><b>Toronto</b> has shale for bedrock, under a famous stack of ice age layers. Those are shown one by one there, and as one layer everywhere else.</li>
+							<li><b>Kingston</b> is the limestone from Lake Simcoe to Kingston.</li>
+							<li><b>Ottawa</b> is on the far side of a neck of the Shield, and has older layers of its own.</li>
+							<li><b>Moose River Basin</b> and <b>Hudson Bay</b> are the north: one wide, shallow basin, with a low ridge down the middle.</li>
+							<li><b>Huronian</b> and <b>Thunder Bay</b> are two parts of the Shield that still sit in order.</li>
+							<li><b>The Shield</b> is a list of everything else.</li>
+						</ul>
+						<p>A layer in an area’s column isn’t under all of it. Many run out partway, and near the edge the drift can sit right on something old.</p>
+					</section>
+					<section class="part">
+						<h3>Two sets of names</h3>
+						<p>The oil and gas wells and the maps of the surface use different names for the same limestones. The Cobourg is the Lindsay, the Sherman Fall is the Verulam, and the Kirkfield and Coboconk together are the Bobcaygeon. Ottawa’s column uses the surface names, and the rest use the drillers’. Look up finds both.</p>
+						<p>A <b>formation</b> is a body of rock you can recognize and map. Formations that go together make a <b>group</b>. A <b>member</b> is a part of a formation. A <b>marker</b> is a level that’s easy to pick, like the A-2 Shale.</p>
+					</section>
+					<section class="part">
+						<h3>Gaps</h3>
+						<p>There’s far more time missing than there is rock to show for it. Nearly everywhere, nothing’s left from between the Devonian and the ice age: over 300 million years. The other big ones are on top of the Bass Islands, between the Queenston and the Silurian, and on top of the Shield.</p>
+						<p>The years given for a gap are rough. They’re worked out from the ages of the layers above and below, which are mostly known only to the stage.</p>
+					</section>
+					<section class="part">
+						<h3>Checking tops</h3>
+						<p>Put one top on each line: a name, then a depth. <code>Dundee 134</code> and <code>A-2 Carbonate, 565.5</code> both work, and so do short names. A comma in a depth is for thousands. Add <code>TD 1,040</code> for the bottom of the hole.</p>
+						<p>It says when a younger layer is below an older one, when a name isn’t in that area’s column, and which layers usually come between two of your tops. It can’t tell you if a pick is right. A layer that’s missing may just not be there. Salt often is missing, where it dissolved long ago.</p>
+						<p>Subsea is the KB elevation minus the depth, so below sea level is negative.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul>
+							<li><code>raiwet.ca/stratigraphy/ontario/?unit=lucas</code></li>
+							<li><code>raiwet.ca/stratigraphy/ontario/?area=ot</code></li>
+						</ul>
+						<p>The areas are <code>wi</code> (Sarnia and Windsor), <code>er</code> (Huron to Norfolk), <code>bp</code> (Bruce), <code>ng</code> (Niagara), <code>to</code> (Toronto), <code>ke</code> (Kingston), <code>ot</code> (Ottawa), <code>mr</code> (Moose River Basin), <code>hb</code> (Hudson Bay), <code>hu</code> (Huronian), <code>tb</code> (Thunder Bay) and <code>shield</code>.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>Southern Ontario’s order is from the chart in <a href="https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/GRS019/GRS019_Report.pdf" target="_blank" rel="noopener">the Ontario and Canadian geological surveys’ 3-D model of its bedrock</a> (Groundwater Resources Study 19, 2019). Most of the thicknesses are from its descriptions, and the rest are from <a href="https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/ARIP187/ARIP187.pdf" target="_blank" rel="noopener">the province’s aggregate reports</a>, which also cover Ottawa. The chart gives only parts of periods, so the finer ages here are the usual ones. Ages in years are from the <a href="/geologic-timescale/">2026 timescale</a>.</p>
+						<p>Hudson Bay’s layers are from <a href="https://www.gov.mb.ca/iem/geo/field/roa17pdfs/GS2017-12.pdf" target="_blank" rel="noopener">a 2017 report by Manitoba and Ontario</a> that matches the two sides, with thicknesses from one well, Pen No. 1. The Moose River Basin is from <a href="https://prd-0420-geoontario-0000-blob-cge0eud7azhvfsf7.z01.azurefd.net/lrc-geology-documents/publication/S021/S021.pdf" target="_blank" rel="noopener">an Ontario Geological Survey study</a> and federal reports.</p>
+						<p>The ice age layers, the Huronian, Thunder Bay, the Shield, the tags and many of the descriptions are mostly from general knowledge.</p>
+						<p>This is for reference and learning. For filing, or picking a core point, use the province’s own picks and a nearby well.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>The <a href="/guides/geology/">Geology</a>, <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> and <a href="/guides/petroleum-geology/">Petroleum Geology</a> Guides explain why the layers are the way they are. The <a href="/guides/well-site/">Well-Site Guide</a> covers picking tops. The <a href="/guides/geologic-units/">Geologic Units Guide</a> explains how formations and groups differ from domains, terranes and cratons. <a href="/geologic-provinces/">Geologic Provinces</a> has the big pieces of Canada that these layers lie on. <a href="/stratigraphy/">Other places</a> are laid out the same way.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../assets/js/times.js"></script>
+		<script src="assets/js/units.js"></script>  <!-- this place's layers -->
+		<script src="assets/js/place.js"></script>  <!-- its areas, and what sits on what -->
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/columns.js"></script>
+		<script src="../assets/js/wells.js"></script>
+		<script src="../assets/js/figures.js"></script>
+		<script src="../assets/js/page.js"></script>  <!-- the page: the same for every place -->
+	</body>
+</html>
