@@ -4,15 +4,7 @@ Live at [raiwet.ca/stratigraphy/saskatchewan](https://raiwet.ca/stratigraphy/sas
 
 ## Files
 
-| File | What it is |
-| --- | --- |
-| `docs/saskatchewan/index.html` | The page, and the Guide |
-| `docs/saskatchewan/assets/css/style.css` | This tool's own styles |
-| `docs/saskatchewan/assets/js/units.js` | What each layer is: rock, age, thickness, notes, other names. **To fix a fact, start here** |
-| `docs/saskatchewan/assets/js/columns.js` | What sits on what in each area (`ROWS`, laid out like the province's chart), and finding a name |
-| `docs/saskatchewan/assets/js/wells.js` | Reading and checking a well's tops |
-| `docs/saskatchewan/assets/js/figures.js` | The drawings |
-| `docs/saskatchewan/assets/js/app.js` | The page itself |
+In `docs/saskatchewan/`: `index.html` is the page and the Guide, `assets/js/units.js` is what each layer is (**to fix a fact, start here**), `assets/js/place.js` is the areas and what sits on what, and `assets/css/style.css` is its colour. The rest is shared.
 
 ## Links
 
@@ -38,4 +30,4 @@ Looked up 2026-12-25.
 
 ## When the province revises its chart
 
-Change `ROWS` in `columns.js` and the marks (`chart`) in `units.js`, then the first test, reading it from the new chart. Change the date in the Guide and here.
+Change `ROWS` in `place.js` and the marks (`chart`) in `units.js`, then the first test in `tests/saskatchewan.spec.mjs`, reading it from the new chart. Change the date in the Guide and here.

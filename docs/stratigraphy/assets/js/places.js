@@ -12,6 +12,7 @@ const groups = [
 ];
 
 const places = [
+	{ name: "Manitoba", folder: "manitoba", group: "canada", text: "The southwest’s oil country, the limestone around Winnipeg and the Interlake, and the Hudson Bay side. Follow a layer over the border, and check a well’s tops." },
 	{ name: "Saskatchewan", folder: "saskatchewan", group: "canada", text: "From the glacial drift down to the Shield. Look up a formation by any of its names, compare areas, and check a well’s tops." },
 ];
 

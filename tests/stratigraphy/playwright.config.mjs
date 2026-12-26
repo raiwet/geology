@@ -17,8 +17,9 @@ export default defineConfig({
 		acceptDownloads: true,
 		launchOptions: process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {},
 	},
-	// Each place is tested at its own address, by the file with its name. front.spec.mjs is the list of them
-	projects: [{ name: 'front', testMatch: 'front.spec.mjs', use: { baseURL: ADDRESS } }, ...PLACES.map(name => ({ name, testMatch: `${name}.spec.mjs`, use: { baseURL: `${ADDRESS}${name}/` } }))],
+	// Each place is tested at its own address, by the file with its name. front.spec.mjs is the list of them,
+	// and borders.spec.mjs is what's the same on both sides of a border
+	projects: [{ name: 'front', testMatch: ['front.spec.mjs', 'borders.spec.mjs'], use: { baseURL: ADDRESS } }, ...PLACES.map(name => ({ name, testMatch: `${name}.spec.mjs`, use: { baseURL: `${ADDRESS}${name}/` } }))],
 	webServer: [
 		{ command: `node ${SITE}/tests/kit/serve.mjs`, url: ADDRESS, reuseExistingServer: !process.env.CI, env: { SITE: `${SITE}/docs`, TOOL: '../docs', SLUG, PORT: '8174', ALSO: 'guides=.guides/docs' } },
 	],

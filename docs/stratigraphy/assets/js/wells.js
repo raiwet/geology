@@ -22,7 +22,7 @@ const Wells = (function () {
 			tops.push({ id, typed: read.name, name: UNITS[id].name, depth: read.depth, subsea: kelly === null ? null : kelly - read.depth, notes: [], extra: [], isWrong: false });
 		}
 		tops.sort((a, b) => a.depth - b.depth || (Columns.placeOf(a.id, area)?.[0] ?? 0) - (Columns.placeOf(b.id, area)?.[0] ?? 0) || Columns.family(a.id).length - Columns.family(b.id).length);
-		const placed = tops.filter(top => { top.place = Columns.placeOf(top.id, area); if (!top.place) top.notes.push(`Not in the ${Columns.AREAS[area].name.toLowerCase()} column`); return top.place; });
+		const placed = tops.filter(top => { top.place = Columns.placeOf(top.id, area); if (!top.place) top.notes.push(`Not in the ${Columns.AREAS[area].isName ? Columns.AREAS[area].name : Columns.AREAS[area].name.toLowerCase()} column`); return top.place; });
 		const isPart = (inner, outer) => inner.id !== outer.id && Columns.family(inner.id).includes(outer.id);
 
 		// Out of order: a younger layer below an older one. A group and its own first layer can share a top
@@ -49,6 +49,5 @@ const Wells = (function () {
 		if (end !== null && tops.some(({ depth }) => depth > end)) unread.push(`TD ${end}, which is above some of the tops`);
 		return { tops, end, unread, unknown };
 	}
-	const EXAMPLE = 'Second White Specks 655\nMannville 795\nVanguard 905\nShaunavon 985\nWatrous 1,040\nMadison 1,125\nBakken 1,510\nTorquay 1,530\nBirdbear 1,570\nDuperow 1,600\nSouris River 1,770\n1st Red Bed 1,870\nDawson Bay 1,885\n2nd Red Bed 1,930\nPrairie Evap 1,936\nTD 2,060';
-	return { readLine, number, check, EXAMPLE };
+	return { readLine, number, check };
 })();

@@ -1,14 +1,15 @@
-// The page. What each layer is lives in units.js, what sits on what in columns.js, and the drawings in figures.js.
+// The page, for every place. What's in the place is in its own units.js and place.js. The rest is beside this: columns.js (what
+// sits on what), wells.js (checking tops), figures.js (the drawings), times.js (ages) and borders.js (the same layers next door).
 (function () {
 	const $ = id => document.getElementById(id);
 	const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside.filter(part => part !== null && part !== undefined)); return made; };
-	const { UNITS, TIMES, USES, SHIELD } = Units, { AREAS, SOUTH } = Columns;
+	const { UNITS, USES, SHIELD } = Units, { TIMES } = Times, { AREAS, COMPARED } = Columns;
 	const picked = name => document.querySelector(`input[name="${name}"]:checked`)?.value;
 	const say = text => { $('status').textContent = text; };
 	const isIn = (list, id) => Object.hasOwn(list, id);
 
 	// ── What's typed, kept for this browser tab so a refresh doesn't lose it ──
-	const STORAGE_KEY = 'stratigraphy-saskatchewan', START = { find: '', use: '', tops: '', kelly: '', wellArea: 'se' };
+	const STORAGE_KEY = `stratigraphy-${Place.folder}`, START = { find: '', use: '', tops: '', kelly: '', wellArea: Place.first };
 	let data = { ...START };
 	try { data = { ...START, ...JSON.parse(sessionStorage.getItem(STORAGE_KEY)) }; } catch (e) {}
 	const keep = () => { try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} };
@@ -37,7 +38,7 @@
 	}
 	for (const name of ['area', 'detail']) for (const input of document.querySelectorAll(`input[name="${name}"]`)) input.addEventListener('change', drawColumn);
 	const facts = rows => el('dl', { className: 'facts' }, ...rows.filter(Boolean).map(([name, ...value]) => el('div', {}, el('dt', { textContent: name }), el('dd', {}, ...value))));
-	$('shield-part').append(el('p', { textContent: 'The hard rock isn\u2019t stacked in order. It\u2019s pieces of old crust that crashed together about 1,900 to 1,800 million years ago, then folded and cooked. Geologists split it into domains, each with its own kinds of rock.' }), ...SHIELD.flatMap(({ name, where, what, parts }) => [el('h2', { textContent: name }), el('p', {}, el('b', { textContent: `${where}. ` }), what), ...(parts.length ? [facts(parts)] : [])]));
+	$('shield-part').append(el('p', { textContent: Place.HARD_ROCK }), ...SHIELD.flatMap(({ name, where, what, parts }) => [el('h2', { textContent: name }), el('p', {}, el('b', { textContent: `${where}. ` }), what), ...(parts.length ? [facts(parts)] : [])]));
 	for (const id of ['column', 'compare', 'well']) {
 		const open = e => { const found = e.target.closest('[data-unit]'); if (found) openUnit(found.dataset.unit, id === 'column' ? picked('area') : id === 'well' ? $('well-area').value : null); return found; };
 		$(id).addEventListener('click', open);
@@ -50,7 +51,8 @@
 	const RANKS = { group: 'Group', formation: 'Formation', member: 'Member or beds', marker: 'Marker' };
 	// Short names are all capitals (2WS), and the rest are written as names
 	const titled = name => !name.includes(' ') && (/\d/.test(name) || name.length < 3 || !/[aeiou]/.test(name)) ? name.toUpperCase() : name.replace(/(^|[ -])([a-z])/g, (_, before, letter) => before + letter.toUpperCase());
-	const named = areas => words(areas.map(area => area === 'ath' ? 'Athabasca Basin' : AREAS[area].name.toLowerCase())).replace(/^./, first => first.toUpperCase());
+	const inWords = area => AREAS[area].isName ? AREAS[area].name : AREAS[area].name.toLowerCase();
+	const named = areas => words(areas.map(area => inWords(area))).replace(/^./, first => first.toUpperCase());
 	const words = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
 	function ageOf(unit) {
 		if (unit.age) return [unit.age];
@@ -82,7 +84,8 @@
 			]),
 			...(up.length ? [el('h3', { textContent: 'Part of' }), chips(up, here)] : []),
 			...(kids.length ? [el('h3', { textContent: 'Made up of, from the top down' }), chips(kids, here)] : []),
-			...(near ? [el('h3', { textContent: here === 'ath' ? 'In the Athabasca Basin' : `In the ${AREAS[here].name.toLowerCase()}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
+			...(near ? [el('h3', { textContent: `In the ${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
+			...Borders.across(Place.folder, id).map(({ place, folder, units }) => el('div', {}, el('h3', { textContent: `Across the border, in ${place}` }), el('div', { className: 'steps' }, ...units.map(([other, name]) => el('a', { className: 'across', href: `/stratigraphy/${folder}/?unit=${other}`, textContent: name }))))),
 			...(areas.length > 1 ? [el('h3', { textContent: 'In another area' }), el('div', { className: 'steps' }, ...areas.filter(one => one !== here).map(one => button(AREAS[one].name, () => openUnit(id, one))))] : []),
 		);
 		if (!$('unit').open) $('unit').showModal();
@@ -113,7 +116,7 @@
 	lookUp();
 
 	// ── Well tops ────────────────────────────────
-	$('well-area').append(...[...SOUTH, 'ath'].map(area => el('option', { value: area, textContent: AREAS[area].name })));
+	$('well-area').append(...[...COMPARED, ...Object.keys(Place.ALONE ?? {})].map(area => el('option', { value: area, textContent: AREAS[area].name })));
 	$('well-area').value = data.wellArea;
 	$('tops').value = data.tops;
 	$('kelly').value = data.kelly;
@@ -140,7 +143,7 @@
 		$('well-table').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...shown.map(i => el('th', { textContent: HEADS[i] })))), el('tbody', {}, ...tops.map(top => { const row = cells(top); return el('tr', { className: top.isWrong ? 'is-wrong' : '' }, ...shown.map(i => el('td', { className: i && i < 4 ? 'number' : '', textContent: row[i] }))); }))));
 	}
 	for (const id of ['tops', 'kelly', 'well-area']) $(id).addEventListener('input', checkWell);
-	$('well-example').addEventListener('click', () => { $('tops').value = Wells.EXAMPLE; $('kelly').value = '600'; $('well-area').value = 'se'; checkWell(); });
+	$('well-example').addEventListener('click', () => { $('tops').value = Place.EXAMPLE.tops; $('kelly').value = Place.EXAMPLE.kelly; $('well-area').value = Place.EXAMPLE.area; checkWell(); });
 	$('well-clear').addEventListener('click', () => { $('tops').value = $('kelly').value = ''; checkWell(); });
 	const plainCells = () => [HEADS, ...result.tops.map(top => cells(top).map((cell, i) => i && i < 4 ? cell.replace('\u2212', '-').replace('+', '') : cell))];
 	$('well-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(plainCells().map(row => row.join('\t')).join('\n')); say('Copied. It pastes into a spreadsheet as columns.'); } catch (e) { say('Couldn\u2019t copy. Use Save the table.'); } });
@@ -164,7 +167,7 @@
 		copy.prepend(back);
 		return { wide: wide + edge * 2, tall: tall + edge * 2, text: new XMLSerializer().serializeToString(copy) };
 	}
-	const MOST = 16e6, NAMES = { column: () => `stratigraphy-${AREAS[picked('area')].name.toLowerCase().replace(/ /g, '-')}`, compare: () => 'stratigraphy-compared', well: () => 'well-tops' };  // an iPhone draws nothing on a canvas bigger than this
+	const MOST = 16e6, NAMES = { column: () => `${Place.folder}-${AREAS[picked('area')].name.toLowerCase().replace(/ /g, '-')}`, compare: () => `${Place.folder}-compared`, well: () => 'well-tops' };  // an iPhone draws nothing on a canvas bigger than this
 	for (const one of document.querySelectorAll('[data-save]')) one.addEventListener('click', async () => {
 		const { save, kind } = one.dataset, { wide, tall, text } = paper($(save).firstElementChild), name = NAMES[save](), blob = new Blob([text], { type: 'image/svg+xml' });
 		if (kind === 'svg') return Files.save(blob, `${name}.svg`);

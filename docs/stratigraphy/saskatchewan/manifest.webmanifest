@@ -1,7 +1,7 @@
 {
 	"id": "/stratigraphy/saskatchewan/",
 	"name": "Saskatchewan Stratigraphy",
-	"short_name": "Stratigraphy",
+	"short_name": "Saskatchewan",
 	"description": "Saskatchewan's layers from the glacial drift down to the Shield, by area, with a place to check a well's tops.",
 	"start_url": "/stratigraphy/saskatchewan/",
 	"scope": "/stratigraphy/saskatchewan/",

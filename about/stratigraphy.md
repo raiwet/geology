@@ -1,6 +1,6 @@
 # Stratigraphy
 
-What's under the ground, layer by layer, one place at a time. Saskatchewan is the first.
+What's under the ground, layer by layer, one place at a time. So far: Saskatchewan and Manitoba.
 
 Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by GitHub Pages from `docs/`.
 
@@ -8,18 +8,22 @@ Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by
 
 | Folder | What's in it |
 | --- | --- |
-| `docs/index.html`, `docs/assets/` | The list of places. They're in `docs/assets/js/places.js` |
-| `docs/<place>/` | One place: its own page, which works offline and installs by itself |
-| `about/<place>.md` | Its notes: what each file is, where the facts come from, and what to check |
-| `tests/<place>.spec.mjs` | Its tests |
+| `docs/index.html` | The list of places. They're in `docs/assets/js/places.js` |
+| `docs/<place>/` | One place: its own page, which works offline and installs by itself. Its layers are in `assets/js/units.js`, and what sits on what in `assets/js/place.js` |
+| `docs/assets/js/` | What every place shares: `page.js` (the page), `columns.js` (stacking layers and finding names), `wells.js` (checking tops), `figures.js` (the drawings), `times.js` (ages), and `borders.js` (the same layers on both sides of a border) |
+| `docs/assets/css/place.css` | How every place looks. A place's own `style.css` holds only its colour |
+| `about/<place>.md` | Its notes: where the facts come from, and what to check |
+| `tests/<place>.spec.mjs` | Its tests. The checks every place shares are in `tests/place.mjs` |
 
 ## Adding a place
 
-1. Copy `docs/saskatchewan/` to a new folder, and set `id`, `start_url` and `scope` in its manifest, the addresses in its `index.html`, and `STORAGE_KEY` in its `app.js`.
-2. Add a line for it to `docs/assets/js/places.js`. A new part of the world needs a line in `groups` too.
-3. Write its notes and its tests. `tests/front.spec.mjs` fails if either is missing.
+1. Copy `docs/manitoba/` to a new folder. Set `id`, `start_url` and `scope` in its manifest, the addresses and the Guide in its `index.html`, its colour, and its icons.
+2. Write its layers in `units.js`, and its areas and columns in `place.js`. Read them off the province's or state's own chart.
+3. Add a line for it to `docs/assets/js/places.js`. A new part of the world needs a line in `groups` too.
+4. If it borders another place, add the matches to `borders.js`.
+5. Write its notes and its tests. `tests/front.spec.mjs` fails if either is missing.
 
-**With the second place, share the code first.** `columns.js`, `wells.js`, `figures.js` and most of `app.js` would be nearly the same, so move what's the same into `docs/assets/js/` and leave each place only its own layers. It's not done yet, because it takes a second place to see what really differs.
+Never rename a layer's ID, because links and borders use it.
 
 ## Tests
 

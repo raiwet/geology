@@ -1,118 +1,12 @@
-// What sits on what, area by area, and finding a layer by name. Nothing here touches the page.
-//   AREAS        the province's four areas, then the Athabasca Basin and the Shield
+// What sits on what, area by area, and finding a layer by name, for every place. Nothing here touches the page.
+// The areas and their layers are the place's own, in its place.js.
 //   build        an area's column, from the top down: layers and gaps
 //   placeOf      where a layer sits in an area, for checking tops in order
 //   find         a layer from a name, an old name or a short one
 const Columns = (function () {
-	const { UNITS, TIMES } = Units;
-	const AREAS = {
-		sw: { name: 'Southwest', where: 'South of 52° N and west of 106° W', towns: 'Swift Current, Kindersley, Maple Creek, Shaunavon and Rosetown' },
-		se: { name: 'Southeast', where: 'South of 52° N and east of 106° W', towns: 'Regina, Moose Jaw, Weyburn, Estevan, Yorkton, Esterhazy and Lanigan' },
-		wc: { name: 'West-central', where: 'North of 52° N and west of 106° W', towns: 'Lloydminster, North Battleford, Saskatoon and Meadow Lake' },
-		ec: { name: 'East-central', where: 'North of 52° N and east of 106° W', towns: 'Prince Albert, Melfort, Tisdale and Hudson Bay' },
-		ath: { name: 'Athabasca Basin', where: 'The north, from Key Lake to Lake Athabasca', towns: 'Cigar Lake, McArthur River and Stony Rapids' },
-		shield: { name: 'The Shield', where: 'The north, and under everything else', towns: 'La Ronge, Creighton and Uranium City' },
-	};
-	const SOUTH = ['sw', 'se', 'wc', 'ec'];
-
-	// The province's chart (revised 2022-02-17), row by row: southwest, southeast, west-central, east-central. A layer that
-	// takes up more than one row is written in each. a|b is two side by side: b comes in from the side. '' is nothing there.
-	// A gap is written as 1 in the areas where the chart draws one
-	const ROWS = [
-		['drift', 'drift', 'drift', 'drift'],
-		[1, 1, 1, 1],
-		['wood', 'wood', '', ''],
-		[1, 1, 0, 0],
-		['cypress', '', '', ''],
-		[1, 0, 0, 0],
-		['swift', '', '', ''],
-		[1, 0, 0, 0],
-		['ravenscrag', 'ravenscrag', '', ''],
-		['frenchman', 'frenchman', '', ''],
-		[1, 1, 0, 0],
-		['battle', '', '', ''],
-		['whitemud', 'whitemud', '', ''],
-		['eastend', 'eastend', '', ''],
-		['bearpaw', 'bearpaw', '', 'bearpaw'],
-		['oldman', 'bellyriver', 'oldman', 'bearpaw'],
-		['foremost', 'bellyriver', 'leapark', 'bearpaw'],
-		['leapark|ribstone', 'leapark', 'leapark|ribstone', 'leapark'],
-		['leapark', 'leapark', 'leapark|victoria', 'leapark'],
-		[1, 1, 0, 1],
-		['alderson|milkriver', 'alderson', 'alderson', 'alderson'],
-		['firstspecks', 'firstspecks', 'firstspecks', 'firstspecks'],
-		['niobrara|medicinehat', 'niobrara', 'niobrara', 'niobrara'],
-		['carlile', 'carlile', 'carlile', 'morden'],
-		['secondspecks', 'secondspecks', 'secondspecks', 'favel'],
-		[1, 1, 1, 1],
-		['bellefourche', 'bellefourche', 'bellefourche', 'bellefourche'],
-		['fishscales', 'fishscales', 'fishscales', 'fishscales'],
-		['westgate', 'westgate', 'westgate|stwalburg', 'westgate'],
-		['viking', 'newcastle', 'viking|flottenlake', 'newcastle'],
-		['jolifou', 'jolifou', 'jolifou|spinneyhill', 'jolifou|spinneyhill'],
-		['pense', 'pense', 'colony', 'colony|kimberlite'],
-		['pense', 'pense', 'mclaren', 'mclaren|kimberlite'],
-		[1, 1, 1, 1],
-		['atlas', 'atlas', 'waseca', 'waseca'],
-		['atlas', 'atlas', 'sparky', 'sparky'],
-		['atlas', 'atlas', 'generalpetroleums', 'generalpetroleums'],
-		['dimmock', 'dimmock', 'rex', 'rex'],
-		['dimmock', 'dimmock', 'lloydminster', 'lloydminster'],
-		['mccloud', 'mccloud', 'cummings', 'cummings'],
-		['mccloud', 'mccloud', 'dina', 'dina'],
-		[1, 1, 1, 1],
-		['success2', 'success2', 'success2', 'success2'],
-		[1, 1, 1, 1],
-		['success1', 'success1', '', ''],
-		[1, 1, 0, 0],
-		['masefield', 'masefield', '', ''],
-		['roseray|rierdon', 'rierdon', '', ''],
-		['rushlake|rierdon', 'rierdon', '', ''],
-		['shaunavon', 'shaunavon|redjacket', '', ''],
-		['gravelbourg', 'gravelbourg|redjacket', '', ''],
-		['upperwatrous', 'upperwatrous', '', 'upperwatrous'],
-		[1, 1, 0, 1],
-		['lowerwatrous', 'lowerwatrous', '', 'lowerwatrous'],
-		[1, 1, 0, 1],
-		['', 'kibbey', '', ''],
-		['killdeer', 'poplar', '', ''],
-		['killdeer', 'ratcliffe', '', ''],
-		['strathallen', 'midale', '', ''],
-		['strathallen', 'frobisher|kisbey', '', ''],
-		['strathallen', 'alida|kisbey', '', ''],
-		['strathallen', 'tilston', '', ''],
-		['strathallen', 'sourisvalley', '', ''],
-		['bakken', 'bakken', 'bakken', ''],
-		[1, 1, 1, 0],
-		['bigvalley', 'bigvalley', 'bigvalley', ''],
-		['torquay', 'torquay', 'torquay', ''],
-		['birdbear', 'birdbear', 'birdbear', ''],
-		['duperow', 'duperow', 'duperow', 'duperow'],
-		['sourisriver', 'sourisriver', 'sourisriver', 'sourisriver'],
-		['firstred', 'firstred', 'firstred', 'firstred'],
-		['dawsonbay', 'dawsonbay', 'dawsonbay', 'dawsonbay'],
-		['secondred', 'secondred', 'secondred', 'secondred'],
-		['prairie', 'prairie', 'prairie', 'prairie'],
-		['winnipegosis', 'winnipegosis', 'winnipegosis', 'winnipegosis'],
-		['ashern', 'ashern', 'ashern', 'ashern'],
-		[1, 1, 1, 1],
-		['', '', 'meadowlake', ''],
-		[0, 0, 1, 0],
-		['interlake', 'interlake', 'interlake', 'interlake'],
-		['stonewall', 'stonewall', 'stonewall', 'stonewall'],
-		['stonymountain', 'stonymountain', 'stonymountain', 'stonymountain'],
-		['redriver', 'herald', 'redriver', 'redriver'],
-		['redriver', 'yeoman', 'redriver', 'redriver'],
-		[1, 1, 1, 1],
-		['winnipeg', 'winnipeg', 'winnipeg', 'winnipeg'],
-		[1, 1, 1, 1],
-		['deadwood', 'deadwood', 'deadwood', 'deadwood'],
-		[1, 1, 1, 1],
-		['precambrian', 'precambrian', 'precambrian', 'precambrian'],
-	];
-	// The Athabasca, from Bosman and Ramaekers (2015)
-	const NORTH = [['drift'], [1], ['carswell'], ['douglas'], ['otherside'], ['lockerlake'], [1], ['wolverinepoint'], ['lazenbylake'], [1], ['dunlop'], ['hodge'], ['warnes'], ['collins'], ['bird'], ['read|smart'], [1], ['fairpoint'], [1], ['martin'], [1], ['basement']];
-	const cellsOf = area => area === 'ath' ? NORTH.map(([cell]) => cell) : ROWS.map(row => row[SOUTH.indexOf(area)]);
+	const { UNITS } = Units, { TIMES } = Times;
+	const { AREAS, COMPARED, ROWS, ALONE = {} } = Place;
+	const cellsOf = area => ALONE[area] ? ALONE[area].map(([cell]) => cell) : ROWS.map(row => row[COMPARED.indexOf(area)]);
 	const isGap = row => typeof row[0] === 'number';
 	const split = cell => cell ? cell.split('|') : [];
 
@@ -186,5 +80,5 @@ const Columns = (function () {
 	const usesOf = (id, area) => (UNITS[id].chart?.[area] ?? '').split(' ').filter(Boolean);
 	const allUses = id => [...new Set([...Object.values(UNITS[id].chart ?? {}), UNITS[id].more ?? ''].flatMap(words => words.split(' ')).filter(Boolean))];
 	const children = id => Object.values(UNITS).filter(unit => unit.in === id).map(unit => unit.id);
-	return { AREAS, SOUTH, ROWS, isGap, split, build, placeOf, areasOf, family, formationOf, groupOf, startOf, endOf, periodOf, find, guess, search, usesOf, allUses, children };
+	return { AREAS, COMPARED, ROWS, isGap, split, build, placeOf, areasOf, family, formationOf, groupOf, startOf, endOf, periodOf, find, guess, search, usesOf, allUses, children };
 })();

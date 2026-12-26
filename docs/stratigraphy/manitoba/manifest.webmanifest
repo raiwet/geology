@@ -1,0 +1,29 @@
+{
+	"id": "/stratigraphy/manitoba/",
+	"name": "Manitoba Stratigraphy",
+	"short_name": "Manitoba",
+	"description": "Manitoba's layers from the glacial drift down to the Shield, by area, with a place to check a well's tops.",
+	"start_url": "/stratigraphy/manitoba/",
+	"scope": "/stratigraphy/manitoba/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#2c5f8a",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
