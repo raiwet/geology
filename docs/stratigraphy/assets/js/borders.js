@@ -3,7 +3,7 @@
 //   A layer can be in more than one line. The names are written out because a page loads only its own place's layers.
 //   tests/borders.spec.mjs checks that every layer's there, and named the same
 const Borders = (function () {
-	const PLACES = { 'british-columbia': 'British Columbia', alberta: 'Alberta', saskatchewan: 'Saskatchewan', manitoba: 'Manitoba' };
+	const PLACES = { 'british-columbia': 'British Columbia', alberta: 'Alberta', saskatchewan: 'Saskatchewan', manitoba: 'Manitoba', ontario: 'Ontario' };
 	const BORDERS = [
 		{ between: ['alberta', 'saskatchewan'], same: [
 			['drift', 'Glacial drift', 'drift', 'Glacial drift'],
@@ -322,6 +322,25 @@ const Borders = (function () {
 			['yeoman', 'Yeoman', 'redriver', 'Red River'],
 			['winnipeg', 'Winnipeg', 'winnipeg', 'Winnipeg'],
 			['deadwood', 'Deadwood', 'deadwood', 'Deadwood'],
+			['precambrian', 'Precambrian basement', 'precambrian', 'Precambrian basement'],
+		] },
+		// Hudson Bay's side only: in the south, the Shield is between them
+		{ between: ['manitoba', 'ontario'], same: [
+			['drift', 'Glacial drift and lake sediments', 'drift', 'Glacial drift'],
+			['mooseriver', 'Moose River', 'mooseriver', 'Moose River'],
+			['kwataboahegan', 'Kwataboahegan', 'kwataboahegan', 'Kwataboahegan'],
+			['stoopingriver', 'Stooping River', 'stoopingriver', 'Stooping River'],
+			['kenogamiriver', 'Kenogami River', 'kenogamiriver', 'Kenogami River'],
+			['attawapiskat', 'Attawapiskat', 'attawapiskat', 'Attawapiskat'],
+			['ekwanriver', 'Ekwan River', 'ekwanriver', 'Ekwan River'],
+			['severnriver', 'Severn River', 'severnriver', 'Severn River'],
+			['churchillriver', 'Churchill River Group', 'churchillriver', 'Churchill River Group'],
+			['redheadrapids', 'Red Head Rapids', 'redheadrapids', 'Red Head Rapids'],
+			['chasmcreek', 'Chasm Creek', 'chasmcreek', 'Chasm Creek'],
+			['cautioncreek', 'Caution Creek', 'cautioncreek', 'Caution Creek'],
+			['badcacherapids', 'Bad Cache Rapids Group', 'badcacherapids', 'Bad Cache Rapids Group'],
+			['surprisecreek', 'Surprise Creek', 'surprisecreek', 'Surprise Creek'],
+			['portagechute', 'Portage Chute', 'portagechute', 'Portage Chute'],
 			['precambrian', 'Precambrian basement', 'precambrian', 'Precambrian basement'],
 		] },
 	];

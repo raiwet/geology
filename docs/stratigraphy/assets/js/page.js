@@ -87,7 +87,7 @@
 			]),
 			...(up.length ? [el('h3', { textContent: 'Part of' }), chips(up, here)] : []),
 			...(kids.length ? [el('h3', { textContent: 'Made up of, from the top down' }), chips(kids, here)] : []),
-			...(near ? [el('h3', { textContent: `In the ${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
+			...(near ? [el('h3', { textContent: `In ${AREAS[here].isTown ? '' : 'the '}${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
 			...Borders.across(Place.folder, id).map(({ place, folder, units }) => el('div', {}, el('h3', { textContent: `Across the border, in ${place}` }), el('div', { className: 'steps' }, ...units.map(([other, name]) => el('a', { className: 'across', href: `/stratigraphy/${folder}/?unit=${other}`, textContent: name }))))),
 			...(areas.length > 1 ? [el('h3', { textContent: 'In another area' }), el('div', { className: 'steps' }, ...areas.filter(one => one !== here).map(one => button(AREAS[one].name, () => openUnit(id, one))))] : []),
 		);

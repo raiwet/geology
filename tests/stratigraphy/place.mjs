@@ -55,7 +55,7 @@ export async function placeTests({ folder, name, shared = [] }) {
 				await page.check(`input[name=area][value=${area}]`, { force: true });
 				await page.check(`input[name=detail][value=${isDeep ? 'members' : 'formations'}]`, { force: true });
 				const said = await page.evaluate(() => [...document.querySelectorAll('#column [data-unit]')].map(one => { one.dispatchEvent(new MouseEvent('click', { bubbles: true })); const text = document.getElementById('unit-body').textContent; document.getElementById('unit').close(); return text; }));
-				expect(said.length).toBeGreaterThan(10);
+				expect(said.length).toBeGreaterThan(8);  // Kingston, in Ontario, has the fewest
 				for (const text of said) expect(text).not.toMatch(/undefined|null|NaN/);
 			}
 		});

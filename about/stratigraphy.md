@@ -1,6 +1,6 @@
 # Stratigraphy
 
-What's under the ground, layer by layer, one place at a time. So far: British Columbia, Alberta, Saskatchewan and Manitoba.
+What's under the ground, layer by layer, one place at a time. So far: British Columbia, Alberta, Saskatchewan, Manitoba and Ontario.
 
 Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by GitHub Pages from `docs/`.
 
@@ -21,7 +21,7 @@ Live at **[raiwet.ca/stratigraphy](https://raiwet.ca/stratigraphy/)**, served by
 2. Write its layers in `units.js`, and its areas and columns in `place.js`. Read them off the province's or state's own chart.
 3. Add a line for it to `docs/assets/js/places.js`. A new part of the world needs a line in `groups` too.
 4. If it borders another place, add the matches to `borders.js`.
-5. With more than about four areas, give `place.js` a `SIDES` list, so Compare shows a few at a time (Alberta does). If a layer's group depends on the area, use `PART_OF`. An area marked `isList` is a list of rocks (`SHIELD` in `units.js`), like the Shield, or BC's terranes. A layer that runs down through more than one period needs `band`: the period its top is in (the Besa River in BC).
+5. With more than about four areas, give `place.js` a `SIDES` list, so Compare shows a few at a time (Alberta does). If a layer's group depends on the area, use `PART_OF`. An area marked `isList` is a list of rocks (`SHIELD` in `units.js`), like the Shield, or BC's terranes. An area named for towns gets `isTown`, so it reads "In Toronto". A layer that runs down through more than one period needs `band`: the period its top is in (the Besa River in BC).
 6. Write its notes and its tests. `tests/front.spec.mjs` fails if either is missing.
 
 Never rename a layer's ID, because links and borders use it.

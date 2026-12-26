@@ -13,7 +13,7 @@ const Times = (function () {
 		permian: ['Permian', 298.9, 251.902, 'permian'],
 		gzhelian: ['Gzhelian', 303.7, 298.9, 'carboniferous'], moscovian: ['Moscovian', 315.2, 307, 'carboniferous'], bashkirian: ['Bashkirian', 323.4, 315.2, 'carboniferous'], serpukhovian: ['Serpukhovian', 330.3, 323.4, 'carboniferous'], visean: ['Visean', 346.7, 330.3, 'carboniferous'], tournaisian: ['Tournaisian', 358.86, 346.7, 'carboniferous'],
 		famennian: ['Famennian', 372.15, 358.86, 'devonian'], frasnian: ['Frasnian', 382.31, 372.15, 'devonian'], givetian: ['Givetian', 387.95, 382.31, 'devonian'], eifelian: ['Eifelian', 393.47, 387.95, 'devonian'], emsian: ['Emsian', 410.62, 393.47, 'devonian'], pragian: ['Pragian', 413.02, 410.62, 'devonian'], lochkovian: ['Lochkovian', 419.62, 413.02, 'devonian'],
-		wenlock: ['Wenlock', 432.9, 426.7, 'silurian'], llandovery: ['Llandovery', 443.1, 432.9, 'silurian'],
+		pridoli: ['Pridoli', 422.7, 419.62, 'silurian'], ludlow: ['Ludlow', 426.7, 422.7, 'silurian'], wenlock: ['Wenlock', 432.9, 426.7, 'silurian'], llandovery: ['Llandovery', 443.1, 432.9, 'silurian'],
 		hirnantian: ['Hirnantian', 445.2, 443.1, 'ordovician'], katian: ['Katian', 452.8, 445.2, 'ordovician'], sandbian: ['Sandbian', 458.2, 452.8, 'ordovician'], darriwilian: ['Darriwilian', 469.4, 458.2, 'ordovician'], dapingian: ['Dapingian', 471.3, 469.4, 'ordovician'], floian: ['Floian', 477.1, 471.3, 'ordovician'], tremadocian: ['Tremadocian', 486.85, 477.1, 'ordovician'],
 		furongian: ['Furongian', 497, 486.85, 'cambrian'], miaolingian: ['Miaolingian', 506.5, 497, 'cambrian'], 'cambrian-series-2': ['Cambrian Series 2', 521, 506.5, 'cambrian'], terreneuvian: ['Terreneuvian', 538.8, 521, 'cambrian'],
 	};

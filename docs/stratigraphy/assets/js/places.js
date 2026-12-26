@@ -15,6 +15,7 @@ const places = [
 	{ name: "British Columbia", folder: "british-columbia", group: "canada", text: "The Montney and the rest of the northeast, the Elk Valley’s coal, the Georgia Basin, the Bowser and the Skeena. Follow a layer over the border, and check a well’s tops." },
 	{ name: "Alberta", folder: "alberta", group: "canada", text: "The plains, the Deep Basin, the oil sands and the Rockies. See what a mountain cliff is called under Edmonton, look up a formation by any of its names, and check a well’s tops." },
 	{ name: "Manitoba", folder: "manitoba", group: "canada", text: "The southwest’s oil country, the limestone around Winnipeg and the Interlake, and the Hudson Bay side. Follow a layer over the border, and check a well’s tops." },
+	{ name: "Ontario", folder: "ontario", group: "canada", text: "The southwest’s oil and salt, the Niagara Escarpment, Toronto, Ottawa and Hudson Bay, with the Huronian and Thunder Bay’s old rock. Compare areas, look up a formation by any of its names, and check a well’s tops." },
 	{ name: "Saskatchewan", folder: "saskatchewan", group: "canada", text: "From the glacial drift down to the Shield. Look up a formation by any of its names, compare areas, and check a well’s tops." },
 ];
 

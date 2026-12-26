@@ -1,0 +1,7 @@
+/* Ontario's own colour. Everything else is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #12686b; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd2d3; } }
+
+}
