@@ -12,10 +12,10 @@ const Figures = (function () {
 	// What the colours and symbols mean: only the rocks in this drawing, then its signs. It's part of the drawing, so it's saved with it
 	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', coal: 'Coal', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', schist: 'Schist, slate', gneiss: 'Granite, gneiss', ...Place.ROCK_NAMES };  // a place can have its own word for one
 	const SIGNS = {
-		gap: ['Gap (unconformity)', (x, y) => wave(x, x + 26, y + 8)],
-		group: ['What it\u2019s part of', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],
-		beside: ['Runs in beside', (x, y) => rect(x + 10, y, 16, 16, 'fill-none rock-edge legend-line')],
-		half: ['Side by side', (x, y) => rect(x, y, 13, 16, 'rock-mud compare-edge') + rect(x + 13, y, 13, 16, 'rock-sand compare-edge')],
+		gap: ['Unconformity', (x, y) => wave(x, x + 26, y + 8)],
+		group: ['Group or formation', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],
+		beside: ['Lateral equivalent', (x, y) => rect(x + 10, y, 16, 16, 'fill-none rock-edge legend-line')],
+		half: ['Lateral equivalents', (x, y) => rect(x, y, 13, 16, 'rock-mud compare-edge') + rect(x + 13, y, 13, 16, 'rock-sand compare-edge')],
 		use: [Place.IS_UNMARKED ? 'Known for' : 'On province\u2019s chart', (x, y) => `<rect x="${x}" y="${y}" width="26" height="16" rx="8" class="use use-oil"/><text x="${x + 13}" y="${y + 12}" class="use-name">Oil</text>`],
 		wrong: ['Out of place', (x, y) => text(x + 13, y + 13, 'Abc', 'unit-name is-small is-wrong legend-word')],
 	};
@@ -31,7 +31,7 @@ const Figures = (function () {
 		const list = Columns.build(area, isDeep), left = 30, across = Math.min(110, wide * 0.24), names = left + across + 12, out = [], groups = [], ROW = 42;
 		let y = 0, period = null;
 		list.forEach((one, i) => {
-			if (one.gap !== undefined) { out.push(wave(left, names - 12, y + 13), text(names, y + 17, one.gap ? `Gap: about ${one.gap} million years` : 'Gap', 'gap-name at-start')); y += 27; return; }
+			if (one.gap !== undefined) { out.push(wave(left, names - 12, y + 13), text(names, y + 17, one.gap ? `Unconformity, about ${one.gap} Myr` : 'Unconformity', 'gap-name at-start')); y += 27; return; }
 			// A layer that runs through more than one period never takes the headings back up
 			const ages = Object.keys(PERIODS), own = Columns.periodOf(one.id), now = UNITS[one.id].band && ages.indexOf(own) < ages.indexOf(period) ? period : own;
 			const unit = UNITS[one.id], isMarker = unit.rank === 'marker', high = isMarker ? 30 : ROW;
@@ -41,10 +41,10 @@ const Figures = (function () {
 			let taken = 0; const uses = Columns.usesOf(one.id, area).filter(use => (taken += pill(0, 0, use)[0] + 5) < wide - names - 4).reverse(), tags = uses.reduce((sum, use) => sum + pill(0, 0, use)[0] + 5, 0), named = fits(unit.name, wide - names - tags - 8, 8) || (!tags && fits(unit.name, wide - names, 8)) ? unit.name : unit.short ?? unit.name, isUnder = tags > 0 && !isMarker && !fits(named, wide - names - tags - 8, 8);
 			let edge = wide - 6; const pills = [];
 			for (const use of uses) { const [size, drawn] = pill(edge, isUnder ? y + 30 : y + high / 2, use); pills.push(drawn); edge -= size + 5; }
-			const small = one.beside ? unit.tongue ? `A tongue in the ${UNITS[one.beside[0]].name}` : `Beside the ${one.beside.map(id => UNITS[id].name).join(' and ')}` : isMarker ? 'Marker' : unit.made, room = edge - names;
-			let words = small; while (!fits(words, room, 6.2) && words.includes(' ')) words = words.slice(0, words.lastIndexOf(' ')).replace(/[,;]$/, '');
+			const small = one.beside ? unit.tongue ? `A tongue in the ${UNITS[one.beside[0]].name}` : `Equivalent to the ${one.beside.map(id => UNITS[id].name).join(' and ')}` : isMarker ? 'Marker' : unit.made, room = edge - names;
+			let words = small; while (!fits(words, room, 6.9) && words.includes(' ')) words = words.slice(0, words.lastIndexOf(' ')).replace(/[,;]$/, '');
 			const inset = one.beside ? across * 0.4 : 0;
-			out.push(block(one.id, rect(0, y, wide, high, 'row-back') + slab(left + inset, y, across - inset, high, unit.rock) + rect(left + inset, y, across - inset, high, 'fill-none rock-edge') + text(names, y + (isMarker ? 19 : isUnder ? 16 : 18), named, `unit-name at-start${unit.rank === 'member' ? ' is-member' : ''}`) + (isMarker || !fits(words, room, 6.2) ? '' : text(names, y + 34, words === small ? words : `${words}…`, 'unit-made at-start')) + pills.join('')), line(names, y + high, wide, y + high, 'grid'));
+			out.push(block(one.id, rect(0, y, wide, high, 'row-back') + slab(left + inset, y, across - inset, high, unit.rock) + rect(left + inset, y, across - inset, high, 'fill-none rock-edge') + text(names, y + (isMarker ? 19 : isUnder ? 16 : 18), named, `unit-name at-start${unit.rank === 'member' ? ' is-member' : ''}`) + (isMarker || !fits(words, room, 6.9) ? '' : text(names, y + 34, words === small ? words : `${words}…`, 'unit-made at-start')) + pills.join('')), line(names, y + high, wide, y + high, 'grid'));
 			const group = Columns.groupOf(one.id, area) ?? Columns.family(one.id, area).at(-1);
 			if (group && group !== one.id) { const last = groups.at(-1); if (last?.id === group && last.to === y) last.to = y + high; else if (last?.id === group && !isNew && list[i - 1]?.gap !== undefined) last.to = y + high; else groups.push({ id: group, from: y, to: y + high }); }
 			y += high;

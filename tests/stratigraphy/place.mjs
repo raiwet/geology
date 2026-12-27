@@ -67,7 +67,7 @@ export async function placeTests({ folder, name, shared = [] }) {
 				expect(await kinds('.legend'), area).toEqual(await kinds('.block'));
 			}
 			await page.click('#tabs label:has-text("Compare")');
-			await expect(page.locator('#compare .legend')).toContainText('Gap (unconformity)');
+			await expect(page.locator('#compare .legend')).toContainText('Unconformity');
 			await page.click('#tabs label:has-text("Well tops")');
 		});
 		test('pictures save with their colours', async ({ page }) => {

@@ -46,7 +46,7 @@ Looked up 2026-12-26.
 
 - **Stages,** most of all the Clinton and Medina, the Salina, and the Devonian of the Moose River Basin.
 - **How the Sarnia side's salts are stacked,** and which run into Huron and the Bruce.
-- **The Rouge River under the Bruce,** and the gap over the Collingwood.
+- **The Rouge River under the Bruce,** and the unconformity over the Collingwood.
 - **Whether Whirlpool and Manitoulin are both in one spot:** they mostly take each other's place.
 - **The Moose River Basin's Ordovician,** which isn't split.
 - **The Huronian's ages:** only its lava, the Gordon Lake and the Nipissing have good ones.

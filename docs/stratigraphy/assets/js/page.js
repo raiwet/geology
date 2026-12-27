@@ -71,14 +71,14 @@
 	}
 	function openUnit(id, area = null) {
 		const unit = UNITS[id], areas = Columns.areasOf(id), here = area && areas.includes(area) ? area : areas.includes(picked('area')) ? picked('area') : areas[0], body = $('unit-body'), near = nextTo(id, here), kids = [...new Set([...(unit.parts ?? []), ...Columns.children(id, here)])].filter(kid => Columns.placeOf(kid, here)).sort((a, b) => Columns.placeOf(a, here)[0] - Columns.placeOf(b, here)[0]), uses = Columns.allUses(id), up = Columns.family(id, here).slice(1);
-		const side = (one, name) => el('p', { className: 'next-to' }, el('b', { textContent: `${name}: ` }), ...(one ? [button(UNITS[one.id].name, () => openUnit(one.id, here), { className: 'link' }), ...(one.gap ? [', across a gap'] : [])] : [name === 'Above' ? 'nothing. It\u2019s at the surface' : 'nothing. It\u2019s the bottom']));
+		const side = (one, name) => el('p', { className: 'next-to' }, el('b', { textContent: `${name}: ` }), ...(one ? [button(UNITS[one.id].name, () => openUnit(one.id, here), { className: 'link' }), ...(one.gap ? [', across an unconformity'] : [])] : [name === 'Above' ? 'nothing. It\u2019s at the surface' : 'nothing. It\u2019s the bottom']));
 		$('unit-name').textContent = unit.name;
 		body.replaceChildren(
 			Object.assign(el('div', { className: 'rock-strip' }), { innerHTML: Draw.svg(560, 34, Rocks.NAMES[unit.rock], Rocks.slab(0.5, 0.5, 559, 33, unit.rock)) }),
 			el('p', { textContent: unit.note }),
 			facts([
-				['Kind', RANKS[unit.rank] + (unit.added ? ', not on the province\u2019s chart' : '')],
-				['Rock', unit.made],
+				['Rank', RANKS[unit.rank] + (unit.added ? ', not on the province\u2019s chart' : '')],
+				['Lithology', unit.made],
 				['Age', ...ageOf(unit)],
 				unit.thick && ['Thickness', unit.thick],
 				['Where', named(areas)],
@@ -87,7 +87,7 @@
 			]),
 			...(up.length ? [el('h3', { textContent: 'Part of' }), chips(up, here)] : []),
 			...(kids.length ? [el('h3', { textContent: 'Made up of, from the top down' }), chips(kids, here)] : []),
-			...(near ? [el('h3', { textContent: `In ${AREAS[here].isTown ? '' : 'the '}${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Runs into: ' : 'Beside: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
+			...(near ? [el('h3', { textContent: `In ${AREAS[here].isTown ? '' : 'the '}${inWords(here)}` }), side(near.above, 'Above'), side(near.below, 'Below'), ...(near.beside ? [el('p', { className: 'next-to' }, el('b', { textContent: unit.tongue ? 'Interfingers with: ' : 'Lateral equivalent of: ' }), words(near.beside.map(one => UNITS[one].name)))] : [])] : []),
 			...Borders.across(Place.folder, id).map(({ place, folder, units }) => el('div', {}, el('h3', { textContent: `Across the border, in ${place}` }), el('div', { className: 'steps' }, ...units.map(([other, name]) => el('a', { className: 'across', href: `/geology/stratigraphy/${folder}/?unit=${other}`, textContent: name }))))),
 			...(areas.length > 1 ? [el('h3', { textContent: 'In another area' }), el('div', { className: 'steps' }, ...areas.filter(one => one !== here).map(one => button(AREAS[one].name, () => openUnit(id, one))))] : []),
 		);

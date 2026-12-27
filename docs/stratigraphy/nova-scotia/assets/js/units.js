@@ -8,8 +8,8 @@ const Units = (function () {
 		drift: { name: 'Glacial drift', rank: 'formation', rock: 'till', from: 'pleistocene', to: 'holocene', made: 'Till, sand and gravel', more: 'water stone', also: ['drift', 'quaternary', 'overburden', 'surficial', 'till', 'drumlins'], note: 'From several ice sheets. The Lunenburg drumlins, and the red till over the Annapolis Valley. In spots there are older layers with peat, and mastodons at Milford.' },
 
 		// ── Offshore: the Scotian Shelf ──
-		banquereau: { name: 'Banquereau', rank: 'formation', rock: 'mud', from: 'paleocene', to: 'pliocene', band: 'neogene', made: 'Mudstone, with sandstone and some chalk', note: 'Everything laid down since the dinosaurs, sloping out to deep water.' },
-		wyandot: { name: 'Wyandot', rank: 'formation', rock: 'lime', from: 'santonian', to: 'campanian', made: 'Chalk and limy mudstone', more: 'gas', note: 'Bits of plankton, while the sea was at its highest. A good marker. It had gas at Primrose.' },
+		banquereau: { name: 'Banquereau', rank: 'formation', rock: 'mud', from: 'paleocene', to: 'pliocene', band: 'neogene', made: 'Mudstone, with sandstone and some chalk', note: 'Everything deposited since the dinosaurs, sloping out to deep water.' },
+		wyandot: { name: 'Wyandot', rank: 'formation', rock: 'lime', from: 'santonian', to: 'campanian', made: 'Chalk and calcareous mudstone', more: 'gas', note: 'Bits of plankton, while the sea was at its highest. A good marker. It had gas at Primrose.' },
 		dawsoncanyon: { name: 'Dawson Canyon', rank: 'formation', rock: 'mud', from: 'cenomanian', to: 'santonian', made: 'Dark shale, with chalk', also: ['petrel'], note: 'The Petrel, a thin chalk in it, is a marker all over the shelf.' },
 		logancanyon: { name: 'Logan Canyon', rank: 'formation', rock: 'sand', from: 'aptian', to: 'cenomanian', made: 'Sandstone and shale, in turns', more: 'oil gas', also: ['marmora', 'sable', 'cree', 'naskapi'], note: 'Coasts and deltas. Its parts, from the top, are the Marmora, Sable, Cree and Naskapi. Canada’s first offshore oil, at Cohasset-Panuke from 1992 to 1999, was in it.' },
 		missisauga: { name: 'Missisauga', rank: 'formation', rock: 'sand', from: 'tithonian', to: 'barremian', band: 'cretaceous', made: 'Thick sandstone, with shale', more: 'gas', note: 'A big river delta. Most of the gas from the Sable project, 1999 to 2018, came from it.' },
@@ -18,11 +18,11 @@ const Units = (function () {
 		abenaki: { name: 'Abenaki', rank: 'formation', rock: 'lime', from: 'bathonian', to: 'tithonian', made: 'Limestone reefs and banks', more: 'gas', also: ['baccaro', 'misaine', 'scatarie', 'deep panuke'], note: 'A wall of reefs along the edge of the shelf. Deep Panuke’s gas, from 2013 to 2018, was in its top part, the Baccaro.' },
 		mohican: { name: 'Mohican', rank: 'formation', rock: 'sand', from: 'toarcian', to: 'bajocian', made: 'Sandstone and shale', note: 'It filled the low spots once the ocean had opened.' },
 		iroquois: { name: 'Iroquois', rank: 'formation', rock: 'dolomite', from: 'sinemurian', to: 'pliensbachian', thick: 'Up to about 800 m', made: 'Dolomite, with anhydrite', more: 'gypsum', note: 'Tidal flats on the new coast.' },
-		argo: { name: 'Argo', rank: 'formation', rock: 'salt', from: 'late-triassic', to: 'sinemurian', band: 'jurassic', made: 'Rock salt, with red shale', more: 'salt', note: 'The first sea to reach the crack dried up, over and over. It’s flowed up since into domes kilometres high.' },
-		eurydice: { name: 'Eurydice', rank: 'formation', rock: 'mud', from: 'late-triassic', to: 'late-triassic', made: 'Red mudstone, siltstone and sandstone', note: 'The desert floor of the crack, before the sea. The Blomidon and Wolfville’s match.' },
+		argo: { name: 'Argo', rank: 'formation', rock: 'salt', from: 'late-triassic', to: 'sinemurian', band: 'jurassic', made: 'Rock salt, with red shale', more: 'salt', note: 'The first sea to reach the rift dried up, over and over. It’s flowed up since into domes kilometres high.' },
+		eurydice: { name: 'Eurydice', rank: 'formation', rock: 'mud', from: 'late-triassic', to: 'late-triassic', made: 'Red mudstone, siltstone and sandstone', note: 'The desert floor of the rift, before the sea. The Blomidon and Wolfville’s match.' },
 
 		// ── Fundy: Jurassic and Triassic ──
-		fundy: { name: 'Fundy Group', rank: 'group', rock: 'sand', from: 'middle-triassic', to: 'sinemurian', band: 'jurassic', made: 'Red sandstone and mudstone, with basalt', more: 'fossils', also: ['fundy'], note: 'The crack that opened as the Atlantic began. The Annapolis Valley is cut in it.' },
+		fundy: { name: 'Fundy Group', rank: 'group', rock: 'sand', from: 'middle-triassic', to: 'sinemurian', band: 'jurassic', made: 'Red sandstone and mudstone, with basalt', more: 'fossils', also: ['fundy'], note: 'The rift that opened as the Atlantic began. The Annapolis Valley is cut in it.' },
 		mccoybrook: { name: 'McCoy Brook', rank: 'formation', rock: 'mud', from: 'hettangian', to: 'sinemurian', in: 'fundy', made: 'Red mudstone and sandstone, with lake limestone', more: 'fossils', also: ['scots bay'], note: 'Has thousands of bones from just after the mass extinction at the end of the Triassic, by Parrsboro, and the oldest dinosaurs in Canada. The Scots Bay, near Wolfville, matches it.' },
 		northmountain: { name: 'North Mountain', rank: 'formation', rock: 'basalt', from: 'hettangian', to: 'hettangian', in: 'fundy', made: 'Thick, dark basalt', more: 'stone', also: ['north mountain basalt'], note: 'North Mountain, Cape Split and Brier Island. From one of the biggest eruptions known, about 201 million years ago, which likely caused the extinction. Known for agate, amethyst and zeolites.' },
 		blomidon: { name: 'Blomidon', rank: 'formation', rock: 'mud', from: 'late-triassic', to: 'late-triassic', in: 'fundy', made: 'Red mudstone, with thin sandstone and gypsum', also: ['blomidon'], note: 'The red cliffs under the lava at Cape Blomidon. A salty desert flat.' },
@@ -56,7 +56,7 @@ const Units = (function () {
 		inverness: { name: 'Inverness', rank: 'formation', rock: 'sand', from: 'moscovian', to: 'moscovian', in: 'cumberland', made: 'Grey sandstone, mudstone and coal', more: 'coal', note: 'Mined at Inverness until the 1950s. The golf courses are on the old mine land.' },
 		henryisland: { name: 'Henry Island', rank: 'formation', rock: 'sand', from: 'moscovian', to: 'moscovian', in: 'cumberland', made: 'Red sandstone and conglomerate', note: 'Named for the island off Port Hood.' },
 		porthood: { name: 'Port Hood', rank: 'formation', rock: 'sand', from: 'bashkirian', to: 'bashkirian', in: 'cumberland', made: 'Grey sandstone and mudstone, with thin coal', more: 'coal fossils', also: ['colindale'], note: 'The cliffs at Port Hood, with standing trees and a few seams that ran out under the sea. Its muddy part is the Colindale.' },
-		scotchvillage: { name: 'Scotch Village', rank: 'formation', rock: 'sand', from: 'bashkirian', to: 'moscovian', in: 'cumberland', made: 'Grey and red sandstone and mudstone', note: 'The last scraps of the late Carboniferous around the Minas Basin.' },
+		scotchvillage: { name: 'Scotch Village', rank: 'formation', rock: 'sand', from: 'bashkirian', to: 'moscovian', in: 'cumberland', made: 'Grey and red sandstone and mudstone', note: 'The last remnants of the late Carboniferous around the Minas Basin.' },
 
 		// ── Middle Carboniferous: the Mabou ──
 		mabou: { name: 'Mabou Group', rank: 'group', rock: 'mud', from: 'visean', to: 'serpukhovian', made: 'Grey and red mudstone and siltstone, with sandstone', also: ['mabou', 'canso', 'canso group'], note: 'Lakes and mud flats, after the sea left for good. The Canso, in older reports.' },
@@ -106,7 +106,7 @@ const Units = (function () {
 		grantmire: { name: 'Grantmire', rank: 'formation', rock: 'gravel', from: 'tournaisian', to: 'tournaisian', in: 'horton', made: 'Red conglomerate and sandstone', note: 'Gravel around the old hills. Lead at Yava, close by, is in younger sandstone.' },
 		fountainlake: { name: 'Fountain Lake Group', rank: 'group', rock: 'basalt', from: 'famennian', to: 'tournaisian', band: 'carboniferous', made: 'Basalt and rhyolite', also: ['fountain lake'], note: 'Big eruptions, as the land pulled apart. They’re the top of the Cobequid Hills.' },
 		diamondbrook: { name: 'Diamond Brook', rank: 'formation', rock: 'basalt', from: 'tournaisian', to: 'tournaisian', in: 'fountainlake', made: 'Basalt flows, with red sediment', also: ['squally point'], note: 'On top of the rhyolite.' },
-		byersbrook: { name: 'Byers Brook', rank: 'formation', rock: 'tuff', from: 'famennian', to: 'tournaisian', band: 'carboniferous', in: 'fountainlake', made: 'Rhyolite and ash', note: 'Up on the Wentworth Valley’s ski hill.' },
+		byersbrook: { name: 'Byers Brook', rank: 'formation', rock: 'tuff', from: 'famennian', to: 'tournaisian', band: 'carboniferous', in: 'fountainlake', made: 'Rhyolite and tuff', note: 'Up on the Wentworth Valley’s ski hill.' },
 		fissetbrook: { name: 'Fisset Brook', rank: 'formation', rock: 'basalt', from: 'frasnian', to: 'famennian', made: 'Basalt and rhyolite, with red sandstone', note: 'By Chéticamp. The first lava as the valleys opened.' },
 		southmountain: { name: 'South Mountain Batholith', short: 'South Mountain', rank: 'formation', rock: 'gneiss', from: 'frasnian', to: 'famennian', made: 'Granite', more: 'metal stone', also: ['south mountain', 'granite', 'peggys cove'], note: 'Not a layer: magma that came up through all of it, about 375 million years ago. Peggys Cove is on it. Tin, tungsten and uranium in places.' },
 
@@ -122,7 +122,7 @@ const Units = (function () {
 		beechhillcove: { name: 'Beechhill Cove', rank: 'formation', rock: 'silt', from: 'llandovery', to: 'llandovery', in: 'arisaig', made: 'Siltstone and sandstone', more: 'fossils', note: 'Right on top of old lava, where the sea came over it.' },
 		torbrook: { name: 'Torbrook', rank: 'formation', rock: 'silt', from: 'lochkovian', to: 'emsian', made: 'Siltstone, quartzite, limestone and iron beds', more: 'metal fossils', note: 'The iron, made of shells and little balls of hematite, was mined at Torbrook and Nictaux.' },
 		kentville: { name: 'Kentville', rank: 'formation', rock: 'mud', from: 'ludlow', to: 'pridoli', made: 'Grey slate', more: 'fossils', also: ['new canaan'], note: 'Quiet mud, over the volcanoes. The New Canaan, by Wolfville, sits at its top.' },
-		whiterock: { name: 'White Rock', rank: 'formation', rock: 'sand', from: 'llandovery', to: 'wenlock', made: 'White quartzite, slate, and lava', also: ['white rock'], note: 'There’s a long gap under it. The lava, around Yarmouth and Cape St. Marys, is from when this piece broke off Africa’s side.' },
+		whiterock: { name: 'White Rock', rank: 'formation', rock: 'sand', from: 'llandovery', to: 'wenlock', made: 'White quartzite, slate, and lava', also: ['white rock'], note: 'There’s a major unconformity under it. The lava, around Yarmouth and Cape St. Marys, is from when this piece broke off Africa’s side.' },
 
 		// ── The Meguma: Ordovician and Cambrian ──
 		halifaxgroup: { name: 'Halifax Group', rank: 'group', rock: 'mud', from: 'furongian', to: 'floian', band: 'ordovician', made: 'Grey and black slate', more: 'stone', also: ['halifax', 'halifax slate'], note: 'The dark slate of Halifax and Lunenburg.' },
@@ -141,8 +141,8 @@ const Units = (function () {
 		// ── Avalonia ──
 		dunnpoint: { name: 'Dunn Point', rank: 'formation', rock: 'basalt', from: 'darriwilian', to: 'sandbian', made: 'Basalt, with red soil between the flows, and rhyolite', also: ['mcgillivray brook', 'bears brook'], note: 'At Arisaig’s wharf.' },
 		georgeville: { name: 'Georgeville Group', rank: 'group', rock: 'mud', age: 'About 620 to 605 million years', made: 'Dark slate, sandstone and lava', also: ['georgeville'], note: 'The floor of the Antigonish Highlands.' },
-		mainadieu: { name: 'Main-à-Dieu', rank: 'formation', rock: 'tuff', age: 'About 560 million years', made: 'Red and green sandstone, siltstone and ash', note: 'The end of the last volcanoes.' },
-		fourchu: { name: 'Fourchu Group', rank: 'group', rock: 'tuff', age: 'About 575 million years', made: 'Ash and lava', also: ['fourchu'], note: 'The coast south of Louisbourg. The fortress is built on it.' },
+		mainadieu: { name: 'Main-à-Dieu', rank: 'formation', rock: 'tuff', age: 'About 560 million years', made: 'Red and green sandstone, siltstone and tuff', note: 'The end of the last volcanoes.' },
+		fourchu: { name: 'Fourchu Group', rank: 'group', rock: 'tuff', age: 'About 575 million years', made: 'Tuff and lava', also: ['fourchu'], note: 'The coast south of Louisbourg. The fortress is built on it.' },
 	};
 	for (const [id, unit] of Object.entries(UNITS)) unit.id = id;
 

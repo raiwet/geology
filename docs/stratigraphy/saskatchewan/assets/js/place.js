@@ -19,7 +19,7 @@ const Place = (function () {
 
 	// The province's chart (revised 2022-02-17), row by row: southwest, southeast, west-central, east-central. A layer that
 	// takes up more than one row is written in each. a|b is two side by side: b comes in from the side. '' is nothing there.
-	// A gap is written as 1 in the areas where the chart draws one
+	// An unconformity is written as 1 in the areas where the chart draws one
 	const ROWS = [
 		['drift', 'drift', 'drift', 'drift'],
 		[1, 1, 1, 1],
@@ -114,7 +114,7 @@ const Place = (function () {
 	];
 	// The Athabasca, from Bosman and Ramaekers (2015)
 	const ALONE = { ath: [['drift'], [1], ['carswell'], ['douglas'], ['otherside'], ['lockerlake'], [1], ['wolverinepoint'], ['lazenbylake'], [1], ['dunlop'], ['hodge'], ['warnes'], ['collins'], ['bird'], ['read|smart'], [1], ['fairpoint'], [1], ['martin'], [1], ['basement']] };
-	const HARD_ROCK = 'The hard rock isn\u2019t stacked in order. It\u2019s pieces of old crust that crashed together about 1,900 to 1,800 million years ago, then folded and cooked. Geologists split it into domains, each with its own kinds of rock.';
+	const HARD_ROCK = 'The hard rock isn\u2019t stacked in order. It\u2019s pieces of old crust that crashed together about 1,900 to 1,800 million years ago, then folded and metamorphosed. Geologists split it into domains, each with its own kinds of rock.';
 	const EXAMPLE = { area: 'se', kelly: '600', tops: 'Second White Specks 655\nMannville 795\nVanguard 905\nShaunavon 985\nWatrous 1,040\nMadison 1,125\nBakken 1,510\nTorquay 1,530\nBirdbear 1,570\nDuperow 1,600\nSouris River 1,770\n1st Red Bed 1,870\nDawson Bay 1,885\n2nd Red Bed 1,930\nPrairie Evap 1,936\nTD 2,060' };
 	return { name: 'Saskatchewan', folder: 'saskatchewan', first: 'se', AREAS, COMPARED, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

@@ -43,7 +43,7 @@ Looked up 2026-12-26. The reports were read as summaries, and several are long a
 ### Check
 
 - **Stages,** most of all in Gaspé's Silurian, the Lower St. Lawrence and Sutton.
-- **The Saint-Victor's age,** and the gap under it.
+- **The Saint-Victor's age,** and the unconformity under it.
 - **The Magdalen Islands' red sandstone:** Permian, or a little older. And whether the Pictou and Riversdale go under them.
 - **The Abitibi's groups.** The province has redrawn many since 1997: the Kinojévis is split up, and the Hébécourt is now in the Blake River.
 - **The Mistassini's age,** and what's above what between the Fleming and the Dolly.

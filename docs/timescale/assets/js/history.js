@@ -135,7 +135,7 @@ const History = (function () {
 			['Torquay (Three Forks)', 'famennian', 'famennian', 'Red and green dolomite and shale. Makes oil.'],
 			['Bakken', 'famennian', 'tournaisian', 'Two black shales with silt between. It crosses the line between the Devonian and Carboniferous.'],
 			['Madison: Lodgepole to Charles', 'tournaisian', 'visean', 'Limestone, dolomite and anhydrite. The oil at Weyburn and Estevan.'],
-			['Watrous', 'late-triassic', 'early-jurassic', 'Red beds and anhydrite, over a gap of more than 100 million years. Few fossils, so its age is loose.'],
+			['Watrous', 'late-triassic', 'early-jurassic', 'Red beds and anhydrite, over an unconformity of more than 100 million years. Few fossils, so its age is loose.'],
 			['Gravelbourg and Shaunavon', 'bajocian', 'bathonian', 'Limestone, shale and sand. Oil in the southwest.'],
 			['Vanguard', 'callovian', 'oxfordian', 'Shale and sand.'],
 			['Mannville', 'aptian', 'albian', 'Sand and shale from rivers, then a coast. Heavy oil at Lloydminster.'],

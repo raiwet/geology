@@ -25,8 +25,8 @@ These go for every place. What's particular to one, with how sure each part is, 
 - **Charts were read by eye,** and most reports as summaries or abstracts, not cover to cover. Small mistakes in where a layer starts or stops are likely.
 - **Most descriptions are general knowledge.** So are most notes on mines, fields, fossils, dates and what a layer's known for. They weren't checked one by one, and which mines are running changes.
 - **Ages are only as good as the stage given.** The years are the ICS's for that stage, not dates from the layer itself. Ages marked "about" or "roughly" in old rock are looser still.
-- **The length given for a gap is rough,** and nothing's drawn to scale.
-- **A layer in a column isn't under the whole area.** Many run out partway. In the mountains, a column is often the order things were made in, not what a drill would go through.
+- **The time given for an unconformity is rough,** and nothing's drawn to scale.
+- **A layer in a column isn't under the whole area.** Many pinch out or are eroded partway. In the mountains, a column is often the order things were made in, not what a drill would go through.
 - **A match across a border** means about the same layer, not always exactly the same one.
 - **Well tops checks the order only.** It can't tell if a pick is right, and it doesn't know about faults, folds or salt that's moved. The example wells are made up.
 - **The tests don't prove the geology.** They catch layers out of order, missing or repeated. Where there's no published chart, the order they check is the same general knowledge as the page.

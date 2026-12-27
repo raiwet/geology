@@ -62,7 +62,7 @@ test.describe('the page', () => {
 		for (const name of ['Southwest', 'West-central', 'East-central', 'Athabasca Basin', 'Southeast']) { await page.click(`#areas label:has-text("${name}")`); await expect(page.locator('#column svg')).toHaveAttribute('aria-label', new RegExp(name)); }
 		await page.click('#column [data-unit=bakken]');
 		await expect(page.locator('#unit-name')).toHaveText('Bakken');
-		await expect(page.locator('#unit-body')).toContainText('Below: Big Valley, across a gap');
+		await expect(page.locator('#unit-body')).toContainText('Below: Big Valley, across an unconformity');
 		await page.click('#unit-body .next-to >> text=Big Valley');
 		await expect(page.locator('#unit-name')).toHaveText('Big Valley');
 		await page.click('#unit [data-close]');

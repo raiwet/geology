@@ -114,7 +114,7 @@ const Place = (function () {
 		ku: [['drift'], [1], ['oldsandstone'], [1], ['rae'], [1], ['huskycreek'], ['coppercreek'], [1], ['dismallakes'], [1], ['hornbybay'], [1], ['recluse'], ['rocknest'], ['odjick'], [1], ['archean']],
 		bi: [['drift'], [1], ['ellice'], ['tinneycove'], [1], ['amagok'], ['brownsound'], [1], ['kuuvik'], ['peacockhills'], ['burnside'], ['link'], ['beechey'], ['rifle'], ['hackett'], ['kimerot'], [1], ['archean']],
 	};
-	const HARD_ROCK = 'The mainland and most of Baffin are Shield: three old continents, and what got squeezed between them. Five of the basins on top have columns of their own, and this is a list of the rest.';
+	const HARD_ROCK = 'The mainland and most of Baffin are Shield: three old continents, and what was deformed between them. Five of the basins on top have columns of their own, and this is a list of the rest.';
 	const EXAMPLE = { area: 'sv', kelly: '12', tops: 'Christopher 95\nIsachsen 640\nDeer Bay 1,130\nAwingak 1,480\nRingnes 1,610\nHiccles Cove 1,790\nJameson Bay 1,865\nHeiberg 1,980\nBarrow 2,630\nTD 2,740' };
 	return { name: 'Nunavut', folder: 'nunavut', first: 'sv', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();
