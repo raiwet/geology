@@ -50,6 +50,7 @@ export async function placeTests({ folder, name, shared = [] }) {
 
 	test.describe('its page', () => {
 		test('every layer\u2019s pop-up opens, in every area it\u2019s in', async ({ page }) => {
+			test.slow();  // hundreds of pop-ups in a big place, like Alberta: over a minute on GitHub
 			await page.goto('./');
 			for (const isDeep of [false, true]) for (const area of COLUMNS) {
 				await page.check(`input[name=area][value=${area}]`, { force: true });
