@@ -127,5 +127,10 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'Yukon isn\u2019t Shield. South and west of the Tintina Trench, though, it\u2019s mostly pieces of ocean floor and islands that were added to North America, and they don\u2019t stack up neatly. The Whitehorse Trough lies on some of them, and it has a column.';
 	const EXAMPLE = { area: 'ep', kelly: '520', tops: 'Fishing Branch 240\nParkin 610\nWhitestone River 790\nJungle Creek 1,120\nEttrain 1,265\nBlackie 1,480\nHart River 1,690\nFord Lake 1,985\nTuttle 2,210\nImperial 2,540\nCanol 3,180\nOgilvie 3,235\nTD 3,400' };
-	return { name: 'Yukon', folder: 'yukon', first: 'ep', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/yukon.md says why
+	const CONTACTS = {
+		angular: 'pinguicula/werneckebreccia',
+	};
+
+	return { CONTACTS, name: 'Yukon', folder: 'yukon', first: 'ep', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

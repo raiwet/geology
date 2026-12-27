@@ -32,6 +32,14 @@ Looked up 2026-12-25.
 - **The Shield:** the survey's [overview of Manitoba's geology](https://www.manitoba.ca/iem/geo/exp-sup/mbgeology.html), and reports on Assean Lake and Thompson, also read as search summaries.
 - **Everything else** (many descriptions, other names, what was quarried where, and the parts of the Mission Canyon, Bakken, salt, Stony Mountain and Red River): general knowledge. It wasn't checked one by one.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Amaranth on the Mississippian, angular:** a [paper on Manitoba's oil traps](https://www.osti.gov/biblio/6002698) calls it the Paleozoic angular unconformity. The angle is very low.
+- **The St. Martin complex** is a crater's melt and broken rock. Its contacts are just “Unconformity”.
+
 ### Check
 
 - **The St. Martin complex:** the chart puts it in the Permian. The date of about 228 million years is from general knowledge.

@@ -39,6 +39,15 @@ Looked up 2026-12-26.
 - **Left out of the columns, but in the notes or other names:** the Entrance Conglomerate, the Highwood, Pigeon Creek and Red Deer Members, the J1 to J3 sandstones, the Gravelbourg, the Borsato and Hollebeke, the Tathlina, the members of the Southesk, Stettler, Charlie Lake, McNaughton and Old Fort Point, and the four tills.
 - **Colours:** a few layers are drawn as what they mostly are, not as the chart's colour. Their notes say so for the Whistler, Survey Peak and Lake Louise.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Exshaw on Palliser, disconformity:** the [federal lexicon](https://weblex.canada.ca/html/004000/GSCC00053004767.html) calls it probable, and says it may be conformable in places in the central Rockies.
+- **Under the Mannville:** probably angular at a very low angle, because it cuts down through older and older layers to the east. No source found says so in those words, so it's left as “Unconformity”.
+- **The basement under the mountains** has never been seen there, so what kind of contact it is isn't known.
+
 ### Check
 
 - **The split areas,** most of all what's in the Jurassic and Mississippian on each side.

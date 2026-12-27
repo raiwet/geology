@@ -41,6 +41,14 @@ Looked up 2026-12-26.
 - **The Pine River's Bullhead** is split into the Gething and Cadomin. The chart leaves it whole.
 - **Colours:** a few layers are drawn as what they mostly are, not as the chart's colour. Their notes say so.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Exshaw on Kotcho, disconformity:** Wikipedia's Exshaw page, citing the lexicon. The [lexicon itself](https://weblex.canada.ca/html/004000/GSCC00053004767.html) says probable.
+- **Tango Creek on the Bowser Lake Group, and the Cambrian on the Muskwa:** likely angular, but no source was found.
+
 ### Check
 
 - **Which half each layer belongs to,** most of all the Triassic and Carboniferous of the northern plains.

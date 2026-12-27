@@ -35,6 +35,16 @@ export async function placeTests({ folder, name, shared = [] }) {
 			for (const unit of Object.values(Units.UNITS)) for (const name of [unit.name, ...(unit.also ?? [])]) (seen[name.toLowerCase()] ??= new Set()).add(unit.id);
 			expect(Object.entries(seen).filter(([, ids]) => ids.size > 1).map(([name]) => name)).toEqual(shared);
 		});
+		test('every contact with a name is in a column, and drawn with it', () => {
+			const { CONTACTS = {} } = Place, pairs = Object.entries(CONTACTS).flatMap(([kind, list]) => list.split(' ').map(pair => [kind, pair])), seen = new Set();
+			for (const [kind] of pairs) expect(['nonconformity', 'angular', 'disconformity', 'intrusive']).toContain(kind);
+			for (const area of COLUMNS) for (const isDeep of [false, true]) Columns.build(area, isDeep).forEach((one, i, all) => {
+				if (one.gap === undefined) return;
+				for (const [kind, pair] of pairs) { const [above, below] = pair.split('/'); if (Columns.family(all[i - 1].id, area).includes(above) && Columns.family(all[i + 1].id, area).includes(below)) { seen.add(pair); expect(one.kind, pair).toBe(kind); } }
+				if (one.kind === 'nonconformity') expect(['granite', 'gneiss', 'schist', 'basalt'], all[i + 1].id).toContain(Units.UNITS[all[i + 1].id].rock);
+			});
+			expect([...seen].sort()).toEqual(pairs.map(([, pair]) => pair).sort());
+		});
 		test('the example is in order', () => {
 			const { tops, unread, unknown } = plain(Wells.check(Place.EXAMPLE.tops, { area: Place.EXAMPLE.area }));
 			expect(tops.length).toBe(Place.EXAMPLE.tops.split('\n').length - 1);

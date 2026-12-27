@@ -30,6 +30,14 @@ Looked up 2026-12-25.
 - **The Shield:** the same 2003 report, and the notes to the 2021 geological map.
 - **Descriptions, other names, and the parts of the drift, Bakken, Duperow, salt and Winnipeg:** general knowledge. They weren't checked one by one.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Watrous on the Paleozoic, angular:** the same surface is called an angular unconformity in Manitoba (see its notes), and the Paleozoic beds under it each come up against it farther to the northeast. The angle is very low, so it won't show in one well.
+- **The Athabasca on the Martin, and under the Success and Mannville:** the kind isn't settled here, so they're just “Unconformity”.
+
 ### Check
 
 - The Cypress Hills's thickness: two sources disagree (80 m, and over 170 m).

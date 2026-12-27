@@ -4,6 +4,9 @@ const Figures = (function () {
 	const { path, line, text, rect, svg, safe } = Draw, { slab } = Rocks, { UNITS, USES } = Units, { PERIODS } = Times;
 	const INK = { triassic: '#ffffff', ordovician: '#ffffff' };
 	const wave = (from, to, y) => { const count = Math.max(2, Math.round((to - from) / 4)); return path(Array.from({ length: count + 1 }, (_, i) => { const x = from + (to - from) * i / count; return [x, y + Math.sin((x - from) / 5) * 2.2]; }), 'worn'); };
+	// An intrusive contact isn't an unconformity: the rock above came later, as magma, so it's drawn straight
+	const CONTACTS = { nonconformity: 'Nonconformity', angular: 'Angular unconformity', disconformity: 'Disconformity', intrusive: 'Intrusive contact' };
+	const contact = (from, to, y, kind) => kind === 'intrusive' ? line(from, y, to, y, 'worn') : wave(from, to, y);
 	const fits = (words, room, size = 6.6) => String(words).length * size <= room;
 	const band = (period, x, y, wide, high) => { const [name, from, to, colour] = PERIODS[period]; return `<rect x="${x}" y="${y}" width="${wide}" height="${high}" fill="${colour}"/><text x="${x + 10}" y="${y + high / 2 + 4.5}" class="period-name at-start" fill="${INK[period] ?? '#1c1a17'}">${name}</text><text x="${x + wide - 10}" y="${y + high / 2 + 4.5}" class="period-age at-end" fill="${INK[period] ?? '#1c1a17'}">${period === 'precambrian' ? 'over 538.8' : `${from} to ${to}`} Ma</text>`; };
 	const block = (id, inside, label = UNITS[id].name) => `<g class="block" data-unit="${id}" tabindex="0" role="button" aria-label="${safe(label)}">${inside}</g>`;
@@ -13,6 +16,7 @@ const Figures = (function () {
 	const ROCKS = { till: 'Till', gravel: 'Gravel, pebbly sand', sand: 'Sand, sandstone', silt: 'Silt, or a mix', mud: 'Shale, mudstone', lime: 'Limestone', dolomite: 'Dolomite', gypsum: 'Anhydrite', coal: 'Coal', salt: 'Salt and potash', tuff: 'Kimberlite', granite: 'Impact rock', basalt: 'Lava, volcanic rock', schist: 'Schist, slate', gneiss: 'Granite, gneiss', ...Place.ROCK_NAMES };  // a place can have its own word for one
 	const SIGNS = {
 		gap: ['Unconformity', (x, y) => wave(x, x + 26, y + 8)],
+		intrusive: ['Intrusive contact', (x, y) => contact(x, x + 26, y + 8, 'intrusive')],
 		group: ['Group or formation', (x, y) => rect(x + 8, y, 10, 16, 'group-back', 4)],
 		beside: ['Lateral equivalent', (x, y) => rect(x + 10, y, 16, 16, 'fill-none rock-edge legend-line')],
 		half: ['Lateral equivalents', (x, y) => rect(x, y, 13, 16, 'rock-mud compare-edge') + rect(x + 13, y, 13, 16, 'rock-sand compare-edge')],
@@ -31,7 +35,7 @@ const Figures = (function () {
 		const list = Columns.build(area, isDeep), left = 30, across = Math.min(110, wide * 0.24), names = left + across + 12, out = [], groups = [], ROW = 42;
 		let y = 0, period = null;
 		list.forEach((one, i) => {
-			if (one.gap !== undefined) { out.push(wave(left, names - 12, y + 13), text(names, y + 17, one.gap ? `Unconformity, about ${one.gap} Myr` : 'Unconformity', 'gap-name at-start')); y += 27; return; }
+			if (one.gap !== undefined) { out.push(contact(left, names - 12, y + 13, one.kind), text(names, y + 17, `${CONTACTS[one.kind] ?? 'Unconformity'}${one.gap ? `, ~${one.gap} Myr` : ''}`, 'gap-name at-start')); y += 27; return; }
 			// A layer that runs through more than one period never takes the headings back up
 			const ages = Object.keys(PERIODS), own = Columns.periodOf(one.id), now = UNITS[one.id].band && ages.indexOf(own) < ages.indexOf(period) ? period : own;
 			const unit = UNITS[one.id], isMarker = unit.rank === 'marker', high = isMarker ? 30 : ROW;
@@ -42,15 +46,15 @@ const Figures = (function () {
 			let edge = wide - 6; const pills = [];
 			for (const use of uses) { const [size, drawn] = pill(edge, isUnder ? y + 30 : y + high / 2, use); pills.push(drawn); edge -= size + 5; }
 			const small = one.beside ? unit.tongue ? `A tongue in the ${UNITS[one.beside[0]].name}` : `Equivalent to the ${one.beside.map(id => UNITS[id].name).join(' and ')}` : isMarker ? 'Marker' : unit.made, room = edge - names;
-			let words = small; while (!fits(words, room, 6.9) && words.includes(' ')) words = words.slice(0, words.lastIndexOf(' ')).replace(/[,;]$/, '');
+			let words = small; while (!fits(words, room, 7) && words.includes(' ')) words = words.slice(0, words.lastIndexOf(' ')).replace(/[,;]$/, '');
 			const inset = one.beside ? across * 0.4 : 0;
-			out.push(block(one.id, rect(0, y, wide, high, 'row-back') + slab(left + inset, y, across - inset, high, unit.rock) + rect(left + inset, y, across - inset, high, 'fill-none rock-edge') + text(names, y + (isMarker ? 19 : isUnder ? 16 : 18), named, `unit-name at-start${unit.rank === 'member' ? ' is-member' : ''}`) + (isMarker || !fits(words, room, 6.9) ? '' : text(names, y + 34, words === small ? words : `${words}…`, 'unit-made at-start')) + pills.join('')), line(names, y + high, wide, y + high, 'grid'));
+			out.push(block(one.id, rect(0, y, wide, high, 'row-back') + slab(left + inset, y, across - inset, high, unit.rock) + rect(left + inset, y, across - inset, high, 'fill-none rock-edge') + text(names, y + (isMarker ? 19 : isUnder ? 16 : 18), named, `unit-name at-start${unit.rank === 'member' ? ' is-member' : ''}`) + (isMarker || !fits(words, room, 7) ? '' : text(names, y + 34, words === small ? words : `${words}…`, 'unit-made at-start')) + pills.join('')), line(names, y + high, wide, y + high, 'grid'));
 			const group = Columns.groupOf(one.id, area) ?? Columns.family(one.id, area).at(-1);
 			if (group && group !== one.id) { const last = groups.at(-1); if (last?.id === group && last.to === y) last.to = y + high; else if (last?.id === group && !isNew && list[i - 1]?.gap !== undefined) last.to = y + high; else groups.push({ id: group, from: y, to: y + high }); }
 			y += high;
 		});
 		const sides = groups.map(({ id, from, to }) => { const name = UNITS[id].name, short = name.replace(/ (Group|Supergroup)$/, ''), words = fits(name, to - from - 8, 6.4) ? name : fits(short, to - from - 6, 6.2) ? short : ''; if (!words) return ''; return block(id, rect(1, from + 1.5, 26, to - from - 3, 'group-back', 6) + `<text transform="translate(18 ${((from + to) / 2).toFixed(1)}) rotate(-90)" class="group-name">${safe(words)}</text>`, name); });
-		const layers = list.filter(({ id }) => id), key = legend({ kinds: layers.map(({ id }) => UNITS[id].rock), signs: ['gap', ...(groups.length ? ['group'] : []), ...(layers.some(({ beside }) => beside) ? ['beside'] : []), ...(layers.some(({ id }) => Columns.usesOf(id, area).length) ? ['use'] : [])], wide }), all = y + 2 + key.high;
+		const layers = list.filter(({ id }) => id), key = legend({ kinds: layers.map(({ id }) => UNITS[id].rock), signs: ['gap', ...(list.some(({ kind }) => kind === 'intrusive') ? ['intrusive'] : []), ...(groups.length ? ['group'] : []), ...(layers.some(({ beside }) => beside) ? ['beside'] : []), ...(layers.some(({ id }) => Columns.usesOf(id, area).length) ? ['use'] : [])], wide }), all = y + 2 + key.high;
 		return svg(wide, all, `${Columns.AREAS[area].name}, from the top down: ${list.filter(({ id }) => id).map(({ id }) => UNITS[id].name).join(', ')}`, under(key, out.join('') + sides.join(''))).replace('<svg ', `<svg width="${wide}" height="${all}" `);
 	}
 
@@ -68,15 +72,18 @@ const Figures = (function () {
 			y += isGap(row) ? 14 : HIGH;
 		}
 		const tall = y + 2;
+		let hasIntrusive = false;
 		COMPARED.forEach((area, i) => {
 			const x = 1 + i * each;
 			out.push(text(x + each / 2, 19, Columns.AREAS[area].name, 'unit-name'));
 			let open = null;
 			const close = () => { if (!open) return; const { id, from, to, half } = open, x1 = x + (half === 2 ? each * 0.46 : 0), w = half ? half === 2 ? each * 0.54 : each * 0.46 : each, unit = UNITS[id], name = (half && unit.tight) || unit.short || unit.name; out.push(block(id, rect(x1, from, w, to - from, `rock-${UNITS[id].rock} compare-edge`) + text(x1 + w / 2, (from + to) / 2 + 4, name, `on-rock${fits(name, w - 4, 6.5) ? '' : ' is-tight'}${UNITS[id].rock === 'coal' ? ' is-pale' : ''}`), `${UNITS[id].name}, ${Columns.AREAS[area].name}`)); open = null; };
 			const sides = {};
+			// The layers above and below a row, in this area, to know what kind of contact is between them
+			const inArea = ROWS.map(cells => cells[i]), next = (at, by) => { for (let n = at + by; n in inArea; n += by) if (typeof inArea[n] === 'string' && inArea[n]) return split(inArea[n])[0]; return null; };
 			for (const { y: at, row, band: isBand } of tops) {
 				if (isBand) { if (open) open.across = true; continue; }
-				if (isGap(row)) { if (row[i]) { close(); out.push(wave(x, x + each, at + 7)); } else if (open) { for (const one of Object.values(sides)) if (one.to === at) one.to = at + 14; open.to = at + 14; } continue; }
+				if (isGap(row)) { if (row[i]) { close(); const n = ROWS.indexOf(row), above = next(n, -1), below = next(n, 1); const kind = above && below ? Columns.contactOf(above, below, area) : null; if (kind === 'intrusive') hasIntrusive = true; out.push(contact(x, x + each, at + 7, kind)); } else if (open) { for (const one of Object.values(sides)) if (one.to === at) one.to = at + 14; open.to = at + 14; } continue; }
 				const [main, side] = split(row[i]);
 				if (!main) { close(); continue; }
 				if (side) { const last = sides[side]; if (last && last.to >= at - 21) last.to = at + HIGH; else sides[side] = { id: side, from: at, to: at + HIGH }; }
@@ -88,7 +95,7 @@ const Figures = (function () {
 		});
 		const bands = tops.filter(({ band: isBand }) => isBand).map(({ y: at, band: now }) => band(now, 0, at, full, 20));
 		const lines = COMPARED.slice(1).map((_, i) => i + 1).map(i => line(1 + i * each, 26, 1 + i * each, tall, 'axis'));
-		const key = legend({ kinds: ROWS.filter(row => !isGap(row)).flatMap(row => row.flatMap(split)).map(id => UNITS[id].rock), signs: ['gap', 'half'], wide: Math.min(wide, full), isPlain: true }), all = tall + key.high;
+		const key = legend({ kinds: ROWS.filter(row => !isGap(row)).flatMap(row => row.flatMap(split)).map(id => UNITS[id].rock), signs: ['gap', ...(hasIntrusive ? ['intrusive'] : []), 'half'], wide: Math.min(wide, full), isPlain: true }), all = tall + key.high;
 		return svg(full, all, `${COMPARED.map(area => Columns.AREAS[area].name).join(', ')}, side by side`, under(key, out.join('') + bands.join('') + lines.join(''))).replace('<svg ', `<svg width="${full}" height="${all}" `);
 	}
 

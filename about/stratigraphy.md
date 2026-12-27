@@ -26,6 +26,7 @@ These go for every place. What's particular to one, with how sure each part is, 
 - **Most descriptions are general knowledge.** So are most notes on mines, fields, fossils, dates and what a layer's known for. They weren't checked one by one, and which mines are running changes.
 - **Ages are only as good as the stage given.** The years are the ICS's for that stage, not dates from the layer itself. Ages marked "about" or "roughly" in old rock are looser still.
 - **The time given for an unconformity is rough,** and nothing's drawn to scale.
+- **Only some unconformities have an exact name.** Nonconformities are named from the rock on each side. Angular ones and disconformities are named only where a source backs it up, listed under "Kinds of contact" in each place's notes. A plain "Unconformity" means the kind wasn't found, not that it isn't one of these. One contact can also be more than one kind from place to place.
 - **A layer in a column isn't under the whole area.** Many pinch out or are eroded partway. In the mountains, a column is often the order things were made in, not what a drill would go through.
 - **A match across a border** means about the same layer, not always exactly the same one.
 - **Well tops checks the order only.** It can't tell if a pick is right, and it doesn't know about faults, folds or salt that's moved. The example wells are made up.
@@ -40,7 +41,8 @@ Found a mistake? Fix it in the place's `units.js` or `place.js`, and take it off
 3. Add a line for it to `docs/stratigraphy/assets/js/places.js`. A new part of the world needs a line in `groups` too.
 4. If it borders another place, add the matches to `borders.js`.
 5. With more than about four areas, give `place.js` a `SIDES` list, so Compare shows a few at a time (Alberta does). If a layer's group depends on the area, use `PART_OF`. An area marked `isList` is a list of rocks (`SHIELD` in `units.js`), like the Shield, or BC's terranes. An area named for towns gets `isTown`, so it reads "In Toronto". A layer that runs down through more than one period needs `band`: the period its top is in (the Besa River in BC).
-6. Write its notes and its tests. `tests/stratigraphy/front.spec.mjs` fails if either is missing.
+6. Where there's evidence for what kind of unconformity one is, add it to `CONTACTS` in `place.js`, as `above/below`. Magma that came in later is `intrusive`, not an unconformity.
+7. Write its notes and its tests. `tests/stratigraphy/front.spec.mjs` fails if either is missing.
 
 Never rename a layer's ID, because links and borders use it.
 

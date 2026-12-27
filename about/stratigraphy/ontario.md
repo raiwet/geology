@@ -42,6 +42,15 @@ Looked up 2026-12-26.
 - **Ottawa and the north** aren't on it, so Compare lines them up by age.
 - **Oil and gas marks** are in with the tags for what a layer's known for.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Whirlpool on Queenston, disconformity:** a [paper on the Niagara Escarpment](https://archive.org/download/biostor-118578/biostor-118578.pdf). Farther north, some have called the boundary conformable, so Manitoulin on Queenston is just “Unconformity”.
+- **Oriskany on Bertie, and Bois Blanc on Oriskany, disconformities:** [Kobluk and others](https://ichno.gi.ee/reference/46265) found erosion surfaces before and after the Oriskany. The same break on the Bass Islands is probably one too, but it isn't in that summary.
+- **Pass Lake on Rove, and inside the Huronian:** no clear source. One paper found no break at all between the Gowganda and Serpent in the McGregor Bay area.
+
 ### Check
 
 - **Stages,** most of all the Clinton and Medina, the Salina, and the Devonian of the Moose River Basin.

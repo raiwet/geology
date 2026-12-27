@@ -30,6 +30,12 @@ Looked up 2026-12-26.
 - **Everything else** (Restigouche, Passamaquoddy, the Fundy Triassic, Woodstock, the old belts, what each layer's known for, mines, fossils): general knowledge. It wasn't checked one by one.
 - **Ages:** the chart is in years, turned into stages here. The rest are general knowledge. The years are the ICS's, version 2026/06.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nothing's labelled.** A [1973 field guide](https://core.ac.uk/download/475504734.pdf) says the Kennebecasis is probably angular on older rock. The Oak Bay lies on folded slate, which suggests the same, but no source was found that says so.
+
 ### Check
 
 - **The chart's Moncton column has the Cassidy Lake as part of the Pugwash Mine's interval.** Here they're the same age, in different areas.

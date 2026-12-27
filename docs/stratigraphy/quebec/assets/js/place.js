@@ -112,5 +112,12 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'The hard rock mostly isn\u2019t stacked in order. Quebec has the east end of one very old continent, the Superior, with younger belts and mountains added around its edge. Three parts have columns of their own: the Abitibi, Chibougamau and the Labrador Trough.';
 	const EXAMPLE = { area: 'qc', kelly: '12', tops: 'Queenston 24\nPontgravé 210\nNicolet 265\nUtica 720\nNeuville 850\nDeschambault 985\nBlack River 1,002\nBeauharnois 1,014\nTheresa 1,120\nCairnside 1,165\nCovey Hill 1,290\nPrecambrian 1,480\nTD 1,495' };
-	return { name: 'Quebec', folder: 'quebec', first: 'mo', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/quebec.md says why
+	const CONTACTS = {
+		nonconformity: 'coveyhill/precambrian romaine/precambrian chakonipau/archean drift/monteregian',
+		angular: 'lacoulee/malbaie cobaltgroup/timiskaming',
+		intrusive: 'monteregian/queenston',
+	};
+
+	return { CONTACTS, name: 'Quebec', folder: 'quebec', first: 'mo', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

@@ -285,5 +285,11 @@ const Place = (function () {
 	];
 	const HARD_ROCK = 'Nearly all of Alberta\u2019s old rock is buried, under 1 to 6 km of layers in most of the province. It\u2019s in pieces that came together about 2,000 to 1,800 million years ago.';
 	const EXAMPLE = { area: 'wc', kelly: '885', tops: 'Belly River 780\nLea Park 1,090\nCardium 1,480\n2WS 1,640\nBase Fish Scales 1,790\nViking 1,850\nJoli Fou 1,875\nMannville 1,890\nGlauconitic 2,030\nOstracod 2,045\nEllerslie 2,060\nNordegg 2,095\nPekisko 2,120\nBanff 2,150\nExshaw 2,310\nWabamun 2,316\nCalmar 2,560\nNisku 2,566\nTD 2,640' };
-	return { name: 'Alberta', folder: 'alberta', first: 'wc', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/alberta.md says why
+	const CONTACTS = {
+		nonconformity: 'basalsandstone/precambrian granitewash/precambrian fairpoint/precambrian',
+		disconformity: 'exshaw/palliser',
+	};
+
+	return { CONTACTS, name: 'Alberta', folder: 'alberta', first: 'wc', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, HARD_ROCK, EXAMPLE };
 })();

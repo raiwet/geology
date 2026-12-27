@@ -126,5 +126,11 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'East of a line through Great Bear and Great Slave lakes, it\u2019s all Shield. The East Arm and Yellowknife have columns of their own, and this is a list of the rest.';
 	const EXAMPLE = { area: 'cm', kelly: '102', tops: 'Little Bear 60\nSlater River 145\nArctic Red 410\nMartin House 560\nImperial 598\nCanol 905\nRamparts 990\nHare Indian 1,105\nBluefish 1,240\nHume 1,262\nLandry 1,380\nTD 1,420' };
-	return { name: 'Northwest Territories', folder: 'northwest-territories', first: 'md', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/northwest-territories.md says why
+	const CONTACTS = {
+		nonconformity: 'oldfortisland/precambrian wilsonisland/archean slavecover/archean',
+		angular: 'isachsen/parryislands',
+	};
+
+	return { CONTACTS, name: 'Northwest Territories', folder: 'northwest-territories', first: 'md', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

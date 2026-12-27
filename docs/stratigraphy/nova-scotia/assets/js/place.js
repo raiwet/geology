@@ -110,5 +110,12 @@ const Place = (function () {
 	];
 	const HARD_ROCK = 'Nova Scotia is two pieces of ancient land, joined along a line from Cobequid Bay to Chedabucto Bay: the Minas fault. South of it is the Meguma, which has columns of its own. North of it are several older strips, which show in the highlands. From northwest to southeast:';
 	const EXAMPLE = { area: 'cu', kelly: '42', tops: 'Joggins 12\nLittle River 610\nBoss Point 1,240\nClaremont 2,180\nShepody 2,390\nMiddleborough 2,620\nLime-kiln Brook 2,860\nPugwash Mine 2,975\nUpperton 3,410\nMacumber 3,495\nTD 3,520' };
-	return { name: 'Nova Scotia', folder: 'nova-scotia', first: 'cu', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/nova-scotia.md says why
+	const CONTACTS = {
+		nonconformity: 'wolfville/southmountain drift/southmountain',
+		angular: 'hortonbluff/halifaxgroup',
+		intrusive: 'southmountain/torbrook southmountain/feltzen',
+	};
+
+	return { CONTACTS, name: 'Nova Scotia', folder: 'nova-scotia', first: 'cu', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, HARD_ROCK, EXAMPLE };
 })();

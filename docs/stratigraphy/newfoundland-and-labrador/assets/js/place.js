@@ -147,5 +147,11 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'Labrador is Shield, and so is the core of the Long Range Mountains. It\u2019s the meeting place of several very old pieces. The Labrador Trough and the belt from Seal Lake to Makkovik have columns of their own.';
 	const EXAMPLE = { area: 'gb', kelly: '26', tops: 'Banquereau 105\nWyandot 1,560\nDawson Canyon 1,655\nBen Nevis 2,140\nAvalon 2,405\nEastern Shoals 2,620\nCatalina 3,010\nB Marker 3,290\nHibernia 3,410\nFortune Bay 3,980\nJeanne d\u2019Arc 4,120\nRankin 4,560\nTD 4,700' };
-	return { name: 'Newfoundland and Labrador', folder: 'newfoundland-and-labrador', first: 'pp', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/newfoundland-and-labrador.md says why
+	const CONTACTS = {
+		nonconformity: 'bradore/precambrian oldlimestone/precambrian seward/archean moranlake/archean',
+		angular: 'bullarm/connectingpoint',
+	};
+
+	return { CONTACTS, name: 'Newfoundland and Labrador', folder: 'newfoundland-and-labrador', first: 'pp', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

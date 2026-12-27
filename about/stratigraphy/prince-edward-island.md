@@ -33,6 +33,13 @@ Looked up 2026-12-26.
 - **"Upper", "Middle" and "Lower" Windsor and Horton** are plain names for parts the chart leaves unnamed.
 - **There's no Shield or list of old rock,** as nothing older than the Fisset Brook is known under the island.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **The George Island sill, intrusive:** it's magma that came in between the red beds. It was wrongly shown on an unconformity until 2026-12-26.
+- **Drift on the sill, nonconformity:** from the rock on each side.
+
 ### Check
 
 - **Where each red bed comes to the surface,** most of all in the east.

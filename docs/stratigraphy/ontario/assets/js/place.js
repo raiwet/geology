@@ -139,5 +139,11 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'The hard rock mostly isn\u2019t stacked in order. Ontario has the south end of one very old continent, the Superior, with younger layers and mountains added along its edge. Two parts do stack, and have columns of their own: the Huronian, and Thunder Bay.';
 	const EXAMPLE = { area: 'wi', kelly: '195', tops: 'Kettle Point 32\nHamilton 58\nDundee 134\nLucas 172\nAmherstburg 214\nBois Blanc 252\nBass Islands 290\nSalina G 338\nF Salt 372\nSalina E 430\nB Salt 490\nA-2 Carbonate 565\nA-1 Carbonate 608\nGuelph 640\nRochester 700\nCabot Head 714\nQueenston 750\nTrenton 1,000\nTD 1,040' };
-	return { name: 'Ontario', folder: 'ontario', first: 'wi', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Impact debris' }, AREAS, COMPARED, SIDES, PART_OF, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/ontario.md says why
+	const CONTACTS = {
+		nonconformity: 'mtsimon/precambrian potsdam/precambrian cambrianwhole/precambrian shadowlake/precambrian coveyhill/precambrian badcachewhole/precambrian portagechute/precambrian gunflint/archean kakabeka/archean drift/nipissing drift/nipigonsills',
+		disconformity: 'whirlpool/queenston oriskany/bertie boisblanc/oriskany',
+	};
+
+	return { CONTACTS, name: 'Ontario', folder: 'ontario', first: 'wi', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Impact debris' }, AREAS, COMPARED, SIDES, PART_OF, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

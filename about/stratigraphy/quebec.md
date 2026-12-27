@@ -40,6 +40,17 @@ Looked up 2026-12-26. The reports were read as summaries, and several are long a
 - **The mountains' columns** are the order things were made in. They aren't what a drill would go through, and the Guide says so.
 - **Half blocks** are layers about the same age in different strips, like the Doublet beside the Ferriman, or the Glenbrooke beside the Saint-Francis.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **La Coulée on Malbaie, angular:** [Jutras and others, 1999](https://www.erudit.org/en/journals/ageo/1999-v35-n2-ageo_35_2/ageo35_2art03.pdf) say it lies unconformably on folded Cambrian to Devonian rock. The word angular is from that, not from the paper.
+- **Cobalt on Timiskaming, angular:** [Goulet, 1978](https://gq.mines.gouv.qc.ca/documents/EXAMINE/DP602/DP602.pdf).
+- **Monteregian on Queenston, intrusive:** the hills are magma that came up through it. They were wrongly shown as lying on an unconformity until 2026-12-26.
+- **Glenbrooke on Saint-Victor:** [Drapeau](https://dspace.mit.edu/bitstream/handle/1721.1/60441/33020144-MIT.pdf?sequence=2) saw no angle at Lake Memphremagog, and [Lavoie and Bourque, 1992](https://erudit.org/en/journals/ageo/1992-v28-n3-ageo_28_3/ageo28_3art04.pdf) call the same break a disconformity at Lac Aylmer. Left as “Unconformity”.
+- **Above the Escuminac:** [Hesse and Sawh, 1992](https://assets.erudit.tech/fr/revues/ageo/1992-v28-n3-ageo_28_3/ageo28_3art05.pdf) say a disconformity or an angular unconformity, so it's left.
+
 ### Check
 
 - **Stages,** most of all in Gaspé's Silurian, the Lower St. Lawrence and Sutton.

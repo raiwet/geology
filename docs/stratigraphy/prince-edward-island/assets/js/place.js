@@ -43,5 +43,11 @@ const Place = (function () {
 	];
 	const HARD_ROCK = '';
 	const EXAMPLE = { area: 'ce', kelly: '18', tops: 'Hillsborough River 6\nKildare Capes 210\nEgmont Bay 520\nMiminegash 780\nBradelle 1,020\nPort Hood 1,840\nPomquet 2,110\nHastings 2,460\nUpper Windsor 2,540\nTD 2,600' };
-	return { name: 'Prince Edward Island', folder: 'prince-edward-island', first: 'ce', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, ROWS, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/prince-edward-island.md says why
+	const CONTACTS = {
+		nonconformity: 'drift/georgeislandsill',
+		intrusive: 'georgeislandsill/orbyhead',
+	};
+
+	return { CONTACTS, name: 'Prince Edward Island', folder: 'prince-edward-island', first: 'ce', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, ROWS, HARD_ROCK, EXAMPLE };
 })();

@@ -87,5 +87,11 @@ const Place = (function () {
 	];
 	const HARD_ROCK = 'The hard rock isn\u2019t stacked in order. Manitoba has the edge of one old continent, the Superior, and the mountains that were built against it about 1,900 to 1,800 million years ago. The nickel at Thompson is right along the seam.';
 	const EXAMPLE = { area: 'sw', kelly: '475', tops: 'Boyne 330\nMorden 372\nFavel 425\nAshville 460\nSwan River 545\nMelita 600\nReston 705\nUpper Amaranth 745\nLower Amaranth 785\nMission Canyon 830\nLodgepole 880\nBakken 1,035\nTorquay 1,042\nTD 1,075' };
-	return { name: 'Manitoba', folder: 'manitoba', first: 'sw', AREAS, COMPARED, ROWS, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/manitoba.md says why
+	const CONTACTS = {
+		nonconformity: 'deadwood/precambrian portagechute/precambrian',
+		angular: 'amaranth/charles',
+	};
+
+	return { CONTACTS, name: 'Manitoba', folder: 'manitoba', first: 'sw', AREAS, COMPARED, ROWS, HARD_ROCK, EXAMPLE };
 })();

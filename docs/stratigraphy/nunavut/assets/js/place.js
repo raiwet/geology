@@ -116,5 +116,12 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'The mainland and most of Baffin are Shield: three old continents, and what was deformed between them. Five of the basins on top have columns of their own, and this is a list of the rest.';
 	const EXAMPLE = { area: 'sv', kelly: '12', tops: 'Christopher 95\nIsachsen 640\nDeer Bay 1,130\nAwingak 1,480\nRingnes 1,610\nHiccles Cove 1,790\nJameson Bay 1,865\nHeiberg 1,980\nBarrow 2,630\nTD 2,740' };
-	return { name: 'Nunavut', folder: 'nunavut', first: 'sv', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/nunavut.md says why
+	const CONTACTS = {
+		nonconformity: 'cassfjord/precambrian aston/precambrian bylotwhole/precambrian gallery/precambrian badcacherapids/precambrian southchannel/archean odjick/archean kimerot/archean',
+		angular: 'rae/huskycreek',
+		intrusive: 'kimberlite/peelsound',
+	};
+
+	return { CONTACTS, name: 'Nunavut', folder: 'nunavut', first: 'sv', IS_UNMARKED: true, ROCK_NAMES: { tuff: 'Volcanic ash', gypsum: 'Gypsum, anhydrite' }, AREAS, COMPARED, SIDES, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

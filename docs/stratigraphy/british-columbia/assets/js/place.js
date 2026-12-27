@@ -149,5 +149,11 @@ const Place = (function () {
 	};
 	const HARD_ROCK = 'East of the Rockies, BC\u2019s rock is in a tidy stack. The rest is pieces of islands, ocean floor and old continent, carried in and joined to the edge of North America over the last 200 million years or so, then cut by granite. Geologists call the pieces terranes.';
 	const EXAMPLE = { area: 'sp', kelly: '695', tops: 'Dunvegan 95\nShaftesbury 260\nPaddy 610\nCadotte 640\nSpirit River 700\nBluesky 960\nGething 980\nCadomin 1,080\nNikanassin 1,115\nNordegg 1,235\nBaldonnel 1,260\nCharlie Lake 1,300\nHalfway 1,560\nDoig 1,590\nMontney 1,700\nBelloy 1,985\nTD 2,040' };
-	return { name: 'British Columbia', folder: 'british-columbia', first: 'sp', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, ALONE, HARD_ROCK, EXAMPLE };
+	// Contacts whose kind is known, as above/below. The rest are just called unconformities. about/stratigraphy/british-columbia.md says why
+	const CONTACTS = {
+		nonconformity: 'oldquartzite/precambrian',
+		disconformity: 'exshaw/kotcho',
+	};
+
+	return { CONTACTS, name: 'British Columbia', folder: 'british-columbia', first: 'sp', IS_UNMARKED: true, AREAS, COMPARED, SIDES, PART_OF, ROWS, ALONE, HARD_ROCK, EXAMPLE };
 })();

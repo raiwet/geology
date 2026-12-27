@@ -5,7 +5,7 @@
 //   find         a layer from a name, an old name or a short one
 const Columns = (function () {
 	const { UNITS } = Units, { TIMES } = Times;
-	const { AREAS, COMPARED, ROWS, ALONE = {}, PART_OF = {} } = Place;
+	const { AREAS, COMPARED, ROWS, ALONE = {}, PART_OF = {}, CONTACTS = {} } = Place;
 	const cellsOf = area => ALONE[area] ? ALONE[area].map(([cell]) => cell) : ROWS.map(row => row[COMPARED.indexOf(area)]);
 	const isGap = row => typeof row[0] === 'number';
 	const split = cell => cell ? cell.split('|') : [];
@@ -20,7 +20,11 @@ const Columns = (function () {
 	// The heading it goes under. band is for a layer that runs down through more than one period: it's the one its top is in
 	const periodOf = id => UNITS[id].band ? UNITS[id].band : UNITS[id].from ? TIMES[UNITS[id].from][3] : 'precambrian';
 
-	// [{ id, beside: [ids it's next to] } or { gap: years in millions, at least, or null }]
+	// What kind of contact is between two layers, where that's known. A pair in the place's list covers their members too
+	const KNOWN = Object.entries(CONTACTS).flatMap(([kind, pairs]) => pairs.split(' ').map(pair => [kind, ...pair.split('/')]));
+	const contactOf = (above, below, area) => KNOWN.find(([, upper, lower]) => family(above, area).includes(upper) && family(below, area).includes(lower))?.[0] ?? null;
+
+	// [{ id, beside: [ids it's next to] } or { gap: years in millions, at least, or null, kind: 'angular' and so on, or null }]
 	function build(area, isDeep) {
 		const cells = cellsOf(area), out = [], seen = new Set(), last = {}, beside = {};
 		cells.forEach((cell, row) => { if (typeof cell !== 'string') return; const [main, side] = split(cell); if (side) { last[side] = row; (beside[side] ??= new Set()).add(main); } });
@@ -36,7 +40,7 @@ const Columns = (function () {
 			if (side && last[side] === row && (isDeep || !UNITS[side].tongue && !['member', 'marker'].includes(UNITS[side].rank))) place(side, { beside: [...beside[side]] });
 		});
 		// How much time is missing: from the end of what's below to the start of what's above. Rounded, as ages are only by stage
-		out.forEach((one, i) => { if (one.gap) { const above = startOf(out[i - 1].id), below = endOf(out[i + 1].id), years = above !== null && below !== null ? below - above : 0; one.gap = years >= 15 ? Math.round(years / 10) * 10 : years >= 5 ? Math.round(years / 5) * 5 : null; } });
+		out.forEach((one, i) => { if (one.gap) { const above = startOf(out[i - 1].id), below = endOf(out[i + 1].id), years = above !== null && below !== null ? below - above : 0; one.gap = years >= 15 ? Math.round(years / 10) * 10 : years >= 5 ? Math.round(years / 5) * 5 : null; one.kind = contactOf(out[i - 1].id, out[i + 1].id, area); if (one.kind === 'intrusive') one.gap = null; } });
 		return out;
 	}
 
@@ -85,5 +89,5 @@ const Columns = (function () {
 	const usesOf = (id, area) => (Place.IS_UNMARKED ? UNITS[id].more ?? '' : UNITS[id].chart?.[area] ?? '').split(' ').filter(Boolean);
 	const allUses = id => [...new Set([...Object.values(UNITS[id].chart ?? {}), UNITS[id].more ?? ''].flatMap(words => words.split(' ')).filter(Boolean))];
 	const children = (id, area) => Object.values(UNITS).filter(unit => upFrom(unit.id, area) === id).map(unit => unit.id);
-	return { AREAS, COMPARED, ROWS, isGap, split, build, placeOf, areasOf, family, formationOf, groupOf, startOf, endOf, periodOf, find, guess, search, usesOf, allUses, children };
+	return { AREAS, COMPARED, ROWS, isGap, split, build, contactOf, placeOf, areasOf, family, formationOf, groupOf, startOf, endOf, periodOf, find, guess, search, usesOf, allUses, children };
 })();

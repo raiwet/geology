@@ -32,6 +32,13 @@ Looked up 2026-12-26. The reports were read as summaries, and only the first par
 - **Everything else** (Central Newfoundland, Gros Morne, Central Labrador, the Shield, what each layer's known for, mines, fossils, dates): general knowledge. It wasn't checked one by one.
 - **Ages:** stages are partly general knowledge. The years are the ICS's, version 2026/06.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Bull Arm on Connecting Point, angular:** [Mills, 2019](https://www.gov.nl.ca/iet/files/mines-geoscience-publications-currentresearch-2019-mills-2019.pdf), at Southward Head. In parts of Sweet Bay, the change is gradual instead.
+
 ### Check
 
 - **Central Newfoundland,** most of all: there are many more groups than are shown, and new dates come out often.

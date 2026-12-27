@@ -32,6 +32,15 @@ Looked up 2026-12-26. Apart from the two charts, the reports were read as summar
 - **Everything else** (the mountains, the old rock, Victoria Island, the Shield, what each layer's known for, mines, fields, dates): general knowledge. It wasn't checked one by one.
 - **Ages:** stages are partly general knowledge. The years are the ICS's, version 2026/06. The Shaler's are only rough, and there to keep it in order.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock.
+- **Isachsen on Devonian rock on Banks Island, angular:** the [NWT Geological Survey](https://www.nwtgeoscience.ca/gsforum/node/624) says the Devonian was folded, and that an angular unconformity cuts it.
+- **Jackson Lake on Burwash:** the sources found say only unconformable, so it's left.
+- **West of the Shield,** the basement is partly old sedimentary rock, so those contacts are left.
+
 ### Check
 
 - **The Mirage Point and Old Fort Island:** BC's chart has them as Ordovician. Others have the Mirage Point as Devonian and the Old Fort Island as Cambrian.

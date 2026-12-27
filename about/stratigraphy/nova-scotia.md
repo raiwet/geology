@@ -30,6 +30,16 @@ Looked up 2026-12-26.
 - **Everything else** (Arisaig, the Fundy Group, the old belts, what each layer's known for, mines, fossils, dates): general knowledge. It wasn't checked one by one.
 - **Ages:** the chart is in years, turned into stages here. The years are the ICS's, version 2026/06.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Nonconformities:** from the rock on each side: sedimentary rock on granite, gneiss or old igneous rock. The federal lexicon says the Wolfville is disconformable on the granite, but on granite, nonconformity is the exact word.
+- **Horton Bluff on the Halifax Group, angular:** the [federal lexicon](https://weblex.canada.ca/html/006000/GSCC00053006712.html).
+- **South Mountain granite on the Torbrook and Feltzen, intrusive:** it's magma that came up into them. They were wrongly shown as unconformities until 2026-12-26.
+- **Wolfville on older rock:** the [lexicon](https://weblex.canada.ca/html/005000/GSCC00053005376.html) says angular on the Horton, Windsor and Mabou, but doesn't name the Scotch Village, so that one's left.
+- **White Rock on the Halifax Group:** it's been read more than one way, so it's left.
+
 ### Check
 
 - **Pictou's column** has the Cape John and Tatamagouche over the Stellarton. They're near each other, not stacked.

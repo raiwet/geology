@@ -32,6 +32,13 @@ Looked up 2026-12-26.
 - **Everything else** (the old rock, the terranes, what each layer's known for, mines, fossils, dates): general knowledge. It wasn't checked one by one.
 - **Ages:** stages are partly general knowledge. The years are the ICS's, version 2026/06.
 
+### Kinds of contact
+
+Looked up 2026-12-26, for the labels on the drawings. Search summaries, not whole papers.
+
+- **Pinguicula on the Wernecke, angular:** the [Yukon Geological Survey](https://emrlibrary.gov.yk.ca/ygs/yeg/2009/2009_p265-278.pdf). The column has the Wernecke Breccia there, which cuts the Wernecke.
+- **Kekiktuk on Neruokpuk:** often called angular, but the sources found say only unconformable, or disconformable, so it's left.
+
 ### Check
 
 - **The Eagle Plain Group's ages,** most of all the Cody Creek's and the Parkin's top.
