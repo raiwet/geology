@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+	Canada Stratigraphy: raiwet.ca/geology/stratigraphy/canada/
+	The 13 provinces and territories together: a chart with time down the side, a map of what's left from
+	each stretch of time, and one search across every layer.
+
+	Everything happens on your device. What you type is kept until the tab is closed, and never
+	sent: the Content-Security-Policy below stops the page from making data requests.
+
+	/geology/stratigraphy/canada/?unit=alberta/leduc  opens one layer, by its address or any of its names
+	/geology/stratigraphy/canada/?chart=west          opens a chart: coast, west, east, north or old
+	/geology/stratigraphy/canada/?at=370              opens the map at a time, in millions of years ago
+
+	Its layers aren't kept here. layers.js is made from the places' own files: see about/stratigraphy/canada.md.
+	What's its own (which columns to show, where each area is, the story of each time) is in canada.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Canada Stratigraphy</title>
+		<meta name="description" content="All of Canada's layers side by side, coast to coast, with a map of what's left from any time, and one search for every layer in the country.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/geology/stratigraphy/canada/">
+		<meta property="og:title" content="Canada Stratigraphy">
+		<meta property="og:description" content="All of Canada's layers side by side, coast to coast, with a map of what's left from any time, and one search for every layer in the country.">
+		<meta property="og:image" content="https://raiwet.ca/geology/stratigraphy/canada/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Canada Stratigraphy icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#a3282f">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="/guides/assets/css/rocks.css">  <!-- rock colours, from the guides -->
+		<link rel="stylesheet" href="../assets/css/place.css">
+		<link rel="stylesheet" href="assets/css/style.css">  <!-- its own colour, the chart and the map -->
+		<script src="/projects/assets/js/2026-12-23/choices.js" defer></script>  <!-- tapping a picked filter again un-picks it -->
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="../../assets/js/own-look.js"></script>  <!-- keeps the same look from page to page -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view side time map"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Canada Stratigraphy</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="chart" checked><span>Chart</span></label>
+					<label><input type="radio" name="view" value="time"><span>Through time</span></label>
+					<label><input type="radio" name="view" value="look"><span>Look up</span></label>
+				</div>
+			</div>
+
+			<div id="view-chart">
+				<div class="choices" role="radiogroup" aria-label="Which columns" id="sides">
+					<label><input type="radio" name="side" value="coast" checked><span>Coast to coast</span></label>
+					<label><input type="radio" name="side" value="west"><span>West</span></label>
+					<label><input type="radio" name="side" value="east"><span>East</span></label>
+					<label><input type="radio" name="side" value="north"><span>North</span></label>
+					<label><input type="radio" name="side" value="old"><span>Precambrian</span></label>
+				</div>
+				<div class="choices" role="radiogroup" aria-label="How much time" id="times">
+					<label><input type="radio" name="time" value="all" checked><span>Phanerozoic</span></label>
+					<label><input type="radio" name="time" value="cenozoic"><span>Cenozoic</span></label>
+					<label><input type="radio" name="time" value="mesozoic"><span>Mesozoic</span></label>
+					<label><input type="radio" name="time" value="paleozoic"><span>Paleozoic</span></label>
+				</div>
+				<div id="chart-part">
+					<div id="chart" tabindex="0" role="region" aria-label="Chronostratigraphic chart">
+						<div id="chart-corner">Ma</div>
+						<div id="chart-heads"></div>
+						<div id="chart-axis"></div>
+						<div id="chart-body"></div>
+					</div>
+					<div class="key" id="chart-key"></div>
+				</div>
+				<p class="muted">The height is time, not thickness. Where it’s blank, nothing’s left from then, or nothing’s known. Between two layers, that’s an unconformity. Layers whose ages are only known to the same stage share it out evenly. Tap a layer to read about it, or a heading for the whole column.</p>
+				<div class="row">
+					<button type="button" data-kind="png">Save as PNG</button>
+					<button type="button" data-kind="svg">Save as SVG</button>
+				</div>
+				<div id="sheet" class="drawing" aria-hidden="true"></div>
+			</div>
+
+			<div id="view-time" hidden>
+				<h2 id="step-name" aria-live="polite"></h2>
+				<p class="muted" id="step-years"></p>
+				<div class="time-row">
+					<button type="button" id="older">Older</button>
+					<input type="range" id="step" min="0" max="24" step="1" aria-label="Time, oldest to youngest">
+					<button type="button" id="younger">Younger</button>
+				</div>
+				<p id="step-story"></p>
+				<div class="choices" role="radiogroup" aria-label="Part of the map">
+					<label><input type="radio" name="map" value="all" checked><span>All</span></label>
+					<label><input type="radio" name="map" value="west"><span>West</span></label>
+					<label><input type="radio" name="map" value="east"><span>East</span></label>
+					<label><input type="radio" name="map" value="north"><span>North</span></label>
+				</div>
+				<div class="drawing" id="map"></div>
+				<div class="key" id="map-key"></div>
+				<p class="muted">Each dot is an area, in the colour of the rock there’s most of from then. A small hollow dot has none left. The map is today’s: in most of these times, the pieces weren’t where they are now.</p>
+				<div id="here"></div>
+				<h3>Everything left from then</h3>
+				<div id="left"></div>
+				<p class="muted" id="none"></p>
+			</div>
+
+			<div id="view-look" hidden>
+				<div class="fields">
+					<div><label for="find">A name, an old name, or a short one</label><input type="text" id="find" placeholder="Bakken, Utica, potash…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+					<div><label for="where">Where</label><select id="where"><option value="">Anywhere in Canada</option></select></div>
+				</div>
+				<p class="muted" id="found-note" aria-live="polite"></p>
+				<div id="found"></div>
+			</div>
+
+			<p class="status" id="status" role="status"></p>
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+
+			<dialog id="unit" aria-labelledby="unit-name">
+				<div class="dialog-head"><h2 id="unit-name" tabindex="-1"></h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body" id="unit-body"></div>
+			</dialog>
+
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Chart</b> puts columns from across the country side by side, with time down the side. Pick a part of the country and a stretch of time. It scrolls both ways. Tap a layer to read about it, or a heading to open that area’s own page.</p>
+						<p><b>Through time</b> is a map. Move the slider to see what’s left from each stretch of time, and where. Tap a dot for its layers.</p>
+						<p><b>Look up</b> finds any layer in the country, by any of its names. Its pop-up has what it’s called in other provinces.</p>
+					</section>
+					<section class="part">
+						<h3>Reading the chart</h3>
+						<p>This is a chronostratigraphic chart, also called a Wheeler diagram. A normal column shows thickness. This one shows time, so a thin layer that took 10 million years to deposit is taller than a thick one that took two.</p>
+						<p>The blank parts matter as much as the rest. Rock from then was eroded, or was never deposited, so each one is an unconformity. A small blank may only mean the ages aren’t known well enough to close it.</p>
+						<p>Most layers are dated only to a stage, a few million years long. Where several share one, they’re given equal parts of it, in order. The edges between them aren’t real dates. Precambrian layers are often dated by one number, so they’re stretched to meet the next one where no unconformity’s known.</p>
+						<p>Layers that pass sideways into others in the same column are left off here. They’re on the map’s lists, each area’s own page, and in Look up.</p>
+					</section>
+					<section class="part">
+						<h3>Reading the map</h3>
+						<p>A dot’s colour is the kind of rock there’s most of, by time, and it stands for a whole area. The dot is only near the middle of it.</p>
+						<p>What’s left isn’t all there was. Late Ordovician seas covered most of the Shield, but nearly all of that rock has since eroded.</p>
+						<p>The map doesn’t move the continents. Vancouver Island, most of BC and eastern Newfoundland were somewhere else for much of this.</p>
+					</section>
+					<section class="part">
+						<h3>The same layer elsewhere</h3>
+						<p>A pop-up’s list of matches is followed from place to place, over one border at a time. A match means about the same layer, not always exactly the same one. After several borders, the two ends might only be roughly the same age.</p>
+						<p>A layer with no list may still have equivalents. The chart is the place to see what else is that old.</p>
+					</section>
+					<section class="part">
+						<h3>Links</h3>
+						<p>These open straight to something, for bookmarks and Shortcuts:</p>
+						<ul><li><code>raiwet.ca/geology/stratigraphy/canada/?unit=bakken</code></li><li><code>raiwet.ca/geology/stratigraphy/canada/?unit=alberta/leduc</code></li><li><code>raiwet.ca/geology/stratigraphy/canada/?chart=west</code></li><li><code>raiwet.ca/geology/stratigraphy/canada/?at=370</code></li></ul>
+						<p>The charts are <code>coast</code>, <code>west</code>, <code>east</code>, <code>north</code> and <code>old</code>. The number after <code>at</code> is millions of years ago.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<p>Every layer is from this site’s 13 pages for the provinces and territories. Each one’s Guide has its sources. Ages in years are for the stages, from the <a href="/geology/timescale/">2026 timescale</a>. The coastline is from Natural Earth.</p>
+						<p>The stories of each time are general knowledge, checked against what the columns show. No geologist has gone over them yet.</p>
+						<p>This is for reference and learning. Don’t use it to pick tops or date a sample.</p>
+					</section>
+					<section class="part">
+						<h3>More to learn</h3>
+						<p>Each place has its own page, with every member and marker, in <a href="/geology/stratigraphy/">Stratigraphy</a>. The <a href="/guides/geologic-time/">Geologic Time</a> Guide explains how rocks are dated, and <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy</a> explains why seas came and went. <a href="/geology/provinces/">Geologic Provinces</a> has the big pieces these layers lie on.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you type is kept until you close the tab, and never sent.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- Draw: what the guides' drawings are made with -->
+		<script src="/projects/assets/js/2026-12-23/files.js"></script>  <!-- saving pictures and tables -->
+		<script src="/guides/assets/js/rocks.js"></script>  <!-- Rocks: how each kind of rock is drawn, from the guides -->
+		<script src="../../assets/js/ground.js"></script>  <!-- maps, and finding by name -->
+		<script src="../../provinces/assets/js/shapes.js"></script>  <!-- the coast, from Geologic Provinces -->
+		<script src="../assets/js/times.js"></script>
+		<script src="../assets/js/borders.js"></script>
+		<script src="../assets/js/pictures.js"></script>
+		<script src="assets/js/layers.js"></script>  <!-- every place's layers. It's made by a script: don't edit it -->
+		<script src="assets/js/canada.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

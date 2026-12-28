@@ -1,0 +1,29 @@
+{
+	"id": "/geology/stratigraphy/canada/",
+	"name": "Canada Stratigraphy",
+	"short_name": "Canada",
+	"description": "All of Canada's layers side by side, coast to coast, with a map of what's left from any time, and one search for every layer in the country.",
+	"start_url": "/geology/stratigraphy/canada/",
+	"scope": "/geology/stratigraphy/canada/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#a3282f",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

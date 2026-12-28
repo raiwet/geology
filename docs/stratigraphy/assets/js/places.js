@@ -8,10 +8,12 @@
 //   Its picture is its own assets/svg/icon.svg.
 
 const groups = [
-	{ id: "canada", title: "Canada" },
+	{ id: "all", title: "All together" },
+	{ id: "canada", title: "Provinces and territories" },
 ];
 
 const places = [
+	{ name: "Canada", folder: "canada", group: "all", text: "Every province and territory side by side, with time down the side. A map of what’s left from any time, and one search for every layer in the country." },
 	{ name: "British Columbia", folder: "british-columbia", group: "canada", text: "The Montney and the rest of the northeast, the Elk Valley’s coal, the Georgia Basin, the Bowser and the Skeena. Follow a layer over the border, and check a well’s tops." },
 	{ name: "Alberta", folder: "alberta", group: "canada", text: "The plains, the Deep Basin, the oil sands and the Rockies. See what a mountain cliff is called under Edmonton, look up a formation by any of its names, and check a well’s tops." },
 	{ name: "Manitoba", folder: "manitoba", group: "canada", text: "The southwest’s oil country, the limestone around Winnipeg and the Interlake, and the Hudson Bay side. Follow a layer over the border, and check a well’s tops." },

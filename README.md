@@ -9,7 +9,7 @@ Live at **[raiwet.ca/geology](https://raiwet.ca/geology/)**, served by GitHub Pa
 | `timescale/` | The geologic timescale | [timescale.md](about/timescale.md) |
 | `domains/` | The blocks of old rock that make up Saskatchewan | [domains.md](about/domains.md) |
 | `provinces/` | The 17 geologic provinces of Canada | [provinces.md](about/provinces.md) |
-| `stratigraphy/` | What's under every province and territory, a page for each | [stratigraphy.md](about/stratigraphy.md), and a file for each place |
+| `stratigraphy/` | What's under every province and territory, a page for each, and one for all of Canada | [stratigraphy.md](about/stratigraphy.md), and a file for each place |
 
 Each is its own page, laid out like any tool on raiwet.ca. It works offline and installs by itself.
 

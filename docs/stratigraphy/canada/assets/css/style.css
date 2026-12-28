@@ -1,0 +1,57 @@
+/* Canada's own colour, its chart and its map. The rest of its look is in the shared place.css */
+@layer tool {
+
+:where(html) { --brand: #a3282f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f0a3a5; } }
+#tabs { grid-template-columns: repeat(3, auto); }
+@media (min-width: 960px) { #tabs { grid-template-columns: repeat(3, 9.5rem); } }
+#view-chart, #view-time { margin-top: 1.4rem; }
+#times { margin-top: 0.7rem; }
+
+/* The chart scrolls inside its own box, with its headings and ages staying put */
+#chart { display: grid; grid-template-columns: var(--axis) max-content; max-height: min(80vh, 60rem); max-height: min(80dvh, 60rem); margin: 1rem 0; overflow: auto; border-block: 1px solid var(--pill-bg); overscroll-behavior-x: contain; }
+#chart:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+#chart svg { display: block; }
+#chart-corner, #chart-heads, #chart-axis { position: sticky; background: var(--bg); }
+#chart-corner { top: 0; left: 0; z-index: 3; display: flex; align-items: flex-end; padding: 0 0 0.3rem 0.1rem; color: var(--text-muted); font-size: 0.8rem; line-height: 1.2; }
+#chart-heads { top: 0; z-index: 2; display: flex; }
+#chart-axis { left: 0; z-index: 1; }
+#chart-heads a { display: flex; flex: none; box-sizing: border-box; flex-direction: column; justify-content: flex-end; width: var(--each); min-height: 46px; padding: 0.3rem 0.15rem; color: var(--text); font-size: 0.85rem; line-height: 1.2; text-align: center; text-decoration: none; }
+#chart-heads span { color: var(--text-muted); }
+#chart-heads b { font-weight: 600; }
+@media (hover: hover) { #chart-heads a:hover b { text-decoration: underline; } }
+#sheet { position: absolute; left: -99999px; top: 0; visibility: hidden; }
+.chart-edge { stroke: var(--rock-ink); stroke-width: 0.6; }
+.block:focus-visible .chart-edge { stroke: var(--text); stroke-width: 3; }
+.time-line { fill: none; stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); stroke-width: 1; stroke-dasharray: 3 4; }
+:is(#chart, #sheet) :is(.grid, .axis) { fill: none; }
+.on-rock { font-size: 11.5px; }
+.over { pointer-events: none; }
+.is-group { font-weight: 700; stroke: #ffffff; stroke-width: 3.5; stroke-opacity: 0.8; paint-order: stroke; stroke-linejoin: round; }
+.tick { fill: var(--text-muted); font-size: 11.5px; }
+.head-place { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+.head-name { fill: var(--text); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.key-name { fill: var(--text); font-size: 12.5px; }
+
+/* The map */
+.time-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; margin: 1rem 0; }
+.time-row input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--brand); }
+#step-name { margin: 0; }
+#step-years { margin: 0.1rem 0 0.6rem; }
+#map svg, .key svg { display: block; }
+.map-land { fill: var(--pill-bg); stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 0.6; }
+.dot { cursor: pointer; stroke: #1c1a17; stroke-width: 1; outline: none; }
+.dot.is-bare { fill: var(--bg); stroke: color-mix(in srgb, var(--text) 60%, var(--bg)); }
+.dot:is(.is-picked, :focus-visible) { stroke: var(--text); stroke-width: 3.5; }
+.key { margin: 0.8rem 0; }
+#here { margin: 1.2rem 0; }
+#here h3 { margin: 0; }
+#here h3 + p { margin-top: 0.1rem; }
+#left summary { padding: 0.55rem 0; cursor: pointer; color: var(--text-muted); }
+#left summary b { color: var(--text); font-weight: 600; }
+#left details { border-top: 1px solid var(--pill-bg); }
+#left .steps { margin: 0 0 0.9rem; }
+.facts.same button { display: block; text-align: left; }
+.facts.same div { grid-template-columns: 10rem minmax(0, 1fr); }
+
+}
